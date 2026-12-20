@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v1';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v2';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -59,7 +59,7 @@
       adminEmails: ['middlepillarhealth@gmail.com', 'admin@earlalex.com'],
       siteLogo: {
         src: './assets/images/hypnogoddess-logo.webp',
-        alt: 'HypnoGoddess — Dr. Pamela Vaden, NMD'
+        alt: ''
       },
       sectionWizards: {
         section1: true,
@@ -239,8 +239,8 @@
     if (typeof document === 'undefined' || document.getElementById('site-boot-loader')) return;
 
     const startedAt = Date.now();
-    const MIN_DISPLAY_MS = 220;
-    const MAX_WAIT_MS = 3500;
+    const MIN_DISPLAY_MS = 60;
+    const MAX_WAIT_MS = 1100;
 
     document.documentElement.classList.add('site-booting');
     document.documentElement.setAttribute('aria-busy', 'true');
@@ -333,14 +333,10 @@
     const finishAfterAssets = () => {
       if (dismissed || routeReady) return;
       routeReady = true;
+      const remaining = Math.max(0, MIN_DISPLAY_MS - (Date.now() - startedAt));
       routeReadyTimer = setTimeout(() => {
-        Promise.all([waitForWindowLoad(), waitForFonts()])
-          .then(() => {
-            const remaining = Math.max(0, MIN_DISPLAY_MS - (Date.now() - startedAt));
-            setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(dismissLoader)), remaining);
-          })
-          .catch(dismissLoader);
-      }, 50);
+        requestAnimationFrame(dismissLoader);
+      }, remaining);
     };
 
     window.addEventListener('pageLoaded', finishAfterAssets, { once: true });

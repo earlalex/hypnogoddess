@@ -116,8 +116,8 @@ export function renderHypnoGoddessHomeHTML() {
               <img
                 src="./assets/images/tour-2027-poster.webp"
                 alt="HypnoGoddess 2027 Global Tour Poster — Beijing, Singapore, Tokyo, Osaka, Lima, Lagos, London, Nairobi, Dar es Salaam, Perth, Brisbane & Europe"
-                width="960"
-                height="1200"
+                width="1100"
+                height="1468"
                 loading="lazy"
               />
             </div>
