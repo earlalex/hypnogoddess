@@ -239,9 +239,10 @@
   function mountSiteBootLoader() {
     if (typeof document === 'undefined' || document.getElementById('site-boot-loader')) return;
 
-    const startedAt = Date.now();
-    const MIN_DISPLAY_MS = 60;
-    const MAX_WAIT_MS = 1100;
+    const BOOT_MIN_DISPLAY_MS = 220;
+    const NAV_MIN_DISPLAY_MS = 160;
+    const BOOT_MAX_WAIT_MS = 6000;
+    const NAV_MAX_WAIT_MS = 3200;
 
     document.documentElement.classList.add('site-booting');
     document.documentElement.setAttribute('aria-busy', 'true');
@@ -249,8 +250,9 @@
     const styleEl = document.createElement('style');
     styleEl.id = 'site-boot-loader-style';
     styleEl.textContent = `
-      html.site-booting { background: #07040F !important; overflow: hidden !important; }
+      html.site-booting, html.site-transitioning { background: #07040F !important; overflow: hidden !important; }
       html.site-booting > body { opacity: 0 !important; pointer-events: none !important; }
+      html.site-transitioning #app { opacity: 0 !important; transition: none !important; }
       #site-boot-loader {
         position: fixed; inset: 0; z-index: 2147483647;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -259,8 +261,9 @@
         color: #F6F2FF;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         text-align: center; opacity: 1; visibility: visible;
-        transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
+        transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s ease;
       }
+      #site-boot-loader.is-instant { transition: none !important; }
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
       #site-boot-loader .sbl-logo {
         height: 112px; width: 112px; object-fit: contain;
@@ -303,44 +306,62 @@
     `;
     document.documentElement.appendChild(loader);
 
-    let dismissed = false;
-    let routeReady = false;
-    let routeReadyTimer = null;
+    let activeToken = 1;
+    let shownAt = Date.now();
+    let isBootCycle = true;
+    let failsafeTimer = null;
 
-    const waitForWindowLoad = () =>
-      document.readyState === 'complete'
-        ? Promise.resolve()
-        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
-
-    const waitForFonts = () =>
-      document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-
-    const dismissLoader = () => {
-      if (dismissed) return;
-      dismissed = true;
+    const armFailsafe = (token, ms) => {
       clearTimeout(failsafeTimer);
-      if (routeReadyTimer) clearTimeout(routeReadyTimer);
-      document.documentElement.classList.remove('site-booting');
-      document.documentElement.removeAttribute('aria-busy');
-      requestAnimationFrame(() => {
-        loader.classList.add('is-dismissed');
-        setTimeout(() => {
-          loader.remove();
-          styleEl.remove();
-        }, 400);
-      });
+      failsafeTimer = setTimeout(() => {
+        if (token === activeToken) hide({ token, force: true });
+      }, ms);
     };
 
-    const finishAfterAssets = () => {
-      if (dismissed || routeReady) return;
-      routeReady = true;
-      const remaining = Math.max(0, MIN_DISPLAY_MS - (Date.now() - startedAt));
-      routeReadyTimer = setTimeout(() => {
-        requestAnimationFrame(dismissLoader);
-      }, remaining);
+    const show = ({ instant = true, maxWaitMs = NAV_MAX_WAIT_MS } = {}) => {
+      activeToken += 1;
+      const myToken = activeToken;
+      shownAt = Date.now();
+      isBootCycle = false;
+      document.documentElement.classList.add('site-transitioning');
+      document.documentElement.setAttribute('aria-busy', 'true');
+      if (instant) loader.classList.add('is-instant');
+      loader.classList.remove('is-dismissed');
+      if (instant) {
+        void loader.offsetWidth;
+        loader.classList.remove('is-instant');
+      }
+      armFailsafe(myToken, maxWaitMs);
+      return myToken;
     };
 
-    window.addEventListener('pageLoaded', finishAfterAssets, { once: true });
-    const failsafeTimer = setTimeout(dismissLoader, MAX_WAIT_MS);
+    const hide = ({ token = null, minDisplayMs = null, force = false } = {}) => {
+      if (token !== null && token !== activeToken && !force) return;
+      clearTimeout(failsafeTimer);
+      const minMs = minDisplayMs ?? (isBootCycle ? BOOT_MIN_DISPLAY_MS : NAV_MIN_DISPLAY_MS);
+      const wait = force ? 0 : Math.max(0, minMs - (Date.now() - shownAt));
+      const myToken = activeToken;
+      isBootCycle = false;
+      setTimeout(() => {
+        if (myToken !== activeToken && !force) return;
+        document.documentElement.classList.remove('site-booting', 'site-transitioning');
+        document.documentElement.removeAttribute('aria-busy');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (myToken === activeToken || force) {
+              loader.classList.add('is-dismissed');
+            }
+          });
+        });
+      }, wait);
+    };
+
+    window.__FOUNDATION_LOADER__ = {
+      show,
+      hide,
+      getActiveToken: () => activeToken,
+    };
+
+    armFailsafe(activeToken, BOOT_MAX_WAIT_MS);
   }
 })();

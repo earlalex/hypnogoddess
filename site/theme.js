@@ -482,5 +482,6 @@ export function mountHypnoGoddessHomeIfActive() {
 }
 
 window.addEventListener('pageLoaded', () => {
-  requestAnimationFrame(mountHypnoGoddessHomeIfActive);
+  // Mount synchronously while Foundation's branded transition loader covers #app (zero flash of core HTML!)
+  mountHypnoGoddessHomeIfActive();
 });
