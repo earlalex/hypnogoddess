@@ -288,23 +288,23 @@ export function mountHypnoMagicStage(containerEl) {
   });
   rootGroup.add(cardGroup);
 
-  // 5. 3D SWINGING GOLDEN POCKET-WATCH PENDULUM
+  // 5. 3D SWINGING GOLDEN POCKET-WATCH PENDULUM (Anchored above top frustum edge so chain drops seamlessly from the top)
   const pendulumPivot = new THREE.Group();
-  pendulumPivot.position.set(0, 4.9, 1.8);
+  pendulumPivot.position.set(0, 9.2, 1.8);
   const chainMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.016, 0.016, 3.3, 8),
+    new THREE.CylinderGeometry(0.018, 0.018, 12.0, 8),
     goldRingMat
   );
-  chainMesh.position.y = -1.65;
+  chainMesh.position.y = -1.75; // spans from fob (-7.75) up to +4.25 above pivot (world y = +13.45)
   pendulumPivot.add(chainMesh);
 
   const fobCase = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.12, 32), goldRingMat);
   fobCase.rotation.x = Math.PI / 2;
-  fobCase.position.y = -3.45;
+  fobCase.position.y = -7.75;
   pendulumPivot.add(fobCase);
 
   const fobGem = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 20), violetRingMat);
-  fobGem.position.set(0, -3.45, 0.06);
+  fobGem.position.set(0, -7.75, 0.06);
   pendulumPivot.add(fobGem);
   rootGroup.add(pendulumPivot);
 
@@ -315,7 +315,7 @@ export function mountHypnoMagicStage(containerEl) {
   let curMouseY = 0;
   let cardBurstEnergy = 0;
   let rippleTime = -10;
-  let pendulumBoost = 0.28;
+  let pendulumBoost = 0.13;
 
   const onPointerMove = (e) => {
     const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
@@ -344,7 +344,7 @@ export function mountHypnoMagicStage(containerEl) {
 
     // Decay interactive bursts
     cardBurstEnergy *= 0.94;
-    pendulumBoost = Math.max(0.24, pendulumBoost * 0.988);
+    pendulumBoost = Math.max(0.11, pendulumBoost * 0.988);
 
     // Rotate stardust & ripple wave
     stardust.rotation.z = t * 0.055;
@@ -415,7 +415,7 @@ export function mountHypnoMagicStage(containerEl) {
       rippleTime = clock.getElapsedTime();
     },
     swingPendulum() {
-      pendulumBoost = 0.72;
+      pendulumBoost = 0.34;
     },
     destroy() {
       destroyed = true;
