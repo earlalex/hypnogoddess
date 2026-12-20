@@ -1,9 +1,9 @@
 /**
  * site/site.js — HypnoGoddess® (Dr. Pamela Vaden, NMD) Thin Overlay Controller for Foundation
  *
- * Ports 100% of hypnogoddess.org's real products, hypnotherapy sessions, 2027 Global Tour stops,
- * official @HypnoGoddess YouTube videos, 22 real gallery photos, bio, and Google Calendar booking
- * directly onto Foundation Framework — with ZERO fake or dummy Foundation seed items.
+ * Wires ALL 46 separate 2027 World Tour stops onto /events, all 5 real merch items + 4 priced
+ * hypnotherapy sessions onto /shop, all 47 real Instagram/stage/magic photos onto /gallery,
+ * and 7 official @HypnoGoddess YouTube videos onto /videos — with ZERO filler/dummy items.
  */
 import { addAction, addFilter } from '../core/hooks.js';
 import { mountHypnoGoddessHomeIfActive } from './theme.js';
@@ -58,7 +58,7 @@ function buildYouTubeVideoRecord(v) {
 }
 
 export async function initSiteOverlay() {
-  // 1. Mount bespoke homepage immediately if currently on / or /home
+  // 1. Mount whimsical interactive homepage + Three.js 3D magic stage if on / or /home
   mountHypnoGoddessHomeIfActive();
 
   // 2. /shop Catalog — 5 Real Merch Items + 4 Priced Hypnotherapy Tiers + 2 Live Booking Offerings
@@ -69,7 +69,6 @@ export async function initSiteOverlay() {
     return [...HYPNOGODDESS_PRODUCTS, ...customAdminProducts];
   });
 
-  // 2b. Clean price & inquiry labels on /shop for custom-order merch & event bookings (never display "$0.00 FREE" on physical shirts/candles/shows!)
   addAction('shop_after_render', () => {
     const cards = document.querySelectorAll('#shop-products-container .card');
     cards.forEach((card) => {
@@ -78,17 +77,15 @@ export async function initSiteOverlay() {
       if (!matched) return;
 
       if (matched.priceOnRequest) {
-        // Swap FREE ($0.00) text to Custom Order / Inquire
         card.querySelectorAll('*').forEach((el) => {
           if (el.children.length === 0 && /FREE \(\$0\.00\)/i.test(el.textContent || '')) {
             el.textContent = matched.category === 'Live Shows & Keynotes' ? 'Custom Event Quote' : 'Custom Order / Inquire';
-            el.style.color = '#F5D37F';
+            el.style.color = '#FAE096';
           }
           if (el.children.length === 0 && /Unlimited Digital/i.test(el.textContent || '')) {
             el.textContent = matched.category === 'Live Shows & Keynotes' ? '✦ Live Event / Speaking' : '✦ Official HypnoGoddess Merch';
           }
         });
-        // Wire Add to Cart button -> /contact inquiry for custom-priced items
         const addBtn = card.querySelector('.add-to-cart-btn, button[data-product-id]');
         if (addBtn) {
           addBtn.textContent = matched.category === 'Live Shows & Keynotes' ? 'Request Booking Quote' : 'Inquire / Custom Order';
@@ -110,37 +107,38 @@ export async function initSiteOverlay() {
     });
   });
 
-  // 3. /events Catalog — All 12 Real 2027 Global Tour Stops (Zero Fake/Dummy Foundation Events)
+  // 3. /events Catalog — ALL 46 SEPARATE WORLD TOUR 2027 EVENTS!
   addFilter('events_catalog', (existing) => {
     const customEvents = (existing || []).filter((e) => !isFoundationDummy(e));
     const tourEvents = TOUR_2027_STOPS.map((stop) => ({
       id: stop.id,
-      title: `HypnoGoddess 2027 Global Tour — ${stop.city}`,
+      title: `${stop.flag} ${stop.city} — HypnoGoddess World Tour 2027`,
       description: stop.description,
       date: stop.date,
       startTime: `${stop.dateDisplay} · ${stop.startTime}`,
+      region: stop.region,
       location: {
         type: 'in-person',
         venueName: stop.venueName,
         address: stop.address
       },
-      flyerUrl: './assets/images/tour-2027-poster.webp',
-      bannerUrl: './assets/images/hypnogoddess-banner-2027.webp',
-      externalUrl: '/contact',
-      externalCtaLabel: 'Tickets / Promoter Inquiry',
+      flyerUrl: stop.image,
+      bannerUrl: './assets/images/world-tour-2027-flyer.webp',
+      externalUrl: `/contact?subject=${encodeURIComponent(`2027 World Tour Inquiry: ${stop.city} (${stop.dateDisplay})`)}`,
+      externalCtaLabel: 'Tickets / Venue Inquiry',
       secondaryExternalUrl: BOOKING_CALENDAR_URL,
       secondaryExternalLabel: 'Book Private Session ↗',
       tickets: [
         {
           id: `${stop.id}-rsvp`,
-          name: `${stop.city} Show Alert & VIP Interest List`,
+          name: `${stop.city} (${stop.dateDisplay}) — VIP Alert & Interest RSVP`,
           price: 0,
           quantityAvailable: 500
         }
       ],
       lineup: {
         hosts: ['Dr. Pamela Vaden, NMD (HypnoGoddess®)'],
-        headliners: ['HypnoGoddess — Live Stand-Up Comedy & Stage Hypnosis']
+        headliners: [`HypnoGoddess World Tour 2027 · ${stop.region} Leg`]
       }
     }));
     return [...tourEvents, ...customEvents];
@@ -149,10 +147,10 @@ export async function initSiteOverlay() {
   addAction('events_after_render', () => {
     const heroTitle = document.getElementById('events-hero-title');
     const heroSub = document.getElementById('events-hero-subtitle');
-    if (heroTitle) heroTitle.textContent = 'HypnoGoddess® — 2027 Global Tour';
+    if (heroTitle) heroTitle.textContent = `HypnoGoddess® World Tour 2027 (${TOUR_2027_STOPS.length} Stops)`;
     if (heroSub) {
       heroSub.textContent =
-        'Live stand-up comedy, mind-bending stage hypnosis, and quantum mind-science showcases spanning Asia, South America, Africa, Europe & Australia.';
+        'One Mic. Every Continent. All Energy. No Limits. Every individual stop across Asia, South America, Africa, Australia, USA (Texas Leg) & Europe — You Will Feel It. You Will Remember It.';
     }
 
     document.querySelectorAll('#app section').forEach((el) => {
@@ -161,17 +159,17 @@ export async function initSiteOverlay() {
         el.style.display = 'none';
       } else if (/San Francisco|Ascension Avenue Summit 2026|zero-build web tech/i.test(txt)) {
         el.innerHTML = `
-          <div style="max-width:1160px;margin:0 auto;padding:0 1.25rem;">
-            <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.75rem;align-items:center;padding:1.5rem;">
-              <div style="border-radius:14px;overflow:hidden;max-width:420px;margin:0 auto;">
-                <img src="./assets/images/tour-2027-poster.webp" alt="HypnoGoddess 2027 Global Tour Poster" style="width:100%;height:auto;display:block;" />
+          <div style="max-width:1180px;margin:0 auto;padding:0 1.25rem;">
+            <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.75rem;align-items:center;padding:1.5rem;border:1px solid rgba(232,190,96,0.45);">
+              <div style="border-radius:16px;overflow:hidden;max-width:440px;margin:0 auto;">
+                <img src="./assets/images/world-tour-2027-flyer.webp" alt="HypnoGoddess World Tour 2027 Official Master Flyer" style="width:100%;height:auto;display:block;" />
               </div>
-              <div style="display:flex;flex-direction:column;gap:0.8rem;">
-                <span style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(229,184,87,0.16);color:#F5D37F;font-size:0.74rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">2027 WORLD TOUR · MORE DATES COMING</span>
-                <h2 style="margin:0;font-family:'Cinzel',Georgia,serif;font-size:clamp(1.4rem,2.8vw,2.1rem);color:#ffffff;">Beijing · Singapore · Tokyo · Osaka · Lima · Lagos · London · Nairobi · Dar es Salaam · Perth · Brisbane · Europe</h2>
-                <p style="margin:0;color:#C2B8D9;line-height:1.65;">Catch Dr. Pamela Vaden (HypnoGoddess®) live across 5 continents in 2027, including a confirmed London showcase at <strong>The Camden Club (June 2, 2027)</strong> and an autumn multi-country European run (September–November 2027).</p>
+              <div style="display:flex;flex-direction:column;gap:0.85rem;">
+                <span style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(232,190,96,0.16);color:#FAE096;font-size:0.74rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;">THE ENERGY. THE EXPERIENCE. THE GODDESS.</span>
+                <h2 style="margin:0;font-family:'Cinzel',Georgia,serif;font-size:clamp(1.45rem,2.8vw,2.15rem);color:#ffffff;">${TOUR_2027_STOPS.length} Individual World Tour 2027 Shows</h2>
+                <p style="margin:0;color:#CABEE4;line-height:1.68;">From Seoul, Beijing, Singapore, Tokyo, Osaka, and Lima to Lagos, Nairobi, Dar es Salaam, Perth, Brisbane, Houston, San Antonio, and 33 European cities spanning Stockholm to Amsterdam — scroll below to RSVP or inquire for any individual city stop.</p>
                 <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.35rem;">
-                  <a href="/contact" data-link class="hg-btn-gold" style="padding:11px 22px;font-size:0.88rem;">Book HypnoGoddess For Your Venue</a>
+                  <a href="/contact" data-link class="hg-btn-gold" style="padding:11px 22px;font-size:0.88rem;">Book HypnoGoddess For Your City</a>
                   <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:11px 20px;font-size:0.88rem;">Book Private Session ↗</a>
                 </div>
               </div>
@@ -182,10 +180,10 @@ export async function initSiteOverlay() {
     });
   });
 
-  // 4. /gallery — All 22 Real Local Photos (20 Stage/Street/Workshop + Tour Poster + Official Banner)
+  // 4. /gallery — All 47 Real Photos (Instagram @hypnogoddessisis + Curated Stage/Magic + Flyers)
   addFilter('gallery_items', () => HYPNOGODDESS_GALLERY);
 
-  // 5. /videos — Real Official @HypnoGoddess YouTube Videos (Zero M7lc1UVf-VE Placeholders!)
+  // 5. /videos — Real Official @HypnoGoddess YouTube Videos
   addFilter('video_library_catalog', (existing) => {
     const customVids = (existing || []).filter((v) => !isFoundationDummy(v));
     return [...customVids, ...HYPNOGODDESS_VIDEOS.map(buildYouTubeVideoRecord)];
@@ -200,7 +198,7 @@ export async function initSiteOverlay() {
       accessMode: 'free',
       bundlePrice: 0,
       includedInSubscription: true,
-      poster: './assets/images/hypnogoddess-banner-2027.webp'
+      poster: './assets/images/world-tour-2027-flyer.webp'
     },
     {
       id: 'pl-hg-street',
@@ -210,11 +208,11 @@ export async function initSiteOverlay() {
       accessMode: 'free',
       bundlePrice: 0,
       includedInSubscription: true,
-      poster: './assets/images/gallery/pic-3.jpg'
+      poster: './assets/images/ig/ig-post-02.jpg'
     }
   ]);
 
-  // 6. /about Page Customization — Replace Generic Foundation Pillars & Timeline with Dr. Pamela Vaden's Real Story & Policies
+  // 6. /about Page Customization
   addAction('about_after_render', () => {
     const setById = (id, text) => {
       const el = document.getElementById(id);
@@ -231,14 +229,13 @@ export async function initSiteOverlay() {
     );
     setById(
       'val-ai-automation',
-      'Kill Tony, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, SXSW, Black Women in Comedy Laff Fest, and 12 European countries — blending sharp stand-up with live hypnosis.'
+      'Kill Tony, Laugh Factory Hollywood, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, The Space Las Vegas, SXSW, and 33+ European tour dates.'
     );
     setById(
       'val-modular-architecture',
       'Creator of The Quantum Mechanics of Hypnosis and The ICON Maker Method — empowering speakers, performers, youth programs, and private celebrity clients worldwide.'
     );
 
-    // Replace generic pillar card titles & timeline with authentic Dr. Pamela Vaden career milestones + Merchant Policies
     document.querySelectorAll('#app h3, #app h4').forEach((h) => {
       const t = (h.textContent || '').trim();
       if (/Zero-Build/i.test(t)) h.textContent = 'Naturopathic & Harvard Foundation';
@@ -252,27 +249,27 @@ export async function initSiteOverlay() {
       timeline.innerHTML = `
         <div style="display:grid;gap:1rem;max-width:860px;margin:0 auto;">
           <div class="card" style="padding:1.25rem;">
-            <strong style="color:#F5D37F;">Medicine &amp; Personal Resilience</strong>
+            <strong style="color:#FAE096;">Medicine &amp; Personal Resilience</strong>
             <p style="margin:6px 0 0;">Earned Doctorate in Naturopathic Medicine (NMD) with academic research training through Harvard University; after conquering a rare form of cancer, dedicated her practice to non-invasive mind-body healing and NET.</p>
           </div>
           <div class="card" style="padding:1.25rem;">
-            <strong style="color:#F5D37F;">Comedy Clubs, Festivals &amp; 12 European Countries</strong>
-            <p style="margin:6px 0 0;">Featured on Kill Tony, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, Planet Hollywood, SXSW, Black Women in Comedy Laff Fest, and Charlie Mac’s Laugh After Dark special — touring across 12 European countries.</p>
+            <strong style="color:#FAE096;">Comedy Clubs, Festivals &amp; International Stages</strong>
+            <p style="margin:6px 0 0;">Featured on Kill Tony, Laugh Factory Hollywood, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, The Space Las Vegas, House of Comedy, SXSW, and Charlie Mac’s Laugh After Dark special.</p>
           </div>
           <div class="card" style="padding:1.25rem;">
-            <strong style="color:#F5D37F;">HypnoThoughts Live, DMT Quest &amp; D.F.E.C.T. Collaboration</strong>
+            <strong style="color:#FAE096;">HypnoThoughts Live, DMT Quest &amp; D.F.E.C.T. Collaboration</strong>
             <p style="margin:6px 0 0;">Two-time HypnoThoughts Live presenter, ICBCH &amp; DMT Quest speaker, ISHA member, creator of <em>The ICON Maker Method</em>, and real-world muse (with permission) for Dr. Elampa “Dibịa” Tomèn in Innertainment Media’s Spirit-Fi series <em>D.F.E.C.T.</em></p>
           </div>
           <div class="card" style="padding:1.25rem;" id="policies">
-            <strong style="color:#F5D37F;">2027 Global Tour &amp; Merchant Policies</strong>
-            <p style="margin:6px 0 0;">Expanding worldwide in 2027 across Asia, South America, Africa, Europe, and Australia (with an Antarctica expedition in planning toward all 7 continents). Official HypnoGoddess merch ships direct from Phoenix, AZ ($5.00 standard single-item shipping). For refunds, custom orders, or legal inquiries, contact <a href="mailto:${HYPNOGODDESS_CONTACT.email}" style="color:#F5D37F;">${HYPNOGODDESS_CONTACT.email}</a> or ${HYPNOGODDESS_CONTACT.phoneDisplay}.</p>
+            <strong style="color:#FAE096;">2027 World Tour (46 Stops) &amp; Merchant Policies</strong>
+            <p style="margin:6px 0 0;">Touring across Asia, South America, Africa, Australia, Texas, and 33 European cities in 2027. Official HypnoGoddess merch ships direct from Phoenix, AZ ($5.00 standard single-item shipping). Contact <a href="mailto:${HYPNOGODDESS_CONTACT.email}" style="color:#FAE096;">${HYPNOGODDESS_CONTACT.email}</a> or ${HYPNOGODDESS_CONTACT.phoneDisplay}.</p>
           </div>
         </div>
       `;
     }
   });
 
-  // 7. /contact Page Enhancement — Inject Direct Google Calendar Booking Banner + Pre-fill ?subject=
+  // 7. /contact Page — Direct Google Calendar Booking Banner + ?subject= Pre-fill
   window.addEventListener('pageLoaded', () => {
     const p = (window.location.pathname || '').replace(/\/+$/, '');
     if (p !== '/contact') return;
@@ -284,11 +281,11 @@ export async function initSiteOverlay() {
       bar.id = 'hg-direct-booking-bar';
       bar.style.cssText = 'max-width:1180px;margin:2rem auto 0;padding:0 1.25rem;';
       bar.innerHTML = `
-        <div class="card" style="padding:1.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;border:1px solid rgba(229,184,87,0.42);">
+        <div class="card" style="padding:1.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;border:1px solid rgba(232,190,96,0.48);">
           <div style="max-width:640px;">
-            <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#E5B857;">INSTANT SESSION SCHEDULING</p>
+            <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
             <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly on Dr. Pamela Vaden&rsquo;s Google Calendar</h2>
-            <p style="margin:0;color:#C2B8D9;font-size:0.92rem;">Choose Demonstration ($60), Novelty ($100), Clinical Therapy ($200/hr), or Biospiritual / QHHT ($250/hr) — or use the form below for Comedy Shows, Keynotes, Tour Dates, or Custom Merch Orders.</p>
+            <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($60), Novelty ($100), Clinical Therapy ($200/hr), or Biospiritual / QHHT ($250/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold">✦ Open Google Calendar Booking ↗</a>
@@ -298,7 +295,6 @@ export async function initSiteOverlay() {
       `;
       app.prepend(bar);
 
-      // Pre-fill subject/message if routed from a merch/show inquiry button
       const qs = new URLSearchParams(window.location.search || '');
       const subjectParam = qs.get('subject');
       if (subjectParam) {
@@ -329,5 +325,5 @@ export async function initSiteOverlay() {
     'D.F.E.C.T.'
   ]);
 
-  console.log('[HypnoGoddess Overlay]: Cosmic Violet & Gold theme, 5 merch items, 4 session tiers, 12 tour stops, 7 YouTube videos & 22 gallery photos active.');
+  console.log(`[HypnoGoddess Overlay]: 3D Three.js Magic Stage, ${TOUR_2027_STOPS.length} separate World Tour 2027 events, ${HYPNOGODDESS_GALLERY.length} photos & 11 store offerings active.`);
 }

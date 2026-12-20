@@ -60,11 +60,11 @@ const HEAD_INJECT_HTML = `
   <meta name="twitter:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD" />
   <meta name="twitter:description" content="Hypnosis • Comedy • Science • Transformation. Clinical hypnotherapy, 2027 Global Tour, keynote speaking &amp; official merch." />
   <meta name="twitter:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
-  <link rel="preload" as="image" href="./assets/images/hypnogoddess-banner-2027.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="./assets/images/hypnogoddess-logo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/world-tour-2027-flyer.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/ig/ig-post-09.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,16 +112,16 @@ const HEAD_INJECT_HTML = `
       },
       {
         "@type": "EventSeries",
-        "name": "HypnoGoddess 2027 Global Tour",
-        "startDate": "2027-04-24",
-        "endDate": "2027-11-30",
+        "name": "HypnoGoddess World Tour 2027 — One Mic. Every Continent.",
+        "startDate": "2027-04-16",
+        "endDate": "2027-09-25",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "performer": {
           "@type": "Person",
           "name": "HypnoGoddess (Dr. Pamela Vaden, NMD)"
         },
-        "image": "https://hypnogoddess.pages.dev/assets/images/tour-2027-poster.jpg",
-        "description": "HypnoGoddess 2027 Global Tour spanning Beijing, Singapore, Tokyo, Osaka, Lima, Lagos, London (The Camden Club), Nairobi, Dar es Salaam, Perth, Brisbane, and Europe."
+        "image": "https://hypnogoddess.pages.dev/assets/images/world-tour-2027-flyer.jpg",
+        "description": "46-stop HypnoGoddess World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European dates."
       }
     ]
   }

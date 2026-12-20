@@ -1,7 +1,6 @@
 /**
- * site/home-template.js — Bespoke Editorial Homepage for HypnoGoddess® (Dr. Pamela Vaden, NMD)
- * Built directly from her uploaded 2027 Global Tour Poster, Official Widescreen Banner,
- * and 100% real services, merch, testimonials, gallery, and articles from hypnogoddess.org.
+ * site/home-template.js — Whimsical, Interactive "Now You See Me" × World Tour 2027
+ * Homepage for HypnoGoddess® (Dr. Pamela Vaden, NMD).
  */
 import {
   BOOKING_CALENDAR_URL,
@@ -26,34 +25,46 @@ export function renderHypnoGoddessHomeHTML() {
   const sessionItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'Hypnotherapy Sessions');
   const merchItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'HypnoGoddess Merch');
   const stageItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'Live Shows & Keynotes');
-  const galleryPreview = HYPNOGODDESS_GALLERY.slice(2, 10);
+  const igHighlights = HYPNOGODDESS_GALLERY.slice(1, 13);
+
+  const regionCounts = {
+    All: TOUR_2027_STOPS.length,
+    Asia: TOUR_2027_STOPS.filter((s) => s.region === 'Asia').length,
+    'South America': TOUR_2027_STOPS.filter((s) => s.region === 'South America').length,
+    Africa: TOUR_2027_STOPS.filter((s) => s.region === 'Africa').length,
+    Australia: TOUR_2027_STOPS.filter((s) => s.region === 'Australia').length,
+    'USA — Texas Leg': TOUR_2027_STOPS.filter((s) => s.region === 'USA — Texas Leg').length,
+    Europe: TOUR_2027_STOPS.filter((s) => s.region === 'Europe').length
+  };
 
   return `
     <div class="hg-home">
 
       <!-- =================================================================
-           1. COSMIC DUAL-IDENTITY HERO (Official Banner + Portrait + CTAs)
+           1. LIVE 3D THREE.JS MAGICAL HERO STAGE ("NOW YOU SEE ME" VIBES)
            ================================================================= -->
-      <section class="hg-hero">
-        <div class="hg-container">
-          <div class="hg-banner-frame">
-            <img
-              src="./assets/images/hypnogoddess-banner-2027.webp"
-              alt="HypnoGoddess — Dr. Pamela Vaden, NMD: Hypnosis, Comedy, Science, Transformation — Shift Your Mind, Change Your Reality"
-              class="hg-banner-img"
-              width="1920"
-              height="320"
-              fetchpriority="high"
-            />
-          </div>
+      <section class="hg-hero-stage" id="magic-hero">
+        <div class="hg-three-stage" id="hg-three-stage" aria-hidden="true"></div>
 
+        <div class="hg-container">
           <div class="hg-hero-grid">
             <div>
-              <p class="hg-eyebrow">✦ DOCTOR · HYPNOTIST · COMEDIAN · ICONMAKER</p>
-              <h1 class="hg-hero-title">HypnoGoddess®</h1>
-              <p class="hg-hero-script">&ldquo;Shift Your Mind... Change Your Reality.&rdquo;</p>
+              <p class="hg-flyer-kicker">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
+              <h1 class="hg-flyer-wordmark">
+                <span class="hg-word-hypno">HYPNO</span>
+                <span class="hg-word-goddess">Goddess</span>
+              </h1>
+
+              <div class="hg-eye-divider">
+                <span>👁 WORLD TOUR 2027</span>
+              </div>
+
+              <p class="hg-hero-tagline-script">
+                One Mic. Every Continent. All Energy. No Limits.
+              </p>
+
               <p class="hg-subcopy">
-                <strong>Dr. Pamela Vaden, NMD</strong> bridges Doctorate-level naturopathic medicine, Harvard academic research training, neuropsychology, and razor-sharp international stand-up comedy — delivering <strong>hypnosis that heals</strong>, comedy that connects, and subconscious transformation that lasts.
+                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets theatrical magic: <em>You will feel it. You will remember it.</em>
               </p>
 
               <div class="hg-hero-ctas">
@@ -61,44 +72,54 @@ export function renderHypnoGoddessHomeHTML() {
                   ✦ Book Your Session ↗
                 </a>
                 <a href="/events" data-link class="hg-btn-violet">
-                  🌍 2027 Global Tour Dates
+                  🌍 All ${TOUR_2027_STOPS.length} World Tour Events
                 </a>
                 <a href="/shop" data-link class="hg-btn-ghost">
                   Shop Merch &amp; Sessions
                 </a>
               </div>
 
-              <div class="hg-cred-strip" aria-label="Credentials and highlights">
-                <span class="hg-cred-pill">Doctorate of Naturopathic Medicine</span>
-                <span class="hg-cred-pill">Harvard Research Training</span>
-                <span class="hg-cred-pill">NET Practitioner</span>
-                <span class="hg-cred-pill">Kill Tony &amp; SXSW</span>
-                <span class="hg-cred-pill">12 European Countries</span>
-                <span class="hg-cred-pill">ISHA Member</span>
+              <!-- Interactive 3D Stage Controls -->
+              <div class="hg-spell-bar" role="group" aria-label="Interactive 3D magic stage controls">
+                <button type="button" class="hg-spell-btn" id="hg-btn-replay-intro">✨ Replay 3D Magic Intro</button>
+                <button type="button" class="hg-spell-btn" id="hg-btn-scatter-cards">🃏 Scatter 3D Cards</button>
+                <button type="button" class="hg-spell-btn" id="hg-btn-cast-ripple">🌀 Cast Trance Ripple</button>
+                <button type="button" class="hg-spell-btn" id="hg-btn-swing-pendulum">🕰️ Swing Pendulum</button>
               </div>
             </div>
 
-            <div class="hg-hero-card">
-              <img
-                src="./assets/images/hypnogoddess-hero-portrait.webp"
-                alt="Dr. Pamela Vaden — HypnoGoddess"
-                class="hg-hero-portrait"
-                width="640"
-                height="640"
-                loading="eager"
-              />
+            <!-- Interactive Magical Portrait Medallion -->
+            <div class="hg-magic-medallion">
+              <div class="hg-medallion-frame">
+                <img
+                  id="hg-hero-active-photo"
+                  src="./assets/images/ig/ig-post-09.jpg"
+                  alt="HypnoGoddess — Dr. Pamela Vaden conjuring golden light"
+                  width="640"
+                  height="800"
+                  fetchpriority="high"
+                />
+              </div>
+
+              <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
+                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ig-post-09.jpg" data-alt="HypnoGoddess conjuring golden light">✦ The Sorceress</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
+              </div>
+
               <div class="hg-hero-statbar">
                 <div>
-                  <strong>4 Tiers</strong>
-                  <span>$60–$250 Sessions</span>
-                </div>
-                <div>
-                  <strong>12+ Stops</strong>
+                  <strong>${TOUR_2027_STOPS.length} Stops</strong>
                   <span>2027 World Tour</span>
                 </div>
                 <div>
-                  <strong>Phoenix</strong>
-                  <span>&amp; Worldwide</span>
+                  <strong>$60–$250</strong>
+                  <span>4 Session Tiers</span>
+                </div>
+                <div>
+                  <strong>6 Regions</strong>
+                  <span>Every Continent</span>
                 </div>
               </div>
             </div>
@@ -107,43 +128,151 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           2. 2027 GLOBAL TOUR SPOTLIGHT (Uploaded Tour Poster + 12 Stops)
+           2. INTERACTIVE "PICK YOUR CARD" MIND-READ ILLUSION LAB
+           ================================================================= -->
+      <section class="hg-section" id="illusion-lab">
+        <div class="hg-container">
+          <div class="hg-illusion-lab">
+            <div style="text-align:center;max-width:740px;margin:0 auto;">
+              <p class="hg-eyebrow" style="justify-content:center;">✦ INTERACTIVE SUBCONSCIOUS EXPERIMENT</p>
+              <h2 class="hg-heading">Choose One Card &amp; <span class="hg-script-accent">Reveal Your Trance Archetype</span></h2>
+              <p class="hg-subcopy" style="margin:0 auto;">
+                Don&rsquo;t overthink it. Let your eye lock onto the symbol pulling your attention right now, tap the card to flip it, and watch how Dr. Pam reads your subconscious entry point.
+              </p>
+            </div>
+
+            <div class="hg-tarot-grid" id="hg-tarot-grid">
+              <button type="button" class="hg-magic-card" data-archetype="oracle">
+                <div class="hg-magic-card-face hg-magic-card-front">
+                  <span class="hg-card-glyph" aria-hidden="true">👁</span>
+                  <strong style="font-family:'Cinzel',serif;color:#FAE096;letter-spacing:0.12em;">THE ALL-SEEING EYE</strong>
+                  <span style="font-size:0.8rem;color:#C8B8E8;">Tap to Flip &amp; Reveal</span>
+                </div>
+                <div class="hg-magic-card-face hg-magic-card-back">
+                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
+                  <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Quantum Visionary</strong>
+                  <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You notice patterns others miss and crave deep soul clarity beyond surface habits.</p>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Biospiritual / QHHT ($250)</span>
+                </div>
+              </button>
+
+              <button type="button" class="hg-magic-card" data-archetype="pendulum">
+                <div class="hg-magic-card-face hg-magic-card-front">
+                  <span class="hg-card-glyph" aria-hidden="true">☾</span>
+                  <strong style="font-family:'Cinzel',serif;color:#FAE096;letter-spacing:0.12em;">THE CRESCENT WATCH</strong>
+                  <span style="font-size:0.8rem;color:#C8B8E8;">Tap to Flip &amp; Reveal</span>
+                </div>
+                <div class="hg-magic-card-face hg-magic-card-back">
+                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
+                  <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Deep Alchemist</strong>
+                  <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You are ready to dissolve anxiety, old habits, or weight/craving loops at the subconscious root.</p>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Clinical Therapy ($200/hr)</span>
+                </div>
+              </button>
+
+              <button type="button" class="hg-magic-card" data-archetype="spark">
+                <div class="hg-magic-card-face hg-magic-card-front">
+                  <span class="hg-card-glyph" aria-hidden="true">✦</span>
+                  <strong style="font-family:'Cinzel',serif;color:#FAE096;letter-spacing:0.12em;">THE GOLDEN SPARK</strong>
+                  <span style="font-size:0.8rem;color:#C8B8E8;">Tap to Flip &amp; Reveal</span>
+                </div>
+                <div class="hg-magic-card-face hg-magic-card-back">
+                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
+                  <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Curious Skeptic</strong>
+                  <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You want to feel hypnosis firsthand with real arm-levitation and mind-body proof in 30 minutes.</p>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Demonstration ($60 / 30m)</span>
+                </div>
+              </button>
+
+              <button type="button" class="hg-magic-card" data-archetype="crown">
+                <div class="hg-magic-card-face hg-magic-card-front">
+                  <span class="hg-card-glyph" aria-hidden="true">♛</span>
+                  <strong style="font-family:'Cinzel',serif;color:#FAE096;letter-spacing:0.12em;">THE CROWNED LOTUS</strong>
+                  <span style="font-size:0.8rem;color:#C8B8E8;">Tap to Flip &amp; Reveal</span>
+                </div>
+                <div class="hg-magic-card-face hg-magic-card-back">
+                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
+                  <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Magnetic Icon</strong>
+                  <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You thrive on storytelling, creative flow, and stage energy — ready for hypnotic immersion &amp; ICON presence.</p>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Novelty ($100) or Live Show</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="hg-illusion-result" id="hg-illusion-result" aria-live="polite">
+              <div>
+                <p style="margin:0 0 4px;font-size:0.74rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;text-transform:uppercase;">SUBCONSCIOUS MATCH UNLOCKED</p>
+                <p id="hg-illusion-result-text" style="margin:0;color:#F9F5FF;font-size:0.96rem;"></p>
+              </div>
+              <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 20px;font-size:0.84rem;">Book Matched Session ↗</a>
+                <button type="button" id="hg-reset-cards" class="hg-btn-ghost" style="padding:10px 16px;font-size:0.84rem;">Shuffle &amp; Try Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. WORLD TOUR 2027 INTERACTIVE EXPLORER (ALL 46 SEPARATE STOPS!)
            ================================================================= -->
       <section class="hg-section hg-section-alt" id="tour-2027">
         <div class="hg-container">
           <div class="hg-tour-grid">
             <div class="hg-tour-poster-wrap">
               <img
-                src="./assets/images/tour-2027-poster.webp"
-                alt="HypnoGoddess 2027 Global Tour Poster — Beijing, Singapore, Tokyo, Osaka, Lima, Lagos, London, Nairobi, Dar es Salaam, Perth, Brisbane & Europe"
-                width="1100"
-                height="1468"
+                src="./assets/images/world-tour-2027-flyer.webp"
+                alt="HypnoGoddess World Tour 2027 Master Flyer — 46 stops across Asia, South America, Africa, Australia, USA Texas Leg and Europe"
+                width="1200"
+                height="1604"
                 loading="lazy"
               />
             </div>
 
             <div>
-              <p class="hg-eyebrow">✦ ON THE ROAD · ALL 7 CONTINENTS MISSION</p>
-              <h2 class="hg-heading">2027 Global Tour</h2>
+              <p class="hg-eyebrow">✦ ONE MIC. EVERY CONTINENT.</p>
+              <h2 class="hg-heading">World Tour 2027 <span class="hg-script-accent">(${TOUR_2027_STOPS.length} Stops)</span></h2>
               <p class="hg-subcopy">
-                Bringing high-energy stand-up comedy, live stage hypnosis, and quantum mind-science activations across Asia, South America, Africa, Europe, and Australia — building toward performances across all seven continents.
+                Every single stop on Dr. Pamela Vaden&rsquo;s 2027 World Tour is listed as its own dedicated event across Asia, South America, Africa, Australia, the USA Texas Leg, and 33 European cities. Filter by continent or search your city below.
               </p>
 
-              <div class="hg-tour-list">
+              <div class="hg-tour-controls">
+                <div class="hg-tour-tabs" id="hg-tour-tabs" role="tablist" aria-label="Filter World Tour by continent">
+                  ${Object.entries(regionCounts)
+                    .map(
+                      ([region, count], i) => `
+                    <button type="button" class="hg-tour-tab ${i === 0 ? 'active' : ''}" data-region="${esc(region)}">
+                      ${esc(region)} (${count})
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <label for="hg-tour-search" class="sr-only">Search World Tour cities</label>
+                <input
+                  type="search"
+                  id="hg-tour-search"
+                  class="hg-tour-search"
+                  placeholder="Search city or country (e.g. Tokyo, Lagos, Houston, Paris, London, Amsterdam)..."
+                />
+              </div>
+
+              <div class="hg-tour-list" id="hg-tour-list">
                 ${TOUR_2027_STOPS.map(
                   (stop) => `
-                  <article class="hg-tour-stop">
-                    <span class="hg-tour-stop-city">${stop.flag} ${esc(stop.city)}</span>
+                  <a href="/events" data-link class="hg-tour-stop" data-region="${esc(stop.region)}" data-search="${esc((stop.city + ' ' + stop.dateDisplay + ' ' + stop.region + ' ' + stop.venueName).toLowerCase())}">
                     <span class="hg-tour-stop-date">${esc(stop.dateDisplay)}</span>
-                    <span class="hg-tour-stop-venue">${esc(stop.venueName)}</span>
-                  </article>
+                    <span class="hg-tour-stop-city">${stop.flag} ${esc(stop.city)}</span>
+                    <span class="hg-tour-stop-region">${esc(stop.region)} · ${esc(stop.venueName)}</span>
+                  </a>
                 `
                 ).join('')}
               </div>
 
-              <div class="hg-hero-ctas" style="margin-top: 1.6rem;">
-                <a href="/events" data-link class="hg-btn-gold">View Full Tour Schedule &amp; Details</a>
-                <a href="/contact" data-link class="hg-btn-ghost">Promoter &amp; Venue Booking Inquiry</a>
+              <div class="hg-hero-ctas" style="margin-top: 1.4rem;">
+                <a href="/events" data-link class="hg-btn-gold">Open All ${TOUR_2027_STOPS.length} Dedicated Event Pages →</a>
+                <a href="/contact" data-link class="hg-btn-ghost">Promoter &amp; Venue Inquiries</a>
               </div>
             </div>
           </div>
@@ -151,14 +280,14 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           3. HYPNOTHERAPY SESSIONS ($60 / $100 / $200 / $250) + SHOWS
+           4. HYPNOTHERAPY SESSIONS ($60–$250) + COMEDY & KEYNOTES
            ================================================================= -->
       <section class="hg-section" id="services">
         <div class="hg-container">
-          <p class="hg-eyebrow">✦ HYPNOTHERAPY: HEALING &amp; SELF-MASTERY</p>
-          <h2 class="hg-heading">Personalized Hypnotherapy Sessions</h2>
+          <p class="hg-eyebrow">✦ HYPNOTHERAPY · HEALING · SELF-MASTERY</p>
+          <h2 class="hg-heading">Personalized Sessions &amp; <span class="hg-script-accent">Live Stage Magic</span></h2>
           <p class="hg-subcopy">
-            Each session is a grounded laboratory of the mind — integrating neuroplasticity, psychoneuroimmunology, naturopathic medicine, and Neuro-Emotional Technique (NET) in Phoenix or virtually worldwide.
+            Available in-person in Phoenix, Arizona and virtually worldwide — blending naturopathic medicine, neuroplasticity, NET, and subconscious reprogramming.
           </p>
 
           <div class="hg-grid-4">
@@ -173,7 +302,7 @@ export function renderHypnoGoddessHomeHTML() {
                   </div>
                   <div class="hg-card-body">
                     <h3 class="hg-card-title">${esc(item.title.replace('Hypnotherapy Session — ', ''))}</h3>
-                    <p class="hg-card-price">$${dollars} <span style="font-size:0.8rem;font-weight:600;color:#c2b8d9;">/ ${esc(item.durationLabel)}</span></p>
+                    <p class="hg-card-price">$${dollars} <span style="font-size:0.8rem;font-weight:600;color:#cabee4;">/ ${esc(item.durationLabel)}</span></p>
                     <p class="hg-card-desc">${esc(item.description)}</p>
                     <div class="hg-card-actions">
                       <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Book Now ↗</a>
@@ -186,7 +315,6 @@ export function renderHypnoGoddessHomeHTML() {
               .join('')}
           </div>
 
-          <!-- Live Comedy Shows & Keynote Speaking -->
           <div class="hg-grid-3" style="margin-top: 2rem;">
             ${stageItems
               .map(
@@ -198,10 +326,10 @@ export function renderHypnoGoddessHomeHTML() {
                   </div>
                   <div class="hg-card-body">
                     <h3 class="hg-card-title">${esc(item.title)}</h3>
-                    <p style="margin:0;font-size:0.82rem;font-weight:700;color:#e5b857;">${esc(item.subtitle)}</p>
+                    <p style="margin:0;font-size:0.82rem;font-weight:700;color:#FAE096;">${esc(item.subtitle)}</p>
                     <p class="hg-card-desc">${esc(item.description)}</p>
                     <div class="hg-card-actions">
-                      <a href="/contact" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Request Event Booking</a>
+                      <a href="/contact" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Request Booking Quote</a>
                     </div>
                   </div>
                 </article>
@@ -213,17 +341,15 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           4. OFFICIAL HYPNOGODDESS MERCH (All 5 Real Products from hypnogoddess.org)
+           5. OFFICIAL HYPNOGODDESS MERCH (All 5 Real Products)
            ================================================================= -->
       <section class="hg-section hg-section-alt" id="merch">
         <div class="hg-container">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
             <div>
               <p class="hg-eyebrow">✦ OFFICIAL HYPNOGODDESS MERCH</p>
-              <h2 class="hg-heading">Wear Your Transformation</h2>
-              <p class="hg-subcopy">
-                Ritual tools, gold spinner pins, statement apparel, and ancestral blends crafted to anchor focus, clarity, and subconscious change.
-              </p>
+              <h2 class="hg-heading">Wear Your <span class="hg-script-accent">Transformation</span></h2>
+              <p class="hg-subcopy">MesmerPin gold fidget spinners, astrology sigil candles, ancestral Florida Water sprays, statement tees &amp; mugs.</p>
             </div>
             <a href="/shop" data-link class="hg-btn-ghost">Open Full Store (/shop) →</a>
           </div>
@@ -260,80 +386,100 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           5. VERIFIED SUCCESS STORIES
+           6. INSTAGRAM @HYPNOGODDESSISIS & STAGE PHOTO MOSAIC
            ================================================================= -->
-      <section class="hg-section" id="testimonials">
+      <section class="hg-section" id="instagram-moments">
+        <div class="hg-container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <p class="hg-eyebrow">✦ FOLLOW THE JOURNEY · @HYPNOGODDESSISIS</p>
+              <h2 class="hg-heading">Inside The <span class="hg-script-accent">Experience</span></h2>
+              <p class="hg-subcopy">Fresh snapshots from Instagram, Laugh Factory Hollywood, The Space Las Vegas, House of Comedy, street hypnosis, and illusions.</p>
+            </div>
+            <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+              <a href="${HYPNOGODDESS_CONTACT.socials.instagram}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 20px;font-size:0.85rem;">Follow @HypnoGoddessisis ↗</a>
+              <a href="/gallery" data-link class="hg-btn-ghost" style="padding:10px 20px;font-size:0.85rem;">All ${HYPNOGODDESS_GALLERY.length} Photos →</a>
+            </div>
+          </div>
+
+          <div class="hg-ig-mosaic">
+            ${igHighlights
+              .map(
+                (photo) => `
+                <a href="/gallery" data-link class="hg-ig-tile" aria-label="${esc(photo.title)}">
+                  <img src="${esc(photo.src)}" alt="${esc(photo.title)}" loading="lazy" />
+                  <span class="hg-ig-tile-cap">${esc(photo.title)}</span>
+                </a>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           7. SUCCESS STORIES + DR. PAMELA VADEN BIO + D.F.E.C.T. TIE-IN
+           ================================================================= -->
+      <section class="hg-section hg-section-alt" id="testimonials">
         <div class="hg-container">
           <p class="hg-eyebrow">✦ REAL RESULTS · STAGE &amp; CLINICAL</p>
-          <h2 class="hg-heading">Success Stories</h2>
-
+          <h2 class="hg-heading">Success <span class="hg-script-accent">Stories</span></h2>
           <div class="hg-grid-3">
             ${HYPNOGODDESS_TESTIMONIALS.map(
               (t) => `
               <article class="hg-card">
-                ${
-                  t.photo
-                    ? `<div class="hg-card-media"><img src="${esc(t.photo)}" alt="${esc(t.name)} — ${esc(t.badge)}" loading="lazy" /><span class="hg-card-badge">${esc(t.badge)}</span></div>`
-                    : ''
-                }
+                <div class="hg-card-media">
+                  <img src="${esc(t.photo)}" alt="${esc(t.name)} — ${esc(t.badge)}" loading="lazy" />
+                  <span class="hg-card-badge">${esc(t.badge)}</span>
+                </div>
                 <div class="hg-card-body">
-                  ${!t.photo ? `<span style="align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:0.72rem;font-weight:800;background:rgba(229,184,87,0.14);color:#f5d37f;">${esc(t.badge)}</span>` : ''}
-                  <p style="color:#f5d37f;margin:0;letter-spacing:2px;" aria-label="5 out of 5 stars">★★★★★</p>
-                  <p class="hg-card-desc" style="font-style:italic;color:#f6f2ff;">&ldquo;${esc(t.quote)}&rdquo;</p>
-                  <div style="padding-top:0.65rem;border-top:1px solid rgba(157,107,255,0.2);">
-                    <strong style="display:block;color:#ffffff;font-size:0.95rem;">${esc(t.name)}</strong>
-                    <span style="font-size:0.8rem;color:#c2b8d9;">${esc(t.role)}</span>
+                  <p style="color:#FAE096;margin:0;letter-spacing:2px;" aria-label="5 out of 5 stars">★★★★★</p>
+                  <p class="hg-card-desc" style="font-style:italic;color:#F9F5FF;">&ldquo;${esc(t.quote)}&rdquo;</p>
+                  <div style="padding-top:0.65rem;border-top:1px solid rgba(178,110,255,0.22);">
+                    <strong style="display:block;color:#FFFFFF;font-size:0.95rem;">${esc(t.name)}</strong>
+                    <span style="font-size:0.8rem;color:#CABEE4;">${esc(t.role)}</span>
                   </div>
                 </div>
               </article>
             `
             ).join('')}
           </div>
-        </div>
-      </section>
 
-      <!-- =================================================================
-           6. MEET DR. PAMELA VADEN, NMD + D.F.E.C.T. / DIBỊA COLLABORATION
-           ================================================================= -->
-      <section class="hg-section hg-section-alt" id="about-dr-pam">
-        <div class="hg-container">
-          <div class="hg-bio-grid">
-            <div>
+          <!-- Meet Dr. Pamela Vaden -->
+          <div class="hg-bio-grid" style="margin-top: 4rem;">
+            <div style="display:grid;gap:1rem;">
               <div class="hg-bio-photo">
-                <img src="./assets/images/dr-pamela-vaden-clinical.jpg" alt="Dr. Pamela Vaden, NMD — Founder of HypnoGoddess" loading="lazy" />
+                <img src="./assets/images/ig/ueni-38.jpg" alt="Dr. Pamela Vaden — HypnoGoddess World Tour portrait" loading="lazy" />
               </div>
-              <div class="hg-bio-photo" style="margin-top:1rem;">
-                <img src="./assets/images/dr-pamela-vaden-portrait.jpg" alt="Dr. Pamela Vaden portrait" loading="lazy" />
+              <div class="hg-bio-photo">
+                <img src="./assets/images/ig/ueni-44.jpg" alt="Dr. Pamela Vaden, NMD clinical portrait" loading="lazy" />
               </div>
             </div>
 
             <div>
               <p class="hg-eyebrow">✦ MEET THE FOUNDER</p>
-              <h2 class="hg-heading">Dr. Pamela Vaden, NMD</h2>
+              <h2 class="hg-heading">Dr. Pamela Vaden, <span class="hg-script-accent">NMD</span></h2>
               <p class="hg-subcopy" style="margin-bottom: 1rem;">
-                Professionally known as <strong>HypnoGoddess®</strong>, Dr. Pamela Vaden is a Naturopathic Doctor with academic research training through <strong>Harvard University</strong>, a <strong>Neuro-Emotional Technique (NET)</strong> practitioner, international stand-up comedian, and professional hypnotist whose career unites clinical science, human psychology, and magnetic stage comedy.
+                Professionally known as <strong>HypnoGoddess®</strong>, Dr. Pamela Vaden holds a <strong>Doctorate in Naturopathic Medicine</strong> with academic research training through <strong>Harvard University</strong>, practicing <strong>Neuro-Emotional Technique (NET)</strong> alongside clinical &amp; stage hypnosis and international stand-up comedy.
               </p>
               <p class="hg-subcopy" style="margin-bottom: 1rem;">
-                A survivor of a rare form of cancer, Dr. Pam dedicated her practice to non-invasive mind-body healing. On stage at just 5&rsquo;1&rdquo;, she has appeared on <strong>Kill Tony</strong>, <strong>LA Comedy Club at The STRAT</strong>, <strong>Jimmy Kimmel&rsquo;s Comedy Club</strong>, <strong>Planet Hollywood Casino</strong>, <strong>SXSW</strong>, and <strong>Black Women in Comedy Laff Fest</strong>, performed across <strong>12 European countries</strong>, and presented twice at <strong>HypnoThoughts Live</strong> alongside <strong>DMT Quest</strong> and the <strong>ICBCH Winter HypnoConference</strong>.
-              </p>
-              <p class="hg-subcopy">
-                Creator of <em>The Quantum Mechanics of Hypnosis</em> and <em>The ICON Maker Method</em>, she coaches private and celebrity clients in subconscious reprogramming, visibility, and peak performance — while bringing youth and family programs to schools and recovery centers.
+                After conquering a rare form of cancer, she devoted her career to non-invasive mind-body healing. On stage at just 5&rsquo;1&rdquo;, she has lit up <strong>Kill Tony</strong>, <strong>Laugh Factory Hollywood</strong>, <strong>LA Comedy Club at The STRAT</strong>, <strong>Jimmy Kimmel&rsquo;s Comedy Club</strong>, <strong>The Space Las Vegas</strong>, <strong>SXSW</strong>, and <strong>12+ European countries</strong>, while presenting twice at <strong>HypnoThoughts Live</strong>, <strong>ICBCH</strong>, and <strong>DMT Quest</strong>.
               </p>
 
               <div class="hg-dibia-banner">
-                <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#f5d37f;">✦ SPIRIT-FI CINEMA COLLABORATION</p>
-                <h3 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:1.15rem;color:#ffffff;">Real-World Inspiration for Dibịa The Oracle in D.F.E.C.T.</h3>
-                <p style="margin:0 0 12px;font-size:0.9rem;color:#dfd7f3;line-height:1.6;">
-                  With Dr. Pamela Vaden&rsquo;s blessing and creative partnership, the character <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s upcoming Spirit-Fi series <strong>D.F.E.C.T.</strong> (premiering New Year&rsquo;s Day 2027) is directly inspired by HypnoGoddess&rsquo;s real-world fusion of neuropsychology, holistic healing, and radiant mystic authority.
+                <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">✦ SPIRIT-FI CINEMA COLLABORATION</p>
+                <h3 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:1.15rem;color:#FFFFFF;">Real-World Inspiration for Dibịa The Oracle in D.F.E.C.T.</h3>
+                <p style="margin:0 0 12px;font-size:0.9rem;color:#E7DDFB;line-height:1.6;">
+                  With Dr. Pamela Vaden&rsquo;s permission and creative partnership, <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s Spirit-Fi series <strong>D.F.E.C.T.</strong> is inspired by HypnoGoddess&rsquo;s signature fusion of clinical neuroscience, hypnotic wisdom, and luminous presence.
                 </p>
-                <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
                   <a href="https://dibiatheoracle.online/" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">Visit Dibịa The Oracle ↗</a>
                   <a href="https://innertainment.media/" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 18px;font-size:0.84rem;">Explore Innertainment Media ↗</a>
                 </div>
               </div>
 
-              <div class="hg-hero-ctas" style="margin-top: 1.4rem;">
-                <a href="/about" data-link class="hg-btn-violet">Read Full Bio &amp; Credits</a>
+              <div class="hg-hero-ctas" style="margin-top: 1.35rem;">
+                <a href="/about" data-link class="hg-btn-violet">Full Bio &amp; Credits</a>
                 <a href="/videos" data-link class="hg-btn-ghost">Watch @HypnoGoddess Videos</a>
               </div>
             </div>
@@ -342,16 +488,12 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           7. THE QUANTUM MECHANICS OF HYPNOSIS — JOURNAL (All 6 Real Articles)
+           8. QUANTUM MECHANICS OF HYPNOSIS JOURNAL
            ================================================================= -->
       <section class="hg-section" id="journal">
         <div class="hg-container">
-          <p class="hg-eyebrow">✦ SCIENCE · CONSCIOUSNESS · MIND MASTERY</p>
-          <h2 class="hg-heading">The Quantum Mechanics of Hypnosis Journal</h2>
-          <p class="hg-subcopy">
-            Explore Dr. Pam&rsquo;s writings on piezoelectricity, neurotransmitter filters, subconscious wake words, smoking cessation, and weight-loss hypnotherapy.
-          </p>
-
+          <p class="hg-eyebrow">✦ MIND SCIENCE · CONSCIOUSNESS · TRANSFORMATION</p>
+          <h2 class="hg-heading">The Quantum Mechanics of <span class="hg-script-accent">Hypnosis</span></h2>
           <div class="hg-grid-3">
             ${HYPNOGODDESS_ARTICLES.map(
               (art) => `
@@ -361,7 +503,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span class="hg-card-badge">${esc(art.category)}</span>
                 </div>
                 <div class="hg-card-body">
-                  <span style="font-size:0.76rem;color:#e5b857;font-weight:700;">${esc(art.date)} · ${esc(art.readTime)}</span>
+                  <span style="font-size:0.76rem;color:#FAE096;font-weight:700;">${esc(art.date)} · ${esc(art.readTime)}</span>
                   <h3 class="hg-card-title">${esc(art.title)}</h3>
                   <p class="hg-card-desc">${esc(art.excerpt)}</p>
                   <div class="hg-card-actions">
@@ -378,45 +520,14 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           8. STAGE & STREET HYPNOSIS GALLERY PREVIEW
+           9. FINALE CTA ("YOU WILL FEEL IT. YOU WILL REMEMBER IT.")
            ================================================================= -->
-      <section class="hg-section hg-section-alt" id="gallery-preview">
-        <div class="hg-container">
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
-            <div>
-              <p class="hg-eyebrow">✦ ON &amp; OFF STAGE</p>
-              <h2 class="hg-heading">Gallery &amp; Live Moments</h2>
-              <p class="hg-subcopy">Stage hypnosis, stand-up comedy clubs, Las Vegas Strip &amp; Sixth Street hypnosis, and workshops.</p>
-            </div>
-            <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
-              <a href="/gallery" data-link class="hg-btn-gold" style="padding:10px 20px;font-size:0.86rem;">Full 22-Photo Gallery</a>
-              <a href="/videos" data-link class="hg-btn-ghost" style="padding:10px 20px;font-size:0.86rem;">Watch Official Videos</a>
-            </div>
-          </div>
-
-          <div class="hg-gallery-strip">
-            ${galleryPreview
-              .map(
-                (photo) => `
-                <a href="/gallery" data-link class="hg-gallery-tile" aria-label="${esc(photo.title)}">
-                  <img src="${esc(photo.src)}" alt="${esc(photo.title)}" loading="lazy" />
-                </a>
-              `
-              )
-              .join('')}
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           9. BEGIN YOUR TRANSFORMATION CTA
-           ================================================================= -->
-      <section class="hg-section" style="text-align:center;">
+      <section class="hg-section hg-section-alt" style="text-align:center;">
         <div class="hg-container" style="max-width:780px;">
           <p class="hg-eyebrow" style="justify-content:center;">✦ LIVE · LOVE · LAUGH · MEDICINE</p>
-          <h2 class="hg-heading">Let&rsquo;s Make Something Extraordinary Happen</h2>
+          <h2 class="hg-heading">You Will Feel It. <span class="hg-script-accent">You Will Remember It.</span></h2>
           <p class="hg-subcopy" style="margin:0 auto 1.8rem;">
-            Ready to book a private hypnotherapy session, bring HypnoGoddess to your comedy club, casino, campus, or corporate retreat, or collaborate on the 2027 Global Tour?
+            Ready to book your private hypnotherapy session, bring HypnoGoddess to your stage or festival, or lock in a 2027 World Tour venue?
           </p>
           <div class="hg-hero-ctas" style="justify-content:center;">
             <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold">✦ Schedule on Google Calendar ↗</a>
