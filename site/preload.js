@@ -271,7 +271,9 @@
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
       #site-boot-loader .sbl-logo {
         height: 112px; width: 112px; object-fit: contain;
-        filter: drop-shadow(0 0 28px rgba(232, 190, 96, 0.45));
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 52%, transparent 72%);
+        filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.94)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.62)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.24)) drop-shadow(0 0 24px rgba(232, 190, 96, 0.4));
       }
       #site-boot-loader .sbl-tagline {
         font-family: 'Cormorant Garamond', Georgia, serif;

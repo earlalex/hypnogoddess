@@ -71,7 +71,23 @@ html[data-foundation-theme='hypnogoddess'] #global-header img {
   height: 40px !important;
   width: 40px !important;
   object-fit: contain !important;
-  filter: drop-shadow(0 0 10px rgba(232, 190, 96, 0.45));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 52%, transparent 72%) !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.92))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.62))
+    drop-shadow(0 0 12px rgba(232, 190, 96, 0.38)) !important;
+}
+
+/* Soft luminous white aura behind every transparent HypnoGoddess logo instance to blend light edge pixels */
+html[data-foundation-theme='hypnogoddess'] img[src*='hypnogoddess-logo.webp'] {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 52%, transparent 72%) !important;
+  filter:
+    drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.94))
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.62))
+    drop-shadow(0 0 16px rgba(255, 255, 255, 0.24))
+    drop-shadow(0 0 22px rgba(232, 190, 96, 0.36)) !important;
 }
 
 /* --- Global Footer --- */
