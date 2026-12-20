@@ -263,8 +263,8 @@
       }
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
       #site-boot-loader .sbl-logo {
-        height: 68px; width: auto; max-width: min(260px, 72vw); object-fit: contain;
-        filter: drop-shadow(0 8px 28px rgba(157, 107, 255, 0.45));
+        height: 112px; width: 112px; object-fit: contain;
+        filter: drop-shadow(0 0 28px rgba(232, 190, 96, 0.45));
       }
       #site-boot-loader .sbl-tagline {
         font-family: 'Cormorant Garamond', Georgia, serif;

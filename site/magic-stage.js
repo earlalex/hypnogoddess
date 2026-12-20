@@ -458,9 +458,8 @@ export function launchMagicRevealIntro({ force = false, stageApi = null } = {}) 
   overlay.innerHTML = `
     <div class="hg-intro-canvas-wrap" id="hg-intro-three-host" aria-hidden="true"></div>
     <div class="hg-intro-stage">
-      <div class="hg-intro-eye" aria-hidden="true">
-        <span class="hg-intro-eye-ring"></span>
-        <span class="hg-intro-eye-pupil">👁</span>
+      <div class="hg-intro-eye" aria-hidden="true" style="width:94px;height:94px;">
+        <img src="./assets/images/hypnogoddess-logo.webp" alt="" style="width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(232,190,96,0.55));" />
       </div>
       <p class="hg-intro-kicker">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
       <div class="hg-intro-portrait-reveal">

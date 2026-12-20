@@ -95,6 +95,7 @@ const HEAD_INJECT_HTML = `
         "name": "HypnoGoddess® — Hypnotherapy & Entertainment",
         "description": "Clinical and biospiritual hypnotherapy, international stand-up comedy & stage hypnosis shows, keynote speaking, and official HypnoGoddess merchandise by Dr. Pamela Vaden, NMD.",
         "url": "https://hypnogoddess.pages.dev/",
+        "logo": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-logo.webp",
         "image": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg",
         "telephone": "+1-520-477-1870",
         "email": "middlepillarhealth@gmail.com",

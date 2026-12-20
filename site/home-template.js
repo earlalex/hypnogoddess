@@ -50,7 +50,10 @@ export function renderHypnoGoddessHomeHTML() {
         <div class="hg-container">
           <div class="hg-hero-grid">
             <div>
-              <p class="hg-flyer-kicker">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:0.65rem;flex-wrap:wrap;">
+                <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Official Crest" width="76" height="76" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(232,190,96,0.45));" fetchpriority="high" />
+                <p class="hg-flyer-kicker" style="margin:0;">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
+              </div>
               <h1 class="hg-flyer-wordmark">
                 <span class="hg-word-hypno">HYPNO</span>
                 <span class="hg-word-goddess">Goddess</span>
@@ -540,6 +543,7 @@ export function renderHypnoGoddessHomeHTML() {
            ================================================================= -->
       <section class="hg-section hg-section-alt" style="text-align:center;">
         <div class="hg-container" style="max-width:780px;">
+          <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="120" height="120" loading="lazy" style="width:120px;height:120px;object-fit:contain;margin:0 auto 1rem;display:block;filter:drop-shadow(0 0 24px rgba(232,190,96,0.42));" />
           <p class="hg-eyebrow" style="justify-content:center;">✦ LIVE · LOVE · LAUGH · MEDICINE</p>
           <h2 class="hg-heading">You Will Feel It. <span class="hg-script-accent">You Will Remember It.</span></h2>
           <p class="hg-subcopy" style="margin:0 auto 1.8rem;">

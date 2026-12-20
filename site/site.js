@@ -58,6 +58,27 @@ function buildYouTubeVideoRecord(v) {
 }
 
 export async function initSiteOverlay() {
+  // 0. Ensure transparent WebP logo appears cleanly in global footer + clean page titles
+  const enhanceChrome = () => {
+    const footerBrand = document.querySelector('#global-footer h3, #global-footer .footer-brand');
+    if (footerBrand && !document.getElementById('hg-footer-logo-crest')) {
+      const img = document.createElement('img');
+      img.id = 'hg-footer-logo-crest';
+      img.src = './assets/images/hypnogoddess-logo.webp';
+      img.alt = 'HypnoGoddess Official Logo';
+      img.width = 88;
+      img.height = 88;
+      img.loading = 'lazy';
+      img.style.cssText = 'width:88px;height:88px;object-fit:contain;display:block;margin-bottom:0.65rem;filter:drop-shadow(0 0 18px rgba(232,190,96,0.42));';
+      footerBrand.parentElement?.insertBefore(img, footerBrand);
+    }
+    if (/Artisanal Shop/i.test(document.title || '')) {
+      document.title = 'Official Store & Sessions | HypnoGoddess®';
+    }
+  };
+  window.addEventListener('pageLoaded', () => requestAnimationFrame(enhanceChrome));
+  requestAnimationFrame(enhanceChrome);
+
   // 1. Mount whimsical interactive homepage + Three.js 3D magic stage if on / or /home
   mountHypnoGoddessHomeIfActive();
 
@@ -282,10 +303,13 @@ export async function initSiteOverlay() {
       bar.style.cssText = 'max-width:1180px;margin:2rem auto 0;padding:0 1.25rem;';
       bar.innerHTML = `
         <div class="card" style="padding:1.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;border:1px solid rgba(232,190,96,0.48);">
-          <div style="max-width:640px;">
-            <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
-            <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly on Dr. Pamela Vaden&rsquo;s Google Calendar</h2>
-            <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($60), Novelty ($100), Clinical Therapy ($200/hr), or Biospiritual / QHHT ($250/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
+          <div style="display:flex;align-items:center;gap:1.15rem;max-width:660px;flex-wrap:wrap;">
+            <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="76" height="76" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(232,190,96,0.42));" />
+            <div style="flex:1;min-width:240px;">
+              <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
+              <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly on Dr. Pamela Vaden&rsquo;s Google Calendar</h2>
+              <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($60), Novelty ($100), Clinical Therapy ($200/hr), or Biospiritual / QHHT ($250/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
+            </div>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold">✦ Open Google Calendar Booking ↗</a>
