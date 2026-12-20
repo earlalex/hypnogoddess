@@ -874,7 +874,8 @@ html[data-foundation-theme='hypnogoddess'] textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center top;
+  transform-origin: center top;
   display: block;
 }
 
@@ -1194,6 +1195,7 @@ html[data-foundation-theme='hypnogoddess'] textarea {
   width: 100%;
   max-height: 165px;
   object-fit: cover;
+  object-position: center top;
   border-radius: 10px;
   border: 1px solid rgba(232, 190, 96, 0.35);
   margin-bottom: 0.8rem;
@@ -1364,4 +1366,28 @@ html[data-foundation-theme='hypnogoddess'] textarea {
   .hg-vip-inline-form {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================================
+ * GALLERY & PORTRAIT TOP-ANCHORED FRAMING (Start at top edge — never crop heads)
+ * ========================================================================= */
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-img-wrapper {
+  aspect-ratio: 4 / 5 !important;
+  background: #090416 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-img,
+html[data-foundation-theme="hypnogoddess"] .masonry-img,
+html[data-foundation-theme="hypnogoddess"] .hg-ig-tile img,
+html[data-foundation-theme="hypnogoddess"] .hg-card-media img,
+html[data-foundation-theme="hypnogoddess"] #shop-products-container .card img,
+html[data-foundation-theme="hypnogoddess"] #events-list-container .card img {
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform-origin: center top !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .author-badge img {
+  object-fit: cover !important;
+  object-position: center top !important;
 }

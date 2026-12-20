@@ -131,7 +131,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span>2027 World Tour</span>
                 </div>
                 <div>
-                  <strong>$60–$250</strong>
+                  <strong>$180–$750</strong>
                   <span>4 Session Tiers</span>
                 </div>
                 <div>
@@ -169,7 +169,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Quantum Visionary</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You notice patterns others miss and crave deep soul clarity beyond surface habits.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Biospiritual / QHHT ($250)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Biospiritual / QHHT ($750)</span>
                 </div>
               </button>
 
@@ -183,7 +183,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Deep Alchemist</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You are ready to dissolve anxiety, old habits, or weight/craving loops at the subconscious root.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Clinical Therapy ($200/hr)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Clinical Therapy ($600/hr)</span>
                 </div>
               </button>
 
@@ -197,7 +197,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Curious Skeptic</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You want to feel hypnosis firsthand with real arm-levitation and mind-body proof in 30 minutes.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Demonstration ($60 / 30m)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Demonstration ($180 / 30m)</span>
                 </div>
               </button>
 
@@ -211,7 +211,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Magnetic Icon</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You thrive on storytelling, creative flow, and stage energy — ready for hypnotic immersion &amp; ICON presence.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Novelty ($100) or Live Show</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Novelty ($300) or Live Show</span>
                 </div>
               </button>
             </div>
@@ -302,7 +302,7 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           4. HYPNOTHERAPY SESSIONS ($60–$250) + COMEDY & KEYNOTES
+           4. HYPNOTHERAPY SESSIONS ($180–$750) + COMEDY & KEYNOTES
            ================================================================= -->
       <section class="hg-section" id="services">
         <div class="hg-container">
@@ -679,7 +679,7 @@ export function renderHypnoGoddessHomeHTML() {
               <div class="hg-dibia-banner">
                 <div style="display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:1.15rem;align-items:center;">
                   <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(232,190,96,0.52);aspect-ratio:3/4;background:#080412;">
-                    <img src="./assets/images/ig/ig-post-09.jpg" alt="Dr. Elampa Dibịa Tomèn — D.F.E.C.T. character inspired by Dr. Pamela Vaden" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+                    <img src="./assets/images/ig/ig-post-09.jpg" alt="Dr. Elampa Dibịa Tomèn — D.F.E.C.T. character inspired by Dr. Pamela Vaden" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" loading="lazy" />
                   </div>
                   <div>
                     <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">✦ SPIRIT-FI CINEMA COLLABORATION</p>

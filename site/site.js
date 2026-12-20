@@ -385,7 +385,7 @@ export async function initSiteOverlay() {
             <div style="flex:1;min-width:240px;">
               <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
               <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly on Dr. Pamela Vaden&rsquo;s Google Calendar</h2>
-              <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($60), Novelty ($100), Clinical Therapy ($200/hr), or Biospiritual / QHHT ($250/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
+              <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($180), Novelty ($300), Clinical Therapy ($600/hr), or Biospiritual / QHHT ($750/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
             </div>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">

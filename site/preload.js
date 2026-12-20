@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v4';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v5';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -86,9 +86,9 @@
         enabled: true,
         name: 'HypnoGoddess Concierge',
         systemPrompt:
-          'You are the official booking & wellness concierge for HypnoGoddess® (Dr. Pamela Vaden, NMD) in Phoenix, Arizona and touring worldwide. Help visitors book Clinical Hypnotherapy Therapy ($200/hr), Demonstration ($60 / 30 mins), Novelty ($100/hr), or Biospiritual Past Life / QHHT sessions ($250/hr) via her direct Google Calendar link, explore ALL 46 individual stops of her World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European cities (Stockholm through Amsterdam), shop official HypnoGoddess Merch (MesmerPins $7, Shirts, Astrology/Hypno Sigil Candles, Florida Water/Ancestral Spray Blends, and Mugs), or book Stand-Up Comedy & Stage Hypnosis Shows and Keynote Speaking. Direct contact: middlepillarhealth@gmail.com or +1 (520) 477-1870. Dr. Pamela Vaden is also the real-world inspiration (with permission) for Dr. Elampa "Dibịa" Tomèn in D.F.E.C.T. (dibiatheoracle.online / innertainment.media).',
+          'You are the official booking & wellness concierge for HypnoGoddess® (Dr. Pamela Vaden, NMD) in Phoenix, Arizona and touring worldwide. Help visitors book Clinical Hypnotherapy Therapy ($600/hr), Demonstration ($180 / 30 mins), Novelty ($300/hr), or Biospiritual Past Life / QHHT sessions ($750/hr) via her direct Google Calendar link, explore ALL 46 individual stops of her World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European cities (Stockholm through Amsterdam), shop official HypnoGoddess Merch (MesmerPins $21, Shirts, Astrology/Hypno Sigil Candles, Florida Water/Ancestral Spray Blends, and Mugs — $5.00 flat shipping within the United States only; international shipping quoted separately), or book Stand-Up Comedy & Stage Hypnosis Shows and Keynote Speaking. Direct contact: middlepillarhealth@gmail.com or +1 (520) 477-1870. Dr. Pamela Vaden is also the real-world inspiration (with permission) for Dr. Elampa "Dibịa" Tomèn in D.F.E.C.T. (dibiatheoracle.online / innertainment.media).',
         welcomeMessage:
-          'Welcome to HypnoGoddess® — Shift Your Mind... Change Your Reality. Ask about clinical & biospiritual hypnotherapy sessions ($60–$250), the 2027 Global Tour, official merch, or booking Dr. Pam for comedy & keynotes!'
+          'Welcome to HypnoGoddess® — Shift Your Mind... Change Your Reality. Ask about clinical & biospiritual hypnotherapy sessions ($180–$750), the 2027 Global Tour, official merch, or booking Dr. Pam for comedy & keynotes!'
       },
       calendarBooking: {
         timeZone: 'America/Phoenix',
@@ -98,10 +98,10 @@
         defaultDurationMin: 60,
         directBookingUrl: BOOKING_URL,
         services: [
-          { id: 'svc-demo', title: 'Hypnotherapy — Demonstration (30 Mins)', durationMin: 30, price: 60, onlinePrice: 60 },
-          { id: 'svc-novelty', title: 'Hypnotherapy — Novelty Experience (1 Hour)', durationMin: 60, price: 100, onlinePrice: 100 },
-          { id: 'svc-therapy', title: 'Hypnotherapy — Clinical Therapy (1 Hour)', durationMin: 60, price: 200, onlinePrice: 200 },
-          { id: 'svc-biospiritual', title: 'Hypnotherapy — Biospiritual / PLT / QHHT (1 Hour)', durationMin: 60, price: 250, onlinePrice: 250 }
+          { id: 'svc-demo', title: 'Hypnotherapy — Demonstration (30 Mins)', durationMin: 30, price: 180, onlinePrice: 180 },
+          { id: 'svc-novelty', title: 'Hypnotherapy — Novelty Experience (1 Hour)', durationMin: 60, price: 300, onlinePrice: 300 },
+          { id: 'svc-therapy', title: 'Hypnotherapy — Clinical Therapy (1 Hour)', durationMin: 60, price: 600, onlinePrice: 600 },
+          { id: 'svc-biospiritual', title: 'Hypnotherapy — Biospiritual / PLT / QHHT (1 Hour)', durationMin: 60, price: 750, onlinePrice: 750 }
         ],
         providers: [
           {

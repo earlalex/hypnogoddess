@@ -291,13 +291,13 @@ function openArticleModal(articleId) {
 
 const ARCHETYPE_MESSAGES = {
   oracle:
-    'The Quantum Visionary — You are drawn to hidden meaning and elevated consciousness. Dr. Pam recommends a 1-hour Biospiritual / Past Life Regression / QHHT session ($250).',
+    'The Quantum Visionary — You are drawn to hidden meaning and elevated consciousness. Dr. Pam recommends a 1-hour Biospiritual / Past Life Regression / QHHT session ($750).',
   pendulum:
-    'The Deep Alchemist — You are ready for lasting neuroplastic change around stress, habits, sleep, or weight. Dr. Pam recommends Clinical Hypnotherapy ($200/hr).',
+    'The Deep Alchemist — You are ready for lasting neuroplastic change around stress, habits, sleep, or weight. Dr. Pam recommends Clinical Hypnotherapy ($600/hr).',
   spark:
-    'The Curious Skeptic — You want real, tangible proof right away. Start with a 30-minute interactive Demonstration session ($60) to experience hypnotic catalepsy firsthand.',
+    'The Curious Skeptic — You want real, tangible proof right away. Start with a 30-minute interactive Demonstration session ($180) to experience hypnotic catalepsy firsthand.',
   crown:
-    'The Magnetic Icon — You light up around storytelling, presence, and live energy. Try a 1-hour Novelty Pocket-Watch Experience ($100) or catch a 2027 World Tour stop!'
+    'The Magnetic Icon — You light up around storytelling, presence, and live energy. Try a 1-hour Novelty Pocket-Watch Experience ($300) or catch a 2027 World Tour stop!'
 };
 
 export function mountHypnoGoddessHomeIfActive() {

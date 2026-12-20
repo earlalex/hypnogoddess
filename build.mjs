@@ -99,7 +99,7 @@ const HEAD_INJECT_HTML = `
         "image": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg",
         "telephone": "+1-520-477-1870",
         "email": "middlepillarhealth@gmail.com",
-        "priceRange": "$7 - $250",
+        "priceRange": "$21 - $750",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Phoenix",
