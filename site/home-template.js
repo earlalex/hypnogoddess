@@ -75,7 +75,11 @@ export function renderHypnoGoddessHomeHTML() {
               </p>
 
               <p class="hg-subcopy">
-                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets mental magic: <em>You will feel it. You will remember it.</em>
+                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets mental&nbsp;magic.
+                <span class="hg-hero-mantra">
+                  <span class="hg-mantra-line">You will feel&nbsp;it.</span>
+                  <span class="hg-mantra-line">You will remember&nbsp;it.</span>
+                </span>
               </p>
 
               <div class="hg-hero-ctas">
@@ -743,7 +747,10 @@ export function renderHypnoGoddessHomeHTML() {
         <div class="hg-container" style="max-width:780px;">
           <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="120" height="120" loading="lazy" style="width:120px;height:120px;object-fit:contain;margin:0 auto 1rem;display:block;filter:drop-shadow(0 0 24px rgba(232,190,96,0.42));" />
           <p class="hg-eyebrow" style="justify-content:center;">✦ LIVE · LOVE · LAUGH · MEDICINE</p>
-          <h2 class="hg-heading">You Will Feel It. <span class="hg-script-accent">You Will Remember It.</span></h2>
+          <h2 class="hg-heading hg-two-line-mantra">
+            <span class="hg-mantra-line">You Will Feel&nbsp;It.</span>
+            <span class="hg-mantra-line hg-script-accent">You Will Remember&nbsp;It.</span>
+          </h2>
           <p class="hg-subcopy" style="margin:0 auto 1.8rem;">
             Ready to book your private hypnotherapy session, bring HypnoGoddess to your stage or festival, or lock in a 2027 World Tour venue?
           </p>

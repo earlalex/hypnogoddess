@@ -84,6 +84,45 @@ html[data-foundation-theme='hypnogoddess'] #sleep-gun-arcade {
   scroll-margin-top: 88px;
 }
 
+/* Typographic orphan/widow prevention site-wide + locked 2-line signature mantra */
+html[data-foundation-theme='hypnogoddess'] h1,
+html[data-foundation-theme='hypnogoddess'] h2,
+html[data-foundation-theme='hypnogoddess'] h3,
+html[data-foundation-theme='hypnogoddess'] .hg-heading,
+html[data-foundation-theme='hypnogoddess'] .hg-card-title,
+html[data-foundation-theme='hypnogoddess'] .hg-eyebrow {
+  text-wrap: balance;
+}
+
+html[data-foundation-theme='hypnogoddess'] p,
+html[data-foundation-theme='hypnogoddess'] .hg-subcopy,
+html[data-foundation-theme='hypnogoddess'] .hg-flyer-lead,
+html[data-foundation-theme='hypnogoddess'] .hg-card-desc {
+  text-wrap: pretty;
+}
+
+.hg-two-line-mantra {
+  font-size: clamp(1.45rem, 4.4vw, 3.05rem) !important;
+  line-height: 1.22 !important;
+  margin-bottom: 1rem !important;
+}
+
+.hg-mantra-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hg-hero-mantra {
+  display: block;
+  margin-top: 0.65rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+  line-height: 1.28;
+  color: #fae096;
+}
+
 /* Soft luminous white aura behind every transparent HypnoGoddess logo instance to blend light edge pixels */
 html[data-foundation-theme='hypnogoddess'] img[src*='hypnogoddess-logo.webp'] {
   border-radius: 50%;

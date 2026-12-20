@@ -469,7 +469,7 @@ export function launchMagicRevealIntro({ force = false, stageApi = null } = {}) 
         <span class="hg-intro-hypno">HYPNO</span>
         <span class="hg-intro-goddess">Goddess</span>
       </h2>
-      <p class="hg-intro-whisper">Look closer&hellip; You will feel it. You will remember it.</p>
+      <p class="hg-intro-whisper">Look closer&hellip;<span class="hg-mantra-line">You will feel&nbsp;it.</span><span class="hg-mantra-line">You will remember&nbsp;it.</span></p>
       <div class="hg-intro-actions">
         <button type="button" id="hg-intro-enter" class="hg-btn-gold">✦ Enter The Experience</button>
         <button type="button" id="hg-intro-skip" class="hg-btn-ghost" style="padding:10px 18px;font-size:0.82rem;">Skip Intro ✕</button>
