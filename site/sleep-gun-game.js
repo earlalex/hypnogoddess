@@ -234,7 +234,7 @@ export function renderSleepGunArcadeHTML() {
               </div>
 
               <!-- Canvas Stage -->
-              <div class="hg-canvas-frame">
+              <div class="hg-canvas-frame has-overlay" id="hg-canvas-frame">
                 <canvas id="hg-sleep-gun-canvas" width="900" height="540" aria-label="MF HypnoGoddess Sleep Gun Overdrive 3-Stage Arcade Game"></canvas>
 
                 <!-- Start / Stage Clear / Game Over Overlay -->
@@ -246,27 +246,33 @@ export function renderSleepGunArcadeHTML() {
                       class="hg-game-marquee-img"
                       onerror="this.src='./assets/images/ig/ueni-54.jpg'"
                     />
-                    <span class="hg-card-badge" style="position:static;display:inline-block;margin-bottom:8px;">ALL CAPS · 3 STAGES · 3 BOSSES</span>
-                    <h3 style="margin:0 0 6px;font-family:'Cinzel',serif;font-size:clamp(1.3rem,2.6vw,1.9rem);color:#FAE096;">
+                    <span class="hg-card-badge" style="position:static;display:inline-block;margin-bottom:6px;">ALL CAPS · 3 STAGES · 3 BOSSES</span>
+                    <h3 class="hg-game-overlay-title">
                       SAVE THE UNIVERSE WITH THE SLEEP GUN
                     </h3>
-                    <p style="margin:0 0 14px;color:#DFD5F5;font-size:0.88rem;line-height:1.55;">
-                      <strong>Desktop:</strong> Move with <code>WASD</code> / <code>Arrow Keys</code> or Mouse · Fire with <code>Space</code> / Click · Unleash <strong>Trance Nova</strong> with <code>Shift</code> / <code>E</code>.<br/>
-                      <strong>Mobile:</strong> Drag anywhere on screen to fly &amp; auto-fire · Tap <strong>TRANCE NOVA</strong> to clear the screen!
+                    <div class="hg-game-start-actions">
+                      <button type="button" id="hg-game-start-btn" class="hg-btn-gold hg-game-play-cta">
+                        ▶ PLAY STAGE 1 — PUT 'EM TO SLEEP
+                      </button>
+                      <button type="button" id="hg-game-start-fs-btn" class="hg-btn-violet hg-game-fs-cta">
+                        ⛶ Play Fullscreen
+                      </button>
+                    </div>
+                    <p class="hg-game-overlay-help">
+                      <span class="hg-help-desktop"><strong>Desktop:</strong> <code>WASD</code> / Arrows or Mouse · <code>Space</code> Fire · <code>Shift</code> Trance Nova.</span>
+                      <span class="hg-help-mobile"><strong>Mobile:</strong> Drag anywhere on screen to fly (Auto-Fire ON!) · Tap <strong>⚡ NOVA</strong> when 100% charged.</span>
                     </p>
-                    <button type="button" id="hg-game-start-btn" class="hg-btn-gold" style="font-size:1rem;padding:13px 30px;">
-                      ▶ START STAGE 1 — PUT 'EM TO SLEEP
-                    </button>
                   </div>
                 </div>
               </div>
 
               <!-- Touch / Quick Action Bar -->
               <div class="hg-game-controls-bar">
-                <button type="button" id="hg-ctrl-fire" class="hg-btn-violet" style="padding:9px 18px;font-size:0.84rem;">🌀 Fire Sleep Gun (Space)</button>
-                <button type="button" id="hg-ctrl-nova" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">⚡ ALL-CAPS Trance Nova (Shift)</button>
-                <button type="button" id="hg-ctrl-pause" class="hg-btn-ghost" style="padding:9px 16px;font-size:0.84rem;">⏸ Pause</button>
-                <span style="font-size:0.78rem;color:#CABEE4;margin-left:auto;">Collect 🕰️ Overdrive · 🌀 MesmerPin Shield · 🪷 Lotus Heal</span>
+                <button type="button" id="hg-ctrl-fire" class="hg-btn-violet hg-ctrl-btn">🌀 Auto-Fire: ON</button>
+                <button type="button" id="hg-ctrl-nova" class="hg-btn-gold hg-ctrl-btn">⚡ TRANCE NOVA</button>
+                <button type="button" id="hg-ctrl-pause" class="hg-btn-ghost hg-ctrl-btn">⏸ Pause</button>
+                <button type="button" id="hg-ctrl-fullscreen-exit" class="hg-btn-ghost hg-ctrl-btn hg-fs-exit-btn" style="display:none;">✕ Exit</button>
+                <span class="hg-controls-tip">Collect 🕰️ Overdrive · 🌀 Shield · 🪷 Heal</span>
               </div>
             </div>
 
@@ -321,11 +327,39 @@ export function initSleepGunGame() {
   const hudNova = document.getElementById('hg-hud-nova');
   const overlay = document.getElementById('hg-game-overlay');
   const overlayCard = document.getElementById('hg-game-overlay-card');
+  const canvasFrame = document.getElementById('hg-canvas-frame');
   const lbList = document.getElementById('hg-lb-list');
   const lbForm = document.getElementById('hg-lb-form');
   const lbNameInput = document.getElementById('hg-lb-name');
   const lbPrompt = document.getElementById('hg-lb-prompt');
   const cabinetWrap = document.getElementById('hg-cabinet-wrap');
+  const fireCtrlBtn = document.getElementById('hg-ctrl-fire');
+  const novaCtrlBtn = document.getElementById('hg-ctrl-nova');
+  const pauseCtrlBtn = document.getElementById('hg-ctrl-pause');
+  const fsExitBtn = document.getElementById('hg-ctrl-fullscreen-exit');
+  const fsHeaderBtn = document.getElementById('hg-game-fullscreen');
+  const isTouchDevice =
+    typeof window !== 'undefined' &&
+    (('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.matchMedia?.('(pointer: coarse)').matches);
+  let autoFireEnabled = Boolean(isTouchDevice);
+  let mobileFullscreen = false;
+  let activeTouchId = null;
+  let lastTouchCanvasPos = null;
+
+  const syncFireBtn = () => {
+    if (!fireCtrlBtn) return;
+    fireCtrlBtn.textContent = autoFireEnabled ? '🌀 Auto-Fire: ON' : '🌀 Fire (Tap / Auto)';
+    fireCtrlBtn.classList.toggle('is-active', autoFireEnabled);
+  };
+  syncFireBtn();
+
+  const setMobileFullscreen = (enabled) => {
+    mobileFullscreen = Boolean(enabled);
+    cabinetWrap?.classList.toggle('is-mobile-fullscreen', mobileFullscreen);
+    document.body.classList.toggle('hg-game-scroll-lock', mobileFullscreen);
+    if (fsExitBtn) fsExitBtn.style.display = mobileFullscreen ? 'inline-flex' : 'none';
+    if (fsHeaderBtn) fsHeaderBtn.textContent = mobileFullscreen ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+  };
 
   const W = canvas.width;
   const H = canvas.height;
@@ -457,7 +491,9 @@ export function initSleepGunGame() {
     particles = [];
     popups = [];
     if (overlay) overlay.style.display = 'none';
+    canvasFrame?.classList.remove('has-overlay');
     if (lbForm) lbForm.style.display = 'none';
+    if (pauseCtrlBtn) pauseCtrlBtn.textContent = '⏸ Pause';
     sound.ensureCtx();
     sound.startBeat();
     startStage(0);
@@ -485,21 +521,22 @@ export function initSleepGunGame() {
 
     if (overlay && overlayCard) {
       overlay.style.display = 'flex';
+      canvasFrame?.classList.add('has-overlay');
       overlayCard.innerHTML = `
-        <span class="hg-card-badge" style="position:static;display:inline-block;margin-bottom:8px;">
-          ${won ? '✦ UNIVERSE SAVED · ALL 3 STAGES CLEARED!' : `STAGE ${stageIdx + 1} COMPLETE / GAME OVER`}
+        <span class="hg-card-badge" style="position:static;display:inline-block;margin-bottom:6px;">
+          ${won ? '✦ UNIVERSE SAVED · ALL 3 STAGES CLEARED!' : `STAGE ${stageIdx + 1} RUN COMPLETE`}
         </span>
-        <h3 style="margin:0 0 8px;font-family:'Cinzel',serif;font-size:clamp(1.35rem,3vw,2rem);color:${won ? '#FAE096' : '#FF94A8'};">
+        <h3 class="hg-game-overlay-title" style="color:${won ? '#FAE096' : '#FF94A8'};">
           ${won ? 'MF HYPNOGODDESS PUT ENTROPY TO SLEEP!' : 'THE TRANCE FADED — TRY AGAIN!'}
         </h3>
-        <p style="margin:0 0 12px;font-size:1.05rem;color:#FFFFFF;font-weight:800;">
+        <p style="margin:0 0 10px;font-size:1rem;color:#FFFFFF;font-weight:800;">
           FINAL SCORE: <span style="color:#FAE096;">${score.toLocaleString()}</span> · MAX COMBO: <span style="color:#D6ABFF;">×${maxCombo}</span>
         </p>
-        <p style="margin:0 0 16px;color:#CABEE4;font-size:0.88rem;">
-          ${won ? 'All 3 Cosmic Bosses hypnotized into deep peace. Save your tag on the Cosmic Leaderboard to the right!' : 'Enter your ALL-CAPS tag on the Cosmic Leaderboard, then jump right back in!'}
+        <p style="margin:0 0 12px;color:#CABEE4;font-size:0.84rem;">
+          ${won ? 'All 3 Cosmic Bosses hypnotized into deep peace. Save your tag on the Cosmic Leaderboard!' : 'Save your ALL-CAPS tag on the Leaderboard or jump right back in!'}
         </p>
-        <div style="display:flex;gap:0.7rem;justify-content:center;flex-wrap:wrap;">
-          <button type="button" id="hg-game-restart-btn" class="hg-btn-gold">↻ Play Again (Stage 1)</button>
+        <div class="hg-game-start-actions">
+          <button type="button" id="hg-game-restart-btn" class="hg-btn-gold hg-game-play-cta">↻ Play Again (Stage 1)</button>
         </div>
       `;
       document.getElementById('hg-game-restart-btn')?.addEventListener('click', startNewGame);
@@ -925,12 +962,16 @@ export function initSleepGunGame() {
       if (keys.has('ArrowLeft') || keys.has('KeyA')) player.x -= moveSpd;
       if (keys.has('ArrowRight') || keys.has('KeyD')) player.x += moveSpd;
 
-      if (pointerActive) {
-        player.x += (pointerTarget.x - player.x) * 0.18;
-        player.y += (pointerTarget.y - player.y) * 0.18;
+      if (pointerActive && activeTouchId === null) {
+        player.x += (pointerTarget.x - player.x) * 0.22;
+        player.y += (pointerTarget.y - player.y) * 0.22;
         fireSleepGun();
       }
-      if (keys.has('Space') || keys.has('KeyZ')) fireSleepGun();
+      if (autoFireEnabled || keys.has('Space') || keys.has('KeyZ')) fireSleepGun();
+      if (novaCtrlBtn) {
+        novaCtrlBtn.classList.toggle('is-nova-ready', player.nova >= 100);
+        novaCtrlBtn.textContent = player.nova >= 100 ? '⚡ TRANCE NOVA READY!' : `⚡ NOVA ${Math.floor(player.nova)}%`;
+      }
 
       player.x = Math.max(46, Math.min(W * 0.62, player.x));
       player.y = Math.max(44, Math.min(H - 44, player.y));
@@ -1228,28 +1269,79 @@ export function initSleepGunGame() {
   };
 
   canvas.addEventListener('pointerdown', (e) => {
-    if (state !== 'playing') return;
+    if (state !== 'playing' && state !== 'stageBanner') return;
+    e.preventDefault();
+    try { canvas.setPointerCapture?.(e.pointerId); } catch (_) {}
     pointerActive = true;
-    pointerTarget = canvasCoords(e);
-    fireSleepGun();
+    const pos = canvasCoords(e);
+    if (e.pointerType === 'touch') {
+      // Relative thumb drag so your finger NEVER blocks MF HypnoGoddess or incoming shots!
+      activeTouchId = e.pointerId;
+      lastTouchCanvasPos = pos;
+      autoFireEnabled = true;
+      syncFireBtn();
+    } else {
+      activeTouchId = null;
+      pointerTarget = pos;
+    }
+    if (state === 'playing') fireSleepGun();
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!pointerActive || state !== 'playing') return;
-    pointerTarget = canvasCoords(e);
+    if (!pointerActive || (state !== 'playing' && state !== 'stageBanner')) return;
+    const pos = canvasCoords(e);
+    if (e.pointerType === 'touch' && activeTouchId === e.pointerId && lastTouchCanvasPos) {
+      e.preventDefault();
+      const dx = (pos.x - lastTouchCanvasPos.x) * 1.28;
+      const dy = (pos.y - lastTouchCanvasPos.y) * 1.28;
+      player.x = Math.max(46, Math.min(W * 0.62, player.x + dx));
+      player.y = Math.max(44, Math.min(H - 44, player.y + dy));
+      lastTouchCanvasPos = pos;
+    } else if (activeTouchId === null) {
+      pointerTarget = pos;
+    }
   });
-  window.addEventListener('pointerup', () => { pointerActive = false; });
+  const endPointer = (e) => {
+    if (activeTouchId !== null && e?.pointerId !== undefined && e.pointerId !== activeTouchId) return;
+    pointerActive = false;
+    activeTouchId = null;
+    lastTouchCanvasPos = null;
+  };
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
   document.getElementById('hg-game-start-btn')?.addEventListener('click', startNewGame);
-  document.getElementById('hg-ctrl-fire')?.addEventListener('click', () => {
-    if (state === 'playing') fireSleepGun();
-    else if (state === 'title') startNewGame();
+  document.getElementById('hg-game-start-fs-btn')?.addEventListener('click', () => {
+    if (isTouchDevice || !cabinetWrap?.requestFullscreen) {
+      setMobileFullscreen(true);
+    } else {
+      cabinetWrap.requestFullscreen().catch(() => setMobileFullscreen(true));
+    }
+    startNewGame();
   });
-  document.getElementById('hg-ctrl-nova')?.addEventListener('click', triggerTranceNova);
-  document.getElementById('hg-ctrl-pause')?.addEventListener('click', () => {
-    if (state === 'playing') state = 'paused';
-    else if (state === 'paused') state = 'playing';
+  fireCtrlBtn?.addEventListener('click', () => {
+    if (state === 'title' || state === 'gameover' || state === 'victory') {
+      startNewGame();
+      return;
+    }
+    autoFireEnabled = !autoFireEnabled;
+    syncFireBtn();
+    if (state === 'playing') fireSleepGun();
+  });
+  novaCtrlBtn?.addEventListener('click', triggerTranceNova);
+  pauseCtrlBtn?.addEventListener('click', () => {
+    if (state === 'playing') {
+      state = 'paused';
+      pauseCtrlBtn.textContent = '▶ Resume';
+    } else if (state === 'paused') {
+      state = 'playing';
+      pauseCtrlBtn.textContent = '⏸ Pause';
+    }
+  });
+  fsExitBtn?.addEventListener('click', () => {
+    setMobileFullscreen(false);
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   });
 
   const muteBtn = document.getElementById('hg-game-mute');
@@ -1258,9 +1350,17 @@ export function initSleepGunGame() {
     muteBtn.textContent = sound.muted ? '🔇 Sound: OFF' : '🔊 Sound: ON';
   });
 
-  document.getElementById('hg-game-fullscreen')?.addEventListener('click', () => {
+  fsHeaderBtn?.addEventListener('click', () => {
+    if (mobileFullscreen) {
+      setMobileFullscreen(false);
+      return;
+    }
+    if (isTouchDevice || !cabinetWrap?.requestFullscreen) {
+      setMobileFullscreen(true);
+      return;
+    }
     if (!document.fullscreenElement) {
-      cabinetWrap?.requestFullscreen?.().catch(() => {});
+      cabinetWrap.requestFullscreen().catch(() => setMobileFullscreen(true));
     } else {
       document.exitFullscreen?.().catch(() => {});
     }
@@ -1283,6 +1383,9 @@ export function initSleepGunGame() {
     destroy() {
       cancelAnimationFrame(rafId);
       sound.stopBeat();
+      setMobileFullscreen(false);
+      window.removeEventListener('pointerup', endPointer);
+      window.removeEventListener('pointercancel', endPointer);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     }
