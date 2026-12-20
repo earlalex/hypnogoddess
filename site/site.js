@@ -475,6 +475,26 @@ export async function initSiteOverlay() {
     notifySmsOnTracking: true
   }));
 
+  addFilter('cart_promo_config', () => ({
+    activeSaleLabel: HOLIDAY_SALE.isActive() ? `✦ Holiday Sale (65% OFF · Thru ${HOLIDAY_SALE.endsDisplay})` : '',
+    activeSaleEnds: HOLIDAY_SALE.endsDisplay,
+    percentOff: HOLIDAY_SALE.isActive() ? HOLIDAY_SALE.percentOff : 0,
+    codes: HOLIDAY_SALE.isActive()
+      ? [
+          {
+            code: 'HOLIDAY65',
+            alreadyAppliedAutomatically: true,
+            message: `✦ HOLIDAY65 confirmed — 65% OFF Holiday Season Discount is already automatically applied through ${HOLIDAY_SALE.endsDisplay}!`
+          },
+          {
+            code: 'GODDESS65',
+            alreadyAppliedAutomatically: true,
+            message: `✦ GODDESS65 confirmed — 65% OFF Holiday Season Discount is already automatically applied through ${HOLIDAY_SALE.endsDisplay}!`
+          }
+        ]
+      : []
+  }));
+
   // 9. Preserve HypnoGoddess Brand Nouns Across Auto-Translation
   addFilter('i18n_preserve_terms', (terms) => [
     ...(terms || []),
