@@ -120,9 +120,9 @@ export function renderHypnoGoddessHomeHTML() {
 
               <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
                 <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.jpg" data-alt="Dr. Pamela Vaden World Tour 2027 official portrait">👑 World Tour</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
               </div>
 
               <div class="hg-hero-statbar">
