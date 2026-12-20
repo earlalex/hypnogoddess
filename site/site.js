@@ -362,61 +362,9 @@ export async function initSiteOverlay() {
     }
   ]);
 
-  // 6. /about Page Customization
+  // 6. /about Page — Handled by bespoke pages/about/about.html (zero Foundation defaults)
   addAction('about_after_render', () => {
-    const setById = (id, text) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    };
-
-    setById(
-      'val-zero-build',
-      'Doctorate in Naturopathic Medicine (NMD) paired with academic research training through Harvard University, uniting molecular biology, neuroscience, and holistic healing.'
-    );
-    setById(
-      'val-data-sovereignty',
-      'Neuro-Emotional Technique (NET), clinical hypnotherapy, Past Life Regression (PLT), and QHHT tailored to release anxiety, trauma imprints, addictions, and self-sabotage.'
-    );
-    setById(
-      'val-ai-automation',
-      'Kill Tony, Laugh Factory Hollywood, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, The Space Las Vegas, SXSW, and 33+ European tour dates.'
-    );
-    setById(
-      'val-modular-architecture',
-      'Creator of The Quantum Mechanics of Hypnosis and The ICON Maker Method — empowering speakers, performers, youth programs, and private celebrity clients worldwide.'
-    );
-
-    document.querySelectorAll('#app h3, #app h4').forEach((h) => {
-      const t = (h.textContent || '').trim();
-      if (/Zero-Build/i.test(t)) h.textContent = 'Naturopathic & Harvard Foundation';
-      else if (/Data Sovereignty/i.test(t)) h.textContent = 'Clinical & Biospiritual Hypnotherapy';
-      else if (/AI Automation/i.test(t)) h.textContent = 'International Comedy & Stage Hypnosis';
-      else if (/Modular Architecture/i.test(t)) h.textContent = 'ICON Maker & Mind-Science Educator';
-    });
-
-    const timeline = document.getElementById('about-timeline') || document.querySelector('#app .timeline');
-    if (timeline) {
-      timeline.innerHTML = `
-        <div style="display:grid;gap:1rem;max-width:860px;margin:0 auto;">
-          <div class="card" style="padding:1.25rem;">
-            <strong style="color:#FAE096;">Medicine &amp; Personal Resilience</strong>
-            <p style="margin:6px 0 0;">Earned Doctorate in Naturopathic Medicine (NMD) with academic research training through Harvard University; after conquering a rare form of cancer, dedicated her practice to non-invasive mind-body healing and NET.</p>
-          </div>
-          <div class="card" style="padding:1.25rem;">
-            <strong style="color:#FAE096;">Comedy Clubs, Festivals &amp; International Stages</strong>
-            <p style="margin:6px 0 0;">Featured on Kill Tony, Laugh Factory Hollywood, LA Comedy Club at The STRAT, Jimmy Kimmel’s Comedy Club, The Space Las Vegas, House of Comedy, SXSW, and Charlie Mac’s Laugh After Dark special.</p>
-          </div>
-          <div class="card" style="padding:1.25rem;">
-            <strong style="color:#FAE096;">HypnoThoughts Live, DMT Quest &amp; D.F.E.C.T. Collaboration</strong>
-            <p style="margin:6px 0 0;">Two-time HypnoThoughts Live presenter, ICBCH &amp; DMT Quest speaker, ISHA member, creator of <em>The ICON Maker Method</em>, and real-world muse (with permission) for Dr. Elampa “Dibịa” Tomèn in Innertainment Media’s Spirit-Fi series <em>D.F.E.C.T.</em></p>
-          </div>
-          <div class="card" style="padding:1.25rem;" id="policies">
-            <strong style="color:#FAE096;">2027 World Tour (46 Stops) &amp; Merchant Policies</strong>
-            <p style="margin:6px 0 0;">Touring across Asia, South America, Africa, Australia, Texas, and 33 European cities in 2027. Official HypnoGoddess merch ships direct from Phoenix, AZ ($5.00 standard single-item shipping). Contact <a href="mailto:${HYPNOGODDESS_CONTACT.email}" style="color:#FAE096;">${HYPNOGODDESS_CONTACT.email}</a> or ${HYPNOGODDESS_CONTACT.phoneDisplay}.</p>
-          </div>
-        </div>
-      `;
-    }
+    document.title = 'Dr. Pamela Vaden, NMD | About HypnoGoddess®';
   });
 
   // 7. /contact Page — Direct Google Calendar Booking Banner + ?subject= Pre-fill
