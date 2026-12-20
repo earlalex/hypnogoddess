@@ -384,12 +384,12 @@ export async function initSiteOverlay() {
             <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="76" height="76" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(232,190,96,0.42));" />
             <div style="flex:1;min-width:240px;">
               <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
-              <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly on Dr. Pamela Vaden&rsquo;s Google Calendar</h2>
+              <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly with Dr. Pamela Vaden, NMD</h2>
               <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($180), Novelty ($300), Clinical Therapy ($600/hr), or Biospiritual / QHHT ($750/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
             </div>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold">✦ Open Google Calendar Booking ↗</a>
+            <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold">✦ Schedule Your Session ↗</a>
             <a href="${HYPNOGODDESS_CONTACT.phoneHref}" class="hg-btn-ghost">${HYPNOGODDESS_CONTACT.phoneDisplay}</a>
           </div>
         </div>
@@ -405,6 +405,30 @@ export async function initSiteOverlay() {
         }
       }
     });
+  });
+
+  // 7B. Gallery Page Header — Authentic HypnoGoddess Editorial Copy
+  addAction('gallery_after_render', () => {
+    const eyebrow = document.getElementById('gallery-eyebrow');
+    const title = document.getElementById('gallery-title');
+    const sub = document.getElementById('gallery-subtitle');
+    if (eyebrow) {
+      eyebrow.textContent = '✦ OFFICIAL PHOTO GALLERY';
+      eyebrow.style.background = 'rgba(229, 184, 87, 0.14)';
+      eyebrow.style.color = '#FAE096';
+      eyebrow.style.border = '1px solid rgba(229, 184, 87, 0.35)';
+    }
+    if (title) {
+      title.textContent = 'HypnoGoddess® Gallery';
+      title.style.fontFamily = "'Cinzel', Georgia, serif";
+      title.style.color = '#FFFFFF';
+    }
+    if (sub) {
+      sub.textContent =
+        'Stage hypnosis, stand-up comedy, 2027 World Tour key art, and behind-the-scenes portraits of Dr. Pamela Vaden, NMD.';
+      sub.style.color = '#C2B8D9';
+    }
+    document.title = 'Photo Gallery | HypnoGoddess®';
   });
 
   // 8. Phoenix, Arizona Sales Tax Config

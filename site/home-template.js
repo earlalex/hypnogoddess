@@ -75,7 +75,7 @@ export function renderHypnoGoddessHomeHTML() {
               </p>
 
               <p class="hg-subcopy">
-                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets theatrical magic: <em>You will feel it. You will remember it.</em>
+                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets mental magic: <em>You will feel it. You will remember it.</em>
               </p>
 
               <div class="hg-hero-ctas">

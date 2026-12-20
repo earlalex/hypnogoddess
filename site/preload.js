@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v5';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v6';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -163,6 +163,7 @@
         tagline: 'Hypnosis • Comedy • Science • Transformation — Shift Your Mind... Change Your Reality.'
       },
       footer: {
+        showPoweredBy: false,
         brand: {
           show: true,
           title: 'HypnoGoddess®',
@@ -183,7 +184,7 @@
           {
             title: 'Booking & Spirit-Fi',
             links: [
-              { label: 'Book a Session (Google Calendar)', url: BOOKING_URL, external: true },
+              { label: 'Book a Private Session', url: BOOKING_URL, external: true },
               { label: 'Dibịa The Oracle (D.F.E.C.T. Muse)', url: 'https://dibiatheoracle.online/', external: true },
               { label: 'Innertainment Media (Spirit-Fi)', url: 'https://innertainment.media/', external: true }
             ]
@@ -229,6 +230,9 @@
       };
       localStorage.setItem('foundation_config', JSON.stringify(merged));
       localStorage.setItem(SEED_KEY, 'true');
+      if ('caches' in window) {
+        caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).catch(() => {});
+      }
     }
 
     mountSiteBootLoader();
