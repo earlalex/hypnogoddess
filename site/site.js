@@ -448,10 +448,31 @@ export async function initSiteOverlay() {
     document.title = 'Photo Gallery | HypnoGoddess®';
   });
 
-  // 8. Phoenix, Arizona Sales Tax Config
+  // 8. Phoenix, Arizona Sales Tax & Dual-Adapter Shipping Config ($5 U.S. Flat Rate + Shippo International)
   addFilter('cart_tax_config', () => ({
     rate: 0.086,
     label: 'Estimated Tax (Phoenix, AZ 8.6%)'
+  }));
+
+  addFilter('cart_shipping_config', (base) => ({
+    ...(base || {}),
+    provider: 'shippo',
+    domesticCountries: ['US'],
+    domesticFlatRateCents: 500,
+    domesticFlatRateLabel: 'U.S. Flat-Rate Standard Shipping (America Only)',
+    internationalEnabled: true,
+    originAddress: {
+      name: 'HypnoGoddess Official Store',
+      street1: '100 N Central Ave',
+      city: 'Phoenix',
+      state: 'AZ',
+      zip: '85004',
+      country: 'US',
+      email: HYPNOGODDESS_CONTACT.email,
+      phone: '+15204771870'
+    },
+    notifyEmailOnTracking: true,
+    notifySmsOnTracking: true
   }));
 
   // 9. Preserve HypnoGoddess Brand Nouns Across Auto-Translation

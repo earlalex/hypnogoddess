@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v7';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v8';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -161,6 +161,33 @@
         phone: '+1 (520) 477-1870',
         website: 'https://hypnogoddess.org',
         tagline: 'Hypnosis • Comedy • Science • Transformation — Shift Your Mind... Change Your Reality.'
+      },
+      shipping: {
+        provider: 'shippo',
+        domesticCountries: ['US'],
+        domesticFlatRateCents: 500,
+        domesticFlatRateLabel: 'U.S. Flat-Rate Standard Shipping (America Only)',
+        internationalEnabled: true,
+        originAddress: {
+          name: 'HypnoGoddess Official Store',
+          street1: '100 N Central Ave',
+          city: 'Phoenix',
+          state: 'AZ',
+          zip: '85004',
+          country: 'US',
+          email: 'middlepillarhealth@gmail.com',
+          phone: '+15204771870'
+        },
+        defaultParcel: {
+          length: '8',
+          width: '6',
+          height: '3',
+          distanceUnit: 'in',
+          weight: '8',
+          massUnit: 'oz'
+        },
+        notifyEmailOnTracking: true,
+        notifySmsOnTracking: true
       },
       footer: {
         showPoweredBy: false,
