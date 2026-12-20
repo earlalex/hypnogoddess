@@ -331,7 +331,10 @@ export function mountHypnoGoddessHomeIfActive() {
   const stageHost = document.getElementById('hg-three-stage');
   activeStageApi = mountHypnoMagicStage(stageHost);
   activeGameApi = initSleepGunGame();
-  launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
+  const initialHash = window.location.hash || '';
+  if (!initialHash || initialHash === '#') {
+    launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
+  }
   initCursorStardust();
 
   // 2. Wire 3D Stage Interactive Spell Buttons
@@ -479,6 +482,23 @@ export function mountHypnoGoddessHomeIfActive() {
   app.querySelectorAll('.hg-open-article').forEach((btn) => {
     btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-article-id')));
   });
+
+  // 9. Smooth-scroll to hash anchor (e.g. /#sleep-gun-arcade from the top "🎮 Game" nav link)
+  if (window.location.hash && window.location.hash.length > 1) {
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    const scrollToTarget = () => {
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      const headerHeight = document.getElementById('global-header')?.getBoundingClientRect?.().height || 76;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
+      window.scrollTo({ top, behavior: 'smooth' });
+      return true;
+    };
+    requestAnimationFrame(() => {
+      scrollToTarget();
+      setTimeout(scrollToTarget, 220);
+    });
+  }
 }
 
 window.addEventListener('pageLoaded', () => {

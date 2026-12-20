@@ -79,6 +79,11 @@ html[data-foundation-theme='hypnogoddess'] #global-header img {
     drop-shadow(0 0 12px rgba(232, 190, 96, 0.38)) !important;
 }
 
+html[data-foundation-theme='hypnogoddess'] section[id],
+html[data-foundation-theme='hypnogoddess'] #sleep-gun-arcade {
+  scroll-margin-top: 88px;
+}
+
 /* Soft luminous white aura behind every transparent HypnoGoddess logo instance to blend light edge pixels */
 html[data-foundation-theme='hypnogoddess'] img[src*='hypnogoddess-logo.webp'] {
   border-radius: 50%;
