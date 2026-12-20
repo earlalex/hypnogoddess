@@ -11,6 +11,7 @@ import {
   HYPNOGODDESS_ARTICLES,
   HYPNOGODDESS_GALLERY
 } from './data.js';
+import { renderSleepGunArcadeHTML } from './sleep-gun-game.js';
 
 function esc(str) {
   return String(str || '')
@@ -76,6 +77,9 @@ export function renderHypnoGoddessHomeHTML() {
                 </a>
                 <a href="/shop" data-link class="hg-btn-ghost">
                   Shop Merch &amp; Sessions
+                </a>
+                <a href="#sleep-gun-arcade" class="hg-btn-ghost">
+                  🎮 Play Sleep Gun Game
                 </a>
               </div>
 
@@ -212,6 +216,11 @@ export function renderHypnoGoddessHomeHTML() {
           </div>
         </div>
       </section>
+
+      <!-- =================================================================
+           2B. PLAYABLE 3-STAGE GAME: MF HYPNOGODDESS — SLEEP GUN OVERDRIVE
+           ================================================================= -->
+      ${renderSleepGunArcadeHTML()}
 
       <!-- =================================================================
            3. WORLD TOUR 2027 INTERACTIVE EXPLORER (ALL 46 SEPARATE STOPS!)

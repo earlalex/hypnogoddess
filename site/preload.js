@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v3';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v4';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -74,6 +74,7 @@
       },
       navigation: [
         { label: 'Home', url: '/', target: '_self', requiredRole: 'public' },
+        { label: '🎮 Game', url: '/#sleep-gun-arcade', target: '_self', requiredRole: 'public' },
         { label: 'Shop & Sessions', url: '/shop', target: '_self', requiredRole: 'public' },
         { label: '2027 Tour', url: '/events', target: '_self', requiredRole: 'public' },
         { label: 'Videos', url: '/videos', target: '_self', requiredRole: 'public' },

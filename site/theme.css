@@ -1075,3 +1075,214 @@ html[data-foundation-theme='hypnogoddess'] textarea {
     position: static;
   }
 }
+
+
+/* =========================================================================
+ * MF HYPNOGODDESS: SLEEP GUN OVERDRIVE — 3-STAGE ARCADE & LEADERBOARD
+ * ========================================================================= */
+.hg-arcade-shell {
+  border-radius: 26px;
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(178, 110, 255, 0.24), transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(232, 190, 96, 0.18), transparent 48%),
+    linear-gradient(160deg, #130829 0%, #06020e 100%);
+  border: 1px solid rgba(232, 190, 96, 0.48);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 55px rgba(107, 40, 224, 0.26);
+}
+
+.hg-arcade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hg-arcade-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.78fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.hg-cabinet-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #070312;
+  border: 1px solid rgba(232, 190, 96, 0.35);
+  border-radius: 18px;
+  padding: 0.9rem;
+}
+
+.hg-hud-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(18, 9, 36, 0.92);
+  border: 1px solid rgba(178, 110, 255, 0.32);
+  text-align: center;
+}
+
+.hg-hud-bar span {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #c8a6ff;
+}
+
+.hg-hud-bar strong {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.86rem, 1.4vw, 1.08rem);
+  color: #fae096;
+}
+
+.hg-canvas-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(232, 190, 96, 0.42);
+  background: #05020a;
+  aspect-ratio: 900 / 540;
+}
+
+#hg-sleep-gun-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hg-game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 2, 12, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.hg-game-overlay-card {
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(25, 12, 52, 0.96), rgba(9, 4, 20, 0.96));
+  border: 1px solid rgba(232, 190, 96, 0.5);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+}
+
+.hg-game-marquee-img {
+  width: 100%;
+  max-height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 190, 96, 0.35);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.hg-game-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hg-leaderboard-panel {
+  border-radius: 18px;
+  padding: 1.25rem;
+  background: linear-gradient(165deg, rgba(22, 10, 44, 0.95), rgba(8, 3, 18, 0.96));
+  border: 1px solid rgba(232, 190, 96, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.hg-lb-form {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(232, 190, 96, 0.12);
+  border: 1px solid rgba(232, 190, 96, 0.45);
+}
+
+.hg-lb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hg-lb-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 34px auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(14, 7, 30, 0.85);
+  border: 1px solid rgba(178, 110, 255, 0.22);
+  font-size: 0.84rem;
+}
+
+.hg-lb-row.is-highlight {
+  background: rgba(232, 190, 96, 0.18);
+  border-color: #fae096;
+}
+
+.hg-lb-rank {
+  font-weight: 800;
+  color: #fae096;
+}
+
+.hg-lb-name {
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hg-lb-name small {
+  color: #38f6f6;
+}
+
+.hg-lb-stage {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #c8a6ff;
+  text-align: center;
+}
+
+.hg-lb-score {
+  font-family: 'Cinzel', Georgia, serif;
+  color: #fae096;
+}
+
+.hg-stage-guide {
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(178, 110, 255, 0.24);
+}
+
+@media (max-width: 980px) {
+  .hg-arcade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hg-hud-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

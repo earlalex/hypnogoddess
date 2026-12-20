@@ -12,6 +12,7 @@ import { themePresets } from '../core/theme.js';
 import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL } from './data.js';
 import { renderHypnoGoddessHomeHTML } from './home-template.js';
 import { mountHypnoMagicStage, launchMagicRevealIntro } from './magic-stage.js';
+import { initSleepGunGame } from './sleep-gun-game.js';
 
 const THEME_NAME = 'HypnoGoddess Cosmic Violet & Gold';
 
@@ -45,6 +46,7 @@ themePresets[THEME_NAME] = {
 };
 
 let activeStageApi = null;
+let activeGameApi = null;
 let sparklesBound = false;
 let sparklesEnabled = true;
 
@@ -174,17 +176,27 @@ export function mountHypnoGoddessHomeIfActive() {
       activeStageApi.destroy();
       activeStageApi = null;
     }
+    if (activeGameApi) {
+      activeGameApi.destroy();
+      activeGameApi = null;
+    }
     return;
   }
 
   const app = document.getElementById('app');
   if (!app) return;
 
+  if (activeGameApi) {
+    activeGameApi.destroy();
+    activeGameApi = null;
+  }
+
   app.innerHTML = renderHypnoGoddessHomeHTML();
 
   // 1. Mount Three.js 3D Illusion Hero Stage & Optional One-Time Magic Reveal Intro
   const stageHost = document.getElementById('hg-three-stage');
   activeStageApi = mountHypnoMagicStage(stageHost);
+  activeGameApi = initSleepGunGame();
   launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
   initCursorStardust();
 
