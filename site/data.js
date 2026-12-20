@@ -11,6 +11,27 @@
 export const BOOKING_CALENDAR_URL =
   'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ29p7kV0iy55b_yN88QXWl_-oH-38a445InBaDNxWfRv2cPdFa-mjmfxYt6iB0hP11pBCKrGGZi';
 
+export const HOLIDAY_SALE = {
+  percentOff: 65,
+  multiplier: 0.35,
+  label: 'HOLIDAY SEASON SALE · 65% OFF',
+  endsDisplay: '1/31/2027',
+  endsLong: 'January 31, 2027',
+  endsIso: '2027-01-31T23:59:59-07:00',
+  isActive() {
+    return Date.now() <= Date.parse(this.endsIso);
+  }
+};
+
+function salePriceCents(regularCents) {
+  return HOLIDAY_SALE.isActive() ? Math.round(regularCents * HOLIDAY_SALE.multiplier) : regularCents;
+}
+
+export function formatUsd(cents) {
+  const dollars = Number(cents || 0) / 100;
+  return Number.isInteger(dollars) ? `$${dollars}` : `$${dollars.toFixed(2)}`;
+}
+
 export const HYPNOGODDESS_CONTACT = {
   brand: 'HypnoGoddess®',
   founder: 'Dr. Pamela Vaden, NMD',
@@ -38,7 +59,7 @@ export const HYPNOGODDESS_PRODUCTS = [
     description:
       'Turn heads and quiet minds. The MesmerPin is a statement piece and a secret stress-relief tool in one: a heavy, gold-plated fidget spinner built right into a sleek lapel pin. Solid brass core with mirror-finish gold plating and balanced ball-bearing mechanism for a silent, hypnotic whirl.',
     category: 'HypnoGoddess Merch',
-    pricing: { basePrice: 2100, currency: 'USD' },
+    pricing: { basePrice: salePriceCents(2100), compareAtPrice: HOLIDAY_SALE.isActive() ? 2100 : null, regularPrice: 2100, currency: 'USD' },
     isPhysicalProduct: true,
     fulfillmentMode: 'physical',
     inventory: { stockQuantity: 100, lowStockThreshold: 5, trackInventory: false },
@@ -123,12 +144,14 @@ export const HYPNOGODDESS_PRODUCTS = [
   {
     id: 'hypnotherapy-session-therapy',
     title: 'Hypnotherapy Session — Therapy (1 Hour)',
-    subtitle: 'Clinical & Subconscious Healing · $600.00 Per Hour',
+    subtitle: HOLIDAY_SALE.isActive()
+      ? 'Clinical & Subconscious Healing · Holiday Sale $210/hr (65% Off · Reg. $600 · Ends 1/31/2027)'
+      : 'Clinical & Subconscious Healing · $600.00 Per Hour',
     description:
       'Personalized 1-on-1 hypnotherapy focused on healing mind, body, and emotions. Supports anxiety, stress, depression, insomnia, addiction, smoking cessation, weight loss, phobias, PTSD recovery, pain management, and peak performance. Integrates neuroplasticity, psychoneuroimmunology, and NET.',
     category: 'Hypnotherapy Sessions',
     durationLabel: '1 Hour',
-    pricing: { basePrice: 60000, currency: 'USD' },
+    pricing: { basePrice: salePriceCents(60000), compareAtPrice: HOLIDAY_SALE.isActive() ? 60000 : null, regularPrice: 60000, currency: 'USD' },
     bookingUrl: BOOKING_CALENDAR_URL,
     inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
     tags: ['Hypnotherapy', 'Clinical', '1-Hour', 'Healing'],
@@ -139,12 +162,14 @@ export const HYPNOGODDESS_PRODUCTS = [
   {
     id: 'hypnotherapy-session-biospiritual',
     title: 'Hypnotherapy Session — Biospiritual (1 Hour)',
-    subtitle: 'Past Life Regression (PLT) · Memory Regression · QHHT · $750.00 Per Hour',
+    subtitle: HOLIDAY_SALE.isActive()
+      ? 'Past Life Regression (PLT) · QHHT · Holiday Sale $262.50/hr (65% Off · Reg. $750 · Ends 1/31/2027)'
+      : 'Past Life Regression (PLT) · Memory Regression · QHHT · $750.00 Per Hour',
     description:
       'A profound spiritual journey using hypnosis for self-discovery, soul exploration, and deep clarity. Integrates Past Life Therapy (PLT) Regression, Memory Regression, and Quantum Healing Hypnosis Technique (QHHT) to bridge science and soul.',
     category: 'Hypnotherapy Sessions',
     durationLabel: '1 Hour',
-    pricing: { basePrice: 75000, currency: 'USD' },
+    pricing: { basePrice: salePriceCents(75000), compareAtPrice: HOLIDAY_SALE.isActive() ? 75000 : null, regularPrice: 75000, currency: 'USD' },
     bookingUrl: BOOKING_CALENDAR_URL,
     inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
     tags: ['Hypnotherapy', 'Biospiritual', 'QHHT', 'Past-Life'],
@@ -155,12 +180,14 @@ export const HYPNOGODDESS_PRODUCTS = [
   {
     id: 'hypnotherapy-session-novelty',
     title: 'Hypnotherapy Session — Novelty Experience (1 Hour)',
-    subtitle: 'Classic Pocket Watch & Pendulum Induction · Guided Storytelling · $300.00',
+    subtitle: HOLIDAY_SALE.isActive()
+      ? 'Classic Pocket Watch & Pendulum Induction · Holiday Sale $105 (65% Off · Reg. $300 · Ends 1/31/2027)'
+      : 'Classic Pocket Watch & Pendulum Induction · Guided Storytelling · $300.00',
     description:
       'Lighthearted, immersive hypnotic experience celebrating the classic traditions of hypnosis — pocket watch or pendulum induction paired with vivid guided hypnotic storytelling. Ideal for private experiences, events, team-building, or exploring altered states safely.',
     category: 'Hypnotherapy Sessions',
     durationLabel: '1 Hour',
-    pricing: { basePrice: 30000, currency: 'USD' },
+    pricing: { basePrice: salePriceCents(30000), compareAtPrice: HOLIDAY_SALE.isActive() ? 30000 : null, regularPrice: 30000, currency: 'USD' },
     bookingUrl: BOOKING_CALENDAR_URL,
     inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
     tags: ['Hypnotherapy', 'Novelty', 'Pendulum', '1-Hour'],
@@ -171,12 +198,14 @@ export const HYPNOGODDESS_PRODUCTS = [
   {
     id: 'hypnotherapy-session-demonstration',
     title: 'Hypnotherapy Session — Demonstration (30 Mins)',
-    subtitle: 'Interactive Subconscious Exploration & Catalepsy Demo · $180.00',
+    subtitle: HOLIDAY_SALE.isActive()
+      ? 'Interactive Subconscious Exploration & Catalepsy Demo · Holiday Sale $63 (65% Off · Reg. $180 · Ends 1/31/2027)'
+      : 'Interactive Subconscious Exploration & Catalepsy Demo · $180.00',
     description:
       'A 30-minute interactive introduction to how hypnosis works and directly influences mind and body. Experience safe catalepsy demonstrations (arm levitation or rigidity) and discover how hypnosis applies to personal healing and self-mastery.',
     category: 'Hypnotherapy Sessions',
     durationLabel: '30 Mins',
-    pricing: { basePrice: 18000, currency: 'USD' },
+    pricing: { basePrice: salePriceCents(18000), compareAtPrice: HOLIDAY_SALE.isActive() ? 18000 : null, regularPrice: 18000, currency: 'USD' },
     bookingUrl: BOOKING_CALENDAR_URL,
     inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
     tags: ['Hypnotherapy', 'Intro', '30-Mins', 'First-Time'],
@@ -599,7 +628,7 @@ const FEATURED_IG_AND_MAGIC_PHOTOS = [
   ['./assets/images/ig/ueni-44.jpg', 'Dr. Pamela Vaden, NMD — Clinical Portrait', 'Clinical Practice', 'Naturopathic Doctor & clinical hypnotherapist in Phoenix, Arizona.'],
   ['./assets/images/ig/ueni-46.jpg', 'Private 1-on-1 Clinical Hypnotherapy', 'Clinical Practice', 'Safe, deeply restorative subconscious healing session with Dr. Pam.'],
   ['./assets/images/ig/ueni-47.jpg', 'In-Studio Subconscious Activation', 'Clinical Practice', 'Personalized hypnotherapy induction inside the studio.'],
-  ['./assets/images/ig/ueni-65.jpg', 'MesmerPin — Hypnotic Gold Spinner Close-Up', 'Merch & Collabs', 'Official mirror-finish gold-plated lapel fidget spinner ($21.00).'],
+  ['./assets/images/ig/ueni-65.jpg', 'MesmerPin — Hypnotic Gold Spinner Close-Up', 'Merch & Collabs', HOLIDAY_SALE.isActive() ? 'Official mirror-finish gold-plated lapel fidget spinner — Holiday Sale $7.35 (65% off reg. $21.00 through 1/31/2027).' : 'Official mirror-finish gold-plated lapel fidget spinner ($21.00).'],
   ['./assets/images/ig/ueni-68.jpg', 'Charlie Mac — QHHT & 160-lb Weight Loss Journey', 'Clinical Practice', 'Kill Tony Golden Ticket winner Charlie Mac sharing his hypnotherapy breakthrough.'],
   ['./assets/images/ig/ueni-69.jpg', 'HypnoGoddess × Arizona Long Drive Partnership', 'Merch & Collabs', 'Official peak-performance hypnotherapy collaboration for Arizona Long Drive golfers.'],
   ['./assets/images/tour-2027-poster.webp', '2027 Global Tour Cosmic Spiral Edition', 'Tour & Travel', 'Alternate cosmic spiral poster for the 2027 World Tour.'],

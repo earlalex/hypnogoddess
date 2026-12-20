@@ -9,6 +9,8 @@ import { addAction, addFilter } from '../core/hooks.js';
 import { mountHypnoGoddessHomeIfActive } from './theme.js';
 import {
   BOOKING_CALENDAR_URL,
+  HOLIDAY_SALE,
+  formatUsd,
   HYPNOGODDESS_CONTACT,
   HYPNOGODDESS_PRODUCTS,
   TOUR_2027_STOPS,
@@ -142,12 +144,23 @@ export async function initSiteOverlay() {
             }
           };
         }
-      } else if (matched.category === 'Hypnotherapy Sessions') {
-        card.querySelectorAll('*').forEach((el) => {
-          if (el.children.length === 0 && /Unlimited Digital/i.test(el.textContent || '')) {
-            el.textContent = `✦ ${matched.durationLabel || 'Private Session'} · Phoenix & Virtual`;
-          }
-        });
+      } else {
+        if (matched.category === 'Hypnotherapy Sessions') {
+          card.querySelectorAll('*').forEach((el) => {
+            if (el.children.length === 0 && /Unlimited Digital/i.test(el.textContent || '')) {
+              el.textContent = `✦ ${matched.durationLabel || 'Private Session'} · Phoenix & Virtual`;
+            }
+          });
+        }
+        if (HOLIDAY_SALE.isActive() && matched.pricing?.compareAtPrice && !card.querySelector('.hg-shop-sale-tag')) {
+          const salePriceStr = `$${(matched.pricing.basePrice / 100).toFixed(2)}`;
+          const regPriceStr = `$${(matched.pricing.compareAtPrice / 100).toFixed(2)}`;
+          card.querySelectorAll('*').forEach((el) => {
+            if (el.children.length === 0 && el.textContent?.trim() === salePriceStr) {
+              el.innerHTML = `<s class="hg-price-compare">${regPriceStr}</s> <span style="color:#FAE096;font-weight:900;">${salePriceStr}</span> <span class="hg-shop-sale-tag">65% OFF · THRU ${HOLIDAY_SALE.endsDisplay}</span>`;
+            }
+          });
+        }
       }
     });
   });
@@ -383,9 +396,13 @@ export async function initSiteOverlay() {
           <div style="display:flex;align-items:center;gap:1.15rem;max-width:660px;flex-wrap:wrap;">
             <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="76" height="76" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(232,190,96,0.42));" />
             <div style="flex:1;min-width:240px;">
-              <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">INSTANT SESSION SCHEDULING</p>
+              <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">${HOLIDAY_SALE.isActive() ? `✦ HOLIDAY SEASON SALE · 65% OFF THROUGH ${HOLIDAY_SALE.endsDisplay}` : 'INSTANT SESSION SCHEDULING'}</p>
               <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly with Dr. Pamela Vaden, NMD</h2>
-              <p style="margin:0;color:#CABEE4;font-size:0.92rem;">Choose Demonstration ($180), Novelty ($300), Clinical Therapy ($600/hr), or Biospiritual / QHHT ($750/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.</p>
+              <p style="margin:0;color:#CABEE4;font-size:0.92rem;">${
+                HOLIDAY_SALE.isActive()
+                  ? `Holiday Season 65% OFF rates through ${HOLIDAY_SALE.endsDisplay}: Demonstration $63 (reg. $180), Novelty $105 (reg. $300), Clinical Therapy $210/hr (reg. $600), or Biospiritual / QHHT $262.50/hr (reg. $750) — or inquire below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch.`
+                  : 'Choose Demonstration ($180), Novelty ($300), Clinical Therapy ($600/hr), or Biospiritual / QHHT ($750/hr) — or use the form below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch Orders.'
+              }</p>
             </div>
           </div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">

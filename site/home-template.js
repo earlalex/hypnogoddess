@@ -4,6 +4,8 @@
  */
 import {
   BOOKING_CALENDAR_URL,
+  HOLIDAY_SALE,
+  formatUsd,
   HYPNOGODDESS_CONTACT,
   HYPNOGODDESS_PRODUCTS,
   TOUR_2027_STOPS,
@@ -45,8 +47,23 @@ export function renderHypnoGoddessHomeHTML() {
     Europe: TOUR_2027_STOPS.filter((s) => s.region === 'Europe').length
   };
 
+  const isHolidaySale = HOLIDAY_SALE.isActive();
+
   return `
     <div class="hg-home">
+      ${
+        isHolidaySale
+          ? `
+      <!-- HOLIDAY SEASON 65% OFF PROMO RIBBON (Auto-expires after 1/31/2027) -->
+      <div class="hg-holiday-ribbon" role="region" aria-label="Holiday Season Sale">
+        <div class="hg-container hg-holiday-ribbon-inner">
+          <span class="hg-holiday-pill">✦ HOLIDAY SEASON SALE · 65% OFF</span>
+          <span class="hg-holiday-copy">Enjoy <strong>65% OFF</strong> all hypnotherapy sessions &amp; official merch now through <strong>${HOLIDAY_SALE.endsDisplay}</strong>!</span>
+          <a href="#services" class="hg-holiday-cta">Claim 65% Off →</a>
+        </div>
+      </div>`
+          : ''
+      }
 
       <!-- =================================================================
            1. LIVE 3D THREE.JS MAGICAL HERO STAGE ("NOW YOU SEE ME" VIBES)
@@ -135,8 +152,8 @@ export function renderHypnoGoddessHomeHTML() {
                   <span>2027 World Tour</span>
                 </div>
                 <div>
-                  <strong>$180–$750</strong>
-                  <span>4 Session Tiers</span>
+                  <strong>${isHolidaySale ? '65% OFF' : '$180–$750'}</strong>
+                  <span>${isHolidaySale ? `Holiday Sale · Thru ${HOLIDAY_SALE.endsDisplay}` : '4 Session Tiers'}</span>
                 </div>
                 <div>
                   <strong>6 Regions</strong>
@@ -173,7 +190,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Quantum Visionary</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You notice patterns others miss and crave deep soul clarity beyond surface habits.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Biospiritual / QHHT ($750)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">${isHolidaySale ? 'Best Match: Biospiritual / QHHT ($262.50 · 65% Off Reg. $750)' : 'Best Match: Biospiritual / QHHT ($750)'}</span>
                 </div>
               </button>
 
@@ -187,7 +204,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Deep Alchemist</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You are ready to dissolve anxiety, old habits, or weight/craving loops at the subconscious root.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Clinical Therapy ($600/hr)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">${isHolidaySale ? 'Best Match: Clinical Therapy ($210/hr · 65% Off Reg. $600)' : 'Best Match: Clinical Therapy ($600/hr)'}</span>
                 </div>
               </button>
 
@@ -201,7 +218,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Curious Skeptic</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You want to feel hypnosis firsthand with real arm-levitation and mind-body proof in 30 minutes.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Demonstration ($180 / 30m)</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">${isHolidaySale ? 'Best Match: Demonstration ($63 · 65% Off Reg. $180)' : 'Best Match: Demonstration ($180 / 30m)'}</span>
                 </div>
               </button>
 
@@ -215,7 +232,7 @@ export function renderHypnoGoddessHomeHTML() {
                   <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.16em;color:#FAE096;">YOUR ARCHETYPE</span>
                   <strong style="font-family:'Cinzel',serif;font-size:1.15rem;color:#FFFFFF;">The Magnetic Icon</strong>
                   <p style="margin:0;font-size:0.84rem;color:#DFD5F5;line-height:1.5;">You thrive on storytelling, creative flow, and stage energy — ready for hypnotic immersion &amp; ICON presence.</p>
-                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">Best Match: Novelty ($300) or Live Show</span>
+                  <span style="font-size:0.78rem;font-weight:800;color:#FAE096;">${isHolidaySale ? 'Best Match: Novelty ($105 · 65% Off Reg. $300) or Live Show' : 'Best Match: Novelty ($300) or Live Show'}</span>
                 </div>
               </button>
             </div>
@@ -319,16 +336,23 @@ export function renderHypnoGoddessHomeHTML() {
           <div class="hg-grid-4">
             ${sessionItems
               .map((item) => {
-                const dollars = ((item.pricing?.basePrice || 0) / 100).toFixed(0);
+                const saleLabel = formatUsd(item.pricing?.basePrice || 0);
+                const regCents = item.pricing?.compareAtPrice;
+                const regLabel = regCents ? formatUsd(regCents) : '';
                 return `
                 <article class="hg-card">
                   <div class="hg-card-media">
                     <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
-                    <span class="hg-card-badge">${esc(item.durationLabel || 'Session')}</span>
+                    <span class="hg-card-badge">${regCents ? `65% OFF · ${esc(item.durationLabel || 'Session')}` : esc(item.durationLabel || 'Session')}</span>
                   </div>
                   <div class="hg-card-body">
                     <h3 class="hg-card-title">${esc(item.title.replace('Hypnotherapy Session — ', ''))}</h3>
-                    <p class="hg-card-price">$${dollars} <span style="font-size:0.8rem;font-weight:600;color:#cabee4;">/ ${esc(item.durationLabel)}</span></p>
+                    <p class="hg-card-price">
+                      ${regLabel ? `<s class="hg-price-compare">${regLabel}</s> ` : ''}
+                      <span>${saleLabel}</span>
+                      <span style="font-size:0.8rem;font-weight:600;color:#cabee4;">/ ${esc(item.durationLabel)}</span>
+                    </p>
+                    ${regCents ? `<p class="hg-sale-note">✦ Holiday Sale (65% Off) · Valid through ${HOLIDAY_SALE.endsDisplay}</p>` : ''}
                     <p class="hg-card-desc">${esc(item.description)}</p>
                     <div class="hg-card-actions">
                       <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Book Now ↗</a>
@@ -384,21 +408,24 @@ export function renderHypnoGoddessHomeHTML() {
             ${merchItems
               .map((item) => {
                 const hasPrice = (item.pricing?.basePrice || 0) > 0;
-                const priceLabel = hasPrice ? `$${(item.pricing.basePrice / 100).toFixed(2)}` : 'Custom Order / Inquire';
+                const regCents = item.pricing?.compareAtPrice;
+                const saleLabel = hasPrice ? `$${(item.pricing.basePrice / 100).toFixed(2)}` : 'Custom Order / Inquire';
+                const regLabel = regCents ? `$${(regCents / 100).toFixed(2)}` : '';
                 return `
                 <article class="hg-card">
                   <div class="hg-card-media">
                     <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
-                    <span class="hg-card-badge">${hasPrice ? 'In Stock' : 'Official Merch'}</span>
+                    <span class="hg-card-badge">${regCents ? '65% OFF · Holiday Sale' : hasPrice ? 'In Stock' : 'Official Merch'}</span>
                   </div>
                   <div class="hg-card-body">
                     <h3 class="hg-card-title">${esc(item.title)}</h3>
-                    <p class="hg-card-price">${priceLabel}</p>
+                    <p class="hg-card-price">${regLabel ? `<s class="hg-price-compare">${regLabel}</s> ` : ''}${saleLabel}</p>
+                    ${regCents ? `<p class="hg-sale-note">✦ Holiday Sale (65% Off) · Ends ${HOLIDAY_SALE.endsDisplay}</p>` : ''}
                     <p class="hg-card-desc">${esc(item.description)}</p>
                     <div class="hg-card-actions">
                       ${
                         hasPrice
-                          ? `<a href="/shop" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Shop Now ($${(item.pricing.basePrice / 100).toFixed(2)})</a>`
+                          ? `<a href="/shop" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Shop Now (${saleLabel})</a>`
                           : `<a href="/contact" data-link class="hg-btn-violet" style="padding:10px 18px;font-size:0.84rem;">Inquire / Order</a>`
                       }
                     </div>
