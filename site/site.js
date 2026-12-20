@@ -12,9 +12,15 @@ import {
   HYPNOGODDESS_CONTACT,
   HYPNOGODDESS_PRODUCTS,
   TOUR_2027_STOPS,
-  HYPNOGODDESS_VIDEOS,
   HYPNOGODDESS_GALLERY
 } from './data.js';
+import {
+  YOUTUBE_FULL_VIDEOS,
+  YOUTUBE_SHORTS,
+  YOUTUBE_STREAMS,
+  INSTAGRAM_REELS,
+  TIKTOK_VIDEOS
+} from './media-catalog.js';
 
 const LEGACY_DUMMY_PRODUCT_IDS = new Set([
   'handmade-artisan-mug',
@@ -100,22 +106,40 @@ export async function initSiteOverlay() {
       if (matched.priceOnRequest) {
         card.querySelectorAll('*').forEach((el) => {
           if (el.children.length === 0 && /FREE \(\$0\.00\)/i.test(el.textContent || '')) {
-            el.textContent = matched.category === 'Live Shows & Keynotes' ? 'Custom Event Quote' : 'Custom Order / Inquire';
+            el.textContent =
+              matched.category === 'VIP Subscriptions'
+                ? 'Monthly Social / VIP'
+                : matched.category === 'Live Shows & Keynotes'
+                  ? 'Custom Event Quote'
+                  : 'Custom Order / Inquire';
             el.style.color = '#FAE096';
           }
           if (el.children.length === 0 && /Unlimited Digital/i.test(el.textContent || '')) {
-            el.textContent = matched.category === 'Live Shows & Keynotes' ? '✦ Live Event / Speaking' : '✦ Official HypnoGoddess Merch';
+            el.textContent =
+              matched.category === 'VIP Subscriptions'
+                ? '✦ Monthly Member Access'
+                : matched.category === 'Live Shows & Keynotes'
+                  ? '✦ Live Event / Speaking'
+                  : '✦ Official HypnoGoddess Merch';
           }
         });
         const addBtn = card.querySelector('.add-to-cart-btn, button[data-product-id]');
         if (addBtn) {
-          addBtn.textContent = matched.category === 'Live Shows & Keynotes' ? 'Request Booking Quote' : 'Inquire / Custom Order';
+          addBtn.textContent =
+            matched.subscribeCtaLabel ||
+            (matched.category === 'Live Shows & Keynotes' ? 'Request Booking Quote' : 'Inquire / Custom Order');
           addBtn.onclick = (e) => {
             e.preventDefault();
             e.stopImmediatePropagation();
-            const q = encodeURIComponent(matched.inquirySubject || matched.title);
-            window.history.pushState({}, '', `/contact?subject=${q}`);
-            window.dispatchEvent(new PopStateEvent('popstate'));
+            if (matched.externalSubscribeUrl) {
+              window.open(matched.externalSubscribeUrl, '_blank', 'noopener,noreferrer');
+            } else if (matched.openVipModal && typeof window.openHypnoVipModal === 'function') {
+              window.openHypnoVipModal('Monthly VIP Membership');
+            } else {
+              const q = encodeURIComponent(matched.inquirySubject || matched.title);
+              window.history.pushState({}, '', `/contact?subject=${q}`);
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }
           };
         }
       } else if (matched.category === 'Hypnotherapy Sessions') {
@@ -204,32 +228,137 @@ export async function initSiteOverlay() {
   // 4. /gallery — All 47 Real Photos (Instagram @hypnogoddessisis + Curated Stage/Magic + Flyers)
   addFilter('gallery_items', () => HYPNOGODDESS_GALLERY);
 
-  // 5. /videos — Real Official @HypnoGoddess YouTube Videos
+  // 5. /videos — ALL 86 REAL MULTI-PLATFORM VIDEOS (YouTube Full, YouTube Shorts, Livestreams, TikTok & Instagram Reels)
   addFilter('video_library_catalog', (existing) => {
     const customVids = (existing || []).filter((v) => !isFoundationDummy(v));
-    return [...customVids, ...HYPNOGODDESS_VIDEOS.map(buildYouTubeVideoRecord)];
+    const ytFull = YOUTUBE_FULL_VIDEOS.map((v) =>
+      buildYouTubeVideoRecord({
+        id: `hg-yt-full-${v.id}`,
+        ytId: v.id,
+        title: v.title,
+        description: `Official YouTube upload from @HypnoGoddess (Dr. Pamela Vaden, NMD).`,
+        category: 'YouTube Videos',
+        duration: 'YouTube',
+        date: '2026-12-01',
+        author: 'HypnoGoddess · YouTube'
+      })
+    ).map((r) => ({ ...r, playlistId: 'pl-hg-yt-full' }));
+
+    const ytShorts = YOUTUBE_SHORTS.map((v) =>
+      buildYouTubeVideoRecord({
+        id: `hg-yt-short-${v.id}`,
+        ytId: v.id,
+        title: v.title,
+        description: `Official YouTube Short from @HypnoGoddess.`,
+        category: 'YouTube Shorts',
+        duration: 'Short',
+        date: '2026-12-01',
+        author: 'HypnoGoddess · YouTube Shorts'
+      })
+    ).map((r) => ({ ...r, playlistId: 'pl-hg-yt-shorts' }));
+
+    const ytStreams = YOUTUBE_STREAMS.map((v) =>
+      buildYouTubeVideoRecord({
+        id: `hg-yt-stream-${v.id}`,
+        ytId: v.id,
+        title: v.title,
+        description: `Recorded YouTube Livestream with Dr. Pamela Vaden (HypnoGoddess).`,
+        category: 'YouTube Livestreams',
+        duration: 'Livestream',
+        date: '2026-08-18',
+        author: 'HypnoGoddess · YouTube Live'
+      })
+    ).map((r) => ({ ...r, playlistId: 'pl-hg-yt-streams' }));
+
+    const tiktokList = TIKTOK_VIDEOS.map((v) => ({
+      id: `hg-tt-${v.id}`,
+      type: 'video',
+      title: v.title,
+      description: `Official TikTok video from @hypnogoddessisis — Street hypnosis, Las Vegas & Hollywood stage clips.`,
+      category: 'TikTok (@hypnogoddessisis)',
+      duration: 'TikTok',
+      date: '2026-12-19',
+      author: 'HypnoGoddess · TikTok',
+      videoSection: 'free',
+      playlistId: 'pl-hg-tiktok',
+      access: { visibility: 'public' },
+      url: `https://www.tiktok.com/@hypnogoddessisis/video/${v.id}`,
+      embedUrl: `https://www.tiktok.com/embed/v2/${v.id}`,
+      thumbnail: v.thumb,
+      views: 0
+    }));
+
+    const igReelList = INSTAGRAM_REELS.map((r) => ({
+      id: `hg-ig-reel-${r.code}`,
+      type: 'video',
+      title: r.title,
+      description: `Official Instagram Reel from @hypnogoddessisis — follow on Instagram for live clips & monthly VIP stories.`,
+      category: 'Instagram Reels',
+      duration: 'IG Reel',
+      date: '2026-12-19',
+      author: 'HypnoGoddess · Instagram',
+      videoSection: 'free',
+      playlistId: 'pl-hg-ig-reels',
+      access: { visibility: 'public' },
+      url: `https://www.instagram.com/hypnogoddessisis/reel/${r.code}/`,
+      embedUrl: `https://www.instagram.com/reel/${r.code}/embed`,
+      thumbnail: r.thumb,
+      views: 0
+    }));
+
+    return [...customVids, ...ytFull, ...tiktokList, ...igReelList, ...ytShorts, ...ytStreams];
   });
 
   addFilter('video_playlists', () => [
     {
-      id: 'pl-hg-official',
-      title: '@HypnoGoddess — Keynotes, Comedy & Live Broadcasts',
-      description: 'Official talks including The ICON Maker Method, live Q&A sessions, and comedy hypnosis highlights from Dr. Pamela Vaden.',
+      id: 'pl-hg-yt-full',
+      title: `YouTube Full Videos & Keynotes (${YOUTUBE_FULL_VIDEOS.length})`,
+      description: 'Official full-length uploads from @HypnoGoddess — ICON Maker Method, Mayhem Miller, Berlin Boat Show, Vienna, Vegas & SXSW.',
+      section: 'free',
+      accessMode: 'free',
+      bundlePrice: 0,
+      includedInSubscription: true,
+      poster: './assets/images/ig/ueni-42.jpg'
+    },
+    {
+      id: 'pl-hg-tiktok',
+      title: `TikTok Highlights — @hypnogoddessisis (${TIKTOK_VIDEOS.length})`,
+      description: 'Viral street hypnosis, Laugh Factory Hollywood, The Space Las Vegas, and Hypno Files clips straight from TikTok.',
+      section: 'free',
+      accessMode: 'free',
+      bundlePrice: 0,
+      includedInSubscription: true,
+      poster: './assets/images/social-thumbs/tt-7721276519330385182.jpg'
+    },
+    {
+      id: 'pl-hg-ig-reels',
+      title: `Instagram Reels — @hypnogoddessisis (${INSTAGRAM_REELS.length})`,
+      description: 'Official Reels from @hypnogoddessisis covering comedy clubs, street inductions, and tour life.',
+      section: 'free',
+      accessMode: 'free',
+      bundlePrice: 0,
+      includedInSubscription: true,
+      poster: './assets/images/ig/ueni-54.jpg'
+    },
+    {
+      id: 'pl-hg-yt-shorts',
+      title: `YouTube Shorts — @HypnoGoddess (${YOUTUBE_SHORTS.length})`,
+      description: 'Fast-paced hypnotic moments, HypnoThoughts Live clips, Charlie Mac QHHT, and stand-up punchlines.',
+      section: 'free',
+      accessMode: 'free',
+      bundlePrice: 0,
+      includedInSubscription: true,
+      poster: './assets/images/ig/ueni-60.jpg'
+    },
+    {
+      id: 'pl-hg-yt-streams',
+      title: `YouTube Livestreams (${YOUTUBE_STREAMS.length})`,
+      description: 'Live Q&A and virtual hypnosis replays with Dr. Pamela Vaden.',
       section: 'free',
       accessMode: 'free',
       bundlePrice: 0,
       includedInSubscription: true,
       poster: './assets/images/world-tour-2027-flyer.webp'
-    },
-    {
-      id: 'pl-hg-street',
-      title: 'Street Hypnosis — SXSW & Sixth Street ATX',
-      description: 'Impromptu live street hypnosis and real crowd reactions from Austin’s Sixth Street and SXSW.',
-      section: 'free',
-      accessMode: 'free',
-      bundlePrice: 0,
-      includedInSubscription: true,
-      poster: './assets/images/ig/ig-post-02.jpg'
     }
   ]);
 

@@ -12,6 +12,13 @@ import {
   HYPNOGODDESS_GALLERY
 } from './data.js';
 import { renderSleepGunArcadeHTML } from './sleep-gun-game.js';
+import {
+  YOUTUBE_FULL_VIDEOS,
+  YOUTUBE_SHORTS,
+  YOUTUBE_STREAMS,
+  INSTAGRAM_REELS,
+  TIKTOK_VIDEOS
+} from './media-catalog.js';
 
 function esc(str) {
   return String(str || '')
@@ -84,6 +91,9 @@ export function renderHypnoGoddessHomeHTML() {
                 <a href="#sleep-gun-arcade" class="hg-btn-ghost">
                   🎮 Play Sleep Gun Game
                 </a>
+                <button type="button" class="hg-btn-ghost hg-open-vip-modal">
+                  ✉ Get VIP Updates
+                </button>
               </div>
 
               <!-- Interactive 3D Stage Controls -->
@@ -393,6 +403,194 @@ export function renderHypnoGoddessHomeHTML() {
               `;
               })
               .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5B. WATCH EVERYWHERE: YOUTUBE (58) · TIKTOK (14) · INSTAGRAM REELS (14)
+           ================================================================= -->
+      <section class="hg-section" id="watch-everywhere">
+        <div class="hg-container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <p class="hg-eyebrow">✦ ${YOUTUBE_FULL_VIDEOS.length + YOUTUBE_SHORTS.length + YOUTUBE_STREAMS.length + TIKTOK_VIDEOS.length + INSTAGRAM_REELS.length} REAL VIDEOS ACROSS 3 PLATFORMS</p>
+              <h2 class="hg-heading">Watch <span class="hg-script-accent">YouTube · TikTok · Instagram</span></h2>
+              <p class="hg-subcopy">Full HypnoThoughts Live keynotes, viral street hypnosis, Las Vegas &amp; Hollywood stage sets, TikTok LIVEs, and Instagram Reels — all in one hub.</p>
+            </div>
+            <a href="/videos" data-link class="hg-btn-gold" style="padding:11px 22px;font-size:0.86rem;">Open Full ${YOUTUBE_FULL_VIDEOS.length + YOUTUBE_SHORTS.length + YOUTUBE_STREAMS.length + TIKTOK_VIDEOS.length + INSTAGRAM_REELS.length}-Video Portal →</a>
+          </div>
+
+          <div class="hg-tour-tabs" id="hg-vid-tabs" role="tablist" aria-label="Filter videos by platform" style="margin-top:1.35rem;">
+            <button type="button" class="hg-tour-tab active" data-platform="youtube">▶ YouTube (${YOUTUBE_FULL_VIDEOS.length + YOUTUBE_SHORTS.length + YOUTUBE_STREAMS.length})</button>
+            <button type="button" class="hg-tour-tab" data-platform="tiktok">🎵 TikTok (${TIKTOK_VIDEOS.length})</button>
+            <button type="button" class="hg-tour-tab" data-platform="instagram">📸 Instagram Reels (${INSTAGRAM_REELS.length})</button>
+          </div>
+
+          <!-- YouTube Featured Shelf -->
+          <div class="hg-grid-3 hg-vid-panel" data-platform-panel="youtube">
+            ${YOUTUBE_FULL_VIDEOS.slice(0, 6)
+              .map(
+                (v) => `
+              <article class="hg-card">
+                <div class="hg-card-media" style="aspect-ratio:16/9;">
+                  <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="${esc(v.title)}" loading="lazy" />
+                  <span class="hg-card-badge">YouTube · @HypnoGoddess</span>
+                </div>
+                <div class="hg-card-body">
+                  <h3 class="hg-card-title" style="font-size:1rem;">${esc(v.title)}</h3>
+                  <div class="hg-card-actions">
+                    <button type="button" class="hg-btn-gold hg-play-video-modal" data-embed="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&rel=0" data-title="${esc(v.title)}" data-ext="https://www.youtube.com/watch?v=${esc(v.id)}" style="padding:9px 16px;font-size:0.82rem;">▶ Watch Here</button>
+                    <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 14px;font-size:0.82rem;">YouTube ↗</a>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+
+          <!-- TikTok Featured Shelf -->
+          <div class="hg-grid-3 hg-vid-panel" data-platform-panel="tiktok" style="display:none;">
+            ${TIKTOK_VIDEOS.slice(0, 6)
+              .map(
+                (v) => `
+              <article class="hg-card">
+                <div class="hg-card-media" style="aspect-ratio:4/5;">
+                  <img src="${esc(v.thumb)}" alt="${esc(v.title)}" loading="lazy" />
+                  <span class="hg-card-badge">TikTok · @hypnogoddessisis</span>
+                </div>
+                <div class="hg-card-body">
+                  <h3 class="hg-card-title" style="font-size:1rem;">${esc(v.title)}</h3>
+                  <div class="hg-card-actions">
+                    <button type="button" class="hg-btn-gold hg-play-video-modal" data-embed="https://www.tiktok.com/embed/v2/${esc(v.id)}" data-title="${esc(v.title)}" data-ext="https://www.tiktok.com/@hypnogoddessisis/video/${esc(v.id)}" data-tall="1" style="padding:9px 16px;font-size:0.82rem;">▶ Play TikTok</button>
+                    <a href="https://www.tiktok.com/@hypnogoddessisis/video/${esc(v.id)}" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 14px;font-size:0.82rem;">Open App ↗</a>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+
+          <!-- Instagram Reels Featured Shelf -->
+          <div class="hg-grid-3 hg-vid-panel" data-platform-panel="instagram" style="display:none;">
+            ${INSTAGRAM_REELS.slice(0, 6)
+              .map(
+                (r) => `
+              <article class="hg-card">
+                <div class="hg-card-media" style="aspect-ratio:4/5;">
+                  <img src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy" />
+                  <span class="hg-card-badge">IG Reel · @hypnogoddessisis</span>
+                </div>
+                <div class="hg-card-body">
+                  <h3 class="hg-card-title" style="font-size:1rem;">${esc(r.title)}</h3>
+                  <div class="hg-card-actions">
+                    <a href="https://www.instagram.com/hypnogoddessisis/reel/${esc(r.code)}/" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 16px;font-size:0.82rem;">▶ Watch Reel on IG ↗</a>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           5C. MONTHLY SOCIAL SUBSCRIPTIONS & FOLLOW THE GODDESS HUB
+           ================================================================= -->
+      <section class="hg-section hg-section-alt" id="follow-subscribe">
+        <div class="hg-container">
+          <div style="text-align:center;max-width:780px;margin:0 auto;">
+            <p class="hg-eyebrow" style="justify-content:center;">✦ MONTHLY MEMBERSHIPS &amp; OFFICIAL CHANNELS</p>
+            <h2 class="hg-heading">Subscribe Monthly &amp; <span class="hg-script-accent">Follow Everywhere</span></h2>
+            <p class="hg-subcopy" style="margin:0 auto;">
+              Lock in subscriber-only livestreams, close-friends tour dispatches, priority TikTok LIVE hypnosis spots, and direct VIP mind-science drops across every platform.
+            </p>
+          </div>
+
+          <div class="hg-grid-4">
+            <article class="hg-card">
+              <div class="hg-card-body">
+                <span style="font-size:1.55rem;" aria-hidden="true">📸</span>
+                <p style="margin:0;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#FAE096;text-transform:uppercase;">INSTAGRAM SUBSCRIPTION</p>
+                <h3 class="hg-card-title">@hypnogoddessisis</h3>
+                <p class="hg-card-desc">Follow &amp; tap Subscribe on Instagram for close-friends Reels, behind-the-scenes 2027 World Tour stories, and subscriber-only Q&amp;As.</p>
+                <div class="hg-card-actions">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.instagram}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 16px;font-size:0.82rem;width:100%;">Follow &amp; Subscribe on IG ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card">
+              <div class="hg-card-body">
+                <span style="font-size:1.55rem;" aria-hidden="true">🎵</span>
+                <p style="margin:0;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#38F6F6;text-transform:uppercase;">TIKTOK LIVE / SUPER FAN</p>
+                <h3 class="hg-card-title">@hypnogoddessisis</h3>
+                <p class="hg-card-desc">Subscribe monthly on TikTok for subscriber badges, custom emotes, sub-only chat, and priority virtual hypnosis during LIVE shows.</p>
+                <div class="hg-card-actions">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.tiktok}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 16px;font-size:0.82rem;width:100%;">Follow &amp; Sub on TikTok ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card">
+              <div class="hg-card-body">
+                <span style="font-size:1.55rem;" aria-hidden="true">▶</span>
+                <p style="margin:0;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#FF7D98;text-transform:uppercase;">YOUTUBE CHANNEL &amp; BELL</p>
+                <h3 class="hg-card-title">@HypnoGoddess</h3>
+                <p class="hg-card-desc">Subscribe on YouTube and turn on the notification bell for full HypnoThoughts Live talks, street hypnosis, and live replays.</p>
+                <div class="hg-card-actions">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.youtubeSubscribe}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 16px;font-size:0.82rem;width:100%;">Subscribe on YouTube ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card" style="border-color:rgba(232,190,96,0.58);">
+              <div class="hg-card-body">
+                <span style="font-size:1.55rem;" aria-hidden="true">✦</span>
+                <p style="margin:0;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;color:#FAE096;text-transform:uppercase;">DIRECT INNER CIRCLE VIP</p>
+                <h3 class="hg-card-title">Monthly VIP Club</h3>
+                <p class="hg-card-desc">Join directly on HypnoGoddess’s own site for early 2027 World Tour presales, exclusive mind-science drops &amp; VIP session openings.</p>
+                <div class="hg-card-actions">
+                  <button type="button" class="hg-btn-violet hg-open-vip-modal" data-interest="Monthly VIP Membership" style="padding:10px 16px;font-size:0.82rem;width:100%;">Join Direct VIP List ✦</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Follow All 7 Official Accounts Strip -->
+          <div class="hg-social-strip" aria-label="Official HypnoGoddess social media accounts">
+            <span style="font-size:0.76rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#FAE096;">FOLLOW ALL OFFICIAL ACCOUNTS:</span>
+            <a href="${HYPNOGODDESS_CONTACT.socials.instagram}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">📸 Instagram</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.tiktok}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">🎵 TikTok</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.youtubeSubscribe}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">▶ YouTube</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.threads}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">🧵 Threads</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.facebook}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">📘 Facebook</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.twitter}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">𝕏 Twitter</a>
+            <a href="${HYPNOGODDESS_CONTACT.socials.linkedin}" target="_blank" rel="noopener noreferrer" class="hg-social-pill">💼 LinkedIn</a>
+          </div>
+
+          <!-- Inline VIP Email Capture Banner -->
+          <div class="hg-vip-banner" id="vip-updates">
+            <div>
+              <p class="hg-eyebrow" style="margin-bottom:4px;">✦ ENTER THE INNER TRANCE</p>
+              <h3 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:clamp(1.3rem,2.4vw,1.8rem);color:#FFFFFF;">
+                Get 2027 World Tour Alerts, New Videos &amp; VIP Drops First
+              </h3>
+              <p style="margin:0;color:#CABEE4;font-size:0.92rem;max-width:56ch;">
+                No spam — only high-vibration tour city announcements, exclusive subconscious mastery notes, monthly VIP invites, and early ticket access straight from Dr. Pam.
+              </p>
+            </div>
+            <form id="hg-inline-vip-form" class="hg-vip-inline-form">
+              <label for="hg-inline-vip-name" class="sr-only">Your Name</label>
+              <input id="hg-inline-vip-name" type="text" placeholder="Your Name (optional)" autocomplete="name" />
+              <label for="hg-inline-vip-email" class="sr-only">Email Address</label>
+              <input id="hg-inline-vip-email" type="email" placeholder="Your Best Email *" required autocomplete="email" />
+              <button type="submit" class="hg-btn-gold" style="white-space:nowrap;">✦ Unlock VIP Updates</button>
+            </form>
+            <p id="hg-inline-vip-status" style="margin:0;grid-column:1/-1;font-size:0.88rem;color:#7CFFAE;display:none;"></p>
           </div>
         </div>
       </section>

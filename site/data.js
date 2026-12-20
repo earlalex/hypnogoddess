@@ -19,9 +19,11 @@ export const HYPNOGODDESS_CONTACT = {
   phoneHref: 'tel:+15204771870',
   location: 'Phoenix, Arizona (Touring Worldwide)',
   socials: {
-    instagram: 'https://www.instagram.com/hypnogoddessisis',
+    instagram: 'https://www.instagram.com/hypnogoddessisis/',
     youtube: 'https://www.youtube.com/@HypnoGoddess',
+    youtubeSubscribe: 'https://www.youtube.com/@HypnoGoddess?sub_confirmation=1',
     tiktok: 'https://www.tiktok.com/@hypnogoddessisis',
+    threads: 'https://www.threads.com/@hypnogoddessisis',
     facebook: 'https://www.facebook.com/HypnoGoddessIsis/',
     twitter: 'https://x.com/HypnoGoddesss',
     linkedin: 'https://www.linkedin.com/in/drpamelavaden'
@@ -213,6 +215,74 @@ export const HYPNOGODDESS_PRODUCTS = [
     rating: 5.0,
     date: '2026-12-18',
     image: './assets/images/ig/ueni-49.jpg'
+  },
+  {
+    id: 'sub-instagram-monthly-vip',
+    title: 'Instagram Monthly Subscription — @hypnogoddessisis',
+    subtitle: 'Subscriber-Only Stories · Close-Friends Reels · Backstage World Tour Drops',
+    description:
+      'Support HypnoGoddess monthly directly on Instagram (@hypnogoddessisis) for subscriber-only badges, backstage 2027 World Tour dispatches, close-friends Q&As, and early announcements.',
+    category: 'VIP Subscriptions',
+    pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
+    priceOnRequest: true,
+    externalSubscribeUrl: 'https://www.instagram.com/hypnogoddessisis/',
+    subscribeCtaLabel: 'Subscribe on Instagram ↗',
+    inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
+    tags: ['Subscription', 'Instagram', 'Monthly', 'VIP'],
+    rating: 5.0,
+    date: '2026-12-20',
+    image: './assets/images/ig/ueni-54.jpg'
+  },
+  {
+    id: 'sub-tiktok-monthly-live',
+    title: 'TikTok LIVE / Super Fan Monthly Subscription — @hypnogoddessisis',
+    subtitle: 'Subscriber Badges · Custom Emotes · Priority Virtual Hypnosis LIVEs',
+    description:
+      'Join HypnoGoddess’s TikTok monthly community (@hypnogoddessisis) for subscriber-only chat during virtual hypnosis LIVE broadcasts, custom badges, and priority volunteer selection.',
+    category: 'VIP Subscriptions',
+    pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
+    priceOnRequest: true,
+    externalSubscribeUrl: 'https://www.tiktok.com/@hypnogoddessisis',
+    subscribeCtaLabel: 'Subscribe on TikTok ↗',
+    inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
+    tags: ['Subscription', 'TikTok-LIVE', 'Monthly', 'VIP'],
+    rating: 5.0,
+    date: '2026-12-20',
+    image: './assets/images/social-thumbs/tt-7721276519330385182.jpg'
+  },
+  {
+    id: 'sub-youtube-channel-membership',
+    title: 'YouTube Channel Subscription & VIP Alerts — @HypnoGoddess',
+    subtitle: 'Full Keynotes · Street Hypnosis Drops · Live Broadcast Replays',
+    description:
+      'Subscribe to @HypnoGoddess on YouTube and tap the notification bell for full HypnoThoughts Live talks, ICON Maker Method lessons, street hypnosis drops, and live broadcasts.',
+    category: 'VIP Subscriptions',
+    pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
+    priceOnRequest: true,
+    externalSubscribeUrl: 'https://www.youtube.com/@HypnoGoddess?sub_confirmation=1',
+    subscribeCtaLabel: 'Subscribe on YouTube ↗',
+    inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
+    tags: ['Subscription', 'YouTube', 'Keynotes', 'Live'],
+    rating: 5.0,
+    date: '2026-12-20',
+    image: './assets/images/ig/ueni-42.jpg'
+  },
+  {
+    id: 'sub-direct-inner-circle',
+    title: 'HypnoGoddess Inner Circle — Direct Monthly VIP Club',
+    subtitle: 'Direct Website Membership · Guided Audio Trances · Tour Presales',
+    description:
+      'Join Dr. Pamela Vaden’s direct-to-fan Inner Circle for monthly subconscious reprogramming notes, early 2027 World Tour ticket access, private Q&A invites, and member-only merch drops.',
+    category: 'VIP Subscriptions',
+    pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
+    priceOnRequest: true,
+    openVipModal: true,
+    subscribeCtaLabel: 'Join Inner Circle VIP ✦',
+    inventory: { stockQuantity: 999, lowStockThreshold: 0, trackInventory: false },
+    tags: ['Subscription', 'Inner-Circle', 'Monthly', 'Direct-VIP'],
+    rating: 5.0,
+    date: '2026-12-20',
+    image: './assets/images/ig/ueni-60.jpg'
   }
 ];
 

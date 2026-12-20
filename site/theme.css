@@ -1293,3 +1293,75 @@ html[data-foundation-theme='hypnogoddess'] textarea {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+
+/* =========================================================================
+ * SOCIAL FOLLOW PROMO STRIP & INLINE VIP EMAIL CAPTURE BANNER
+ * ========================================================================= */
+.hg-social-strip {
+  margin-top: 2rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 18px;
+  background: rgba(16, 8, 34, 0.88);
+  border: 1px solid rgba(178, 110, 255, 0.34);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.hg-social-pill {
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(232, 190, 96, 0.12);
+  border: 1px solid rgba(232, 190, 96, 0.42);
+  color: #fae096 !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.hg-social-pill:hover {
+  background: linear-gradient(135deg, #c98e25, #fae096);
+  color: #090414 !important;
+  transform: translateY(-2px);
+}
+
+.hg-vip-banner {
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(232, 190, 96, 0.18), transparent 48%),
+    radial-gradient(circle at 88% 80%, rgba(178, 110, 255, 0.22), transparent 52%),
+    linear-gradient(160deg, #180b33 0%, #090416 100%);
+  border: 1px solid rgba(232, 190, 96, 0.5);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.hg-vip-inline-form {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.hg-vip-inline-form input {
+  padding: 12px 15px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .hg-vip-banner,
+  .hg-vip-inline-form {
+    grid-template-columns: 1fr;
+  }
+}

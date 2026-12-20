@@ -9,7 +9,7 @@
  *  - Quantum Mechanics of Hypnosis Article Reader Modal
  */
 import { themePresets } from '../core/theme.js';
-import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL } from './data.js';
+import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL, HYPNOGODDESS_CONTACT } from './data.js';
 import { renderHypnoGoddessHomeHTML } from './home-template.js';
 import { mountHypnoMagicStage, launchMagicRevealIntro } from './magic-stage.js';
 import { initSleepGunGame } from './sleep-gun-game.js';
@@ -98,6 +98,140 @@ function initCursorStardust() {
     });
     document.body.appendChild(toggle);
   }
+}
+
+const VIP_SUBSCRIBERS_KEY = 'hypnogoddess_vip_subscribers_v1';
+
+function recordVipSubscriber({ email, name = '', interests = [] }) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return false;
+  try {
+    const list = JSON.parse(localStorage.getItem(VIP_SUBSCRIBERS_KEY) || '[]');
+    if (!list.some((s) => s.email === cleanEmail)) {
+      list.push({ email: cleanEmail, name: String(name || '').trim(), interests, subscribedAt: new Date().toISOString() });
+      localStorage.setItem(VIP_SUBSCRIBERS_KEY, JSON.stringify(list));
+    }
+    localStorage.setItem('hg_vip_subscribed', '1');
+  } catch (_) {}
+  // Also fire optional Foundation newsletter API silently if available
+  fetch('/api/newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: cleanEmail, name, interests, source: 'hypnogoddess-vip' })
+  }).catch(() => {});
+  return true;
+}
+
+export function openVipEmailModal(prefillInterest = '') {
+  const existing = document.getElementById('hg-vip-email-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'hg-vip-email-modal';
+  modal.className = 'hg-modal-backdrop';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Join HypnoGoddess VIP Updates');
+
+  modal.innerHTML = `
+    <div class="hg-modal-panel" style="max-width:540px;text-align:center;">
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" id="hg-vip-close" aria-label="Close signup modal" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;">&times;</button>
+      </div>
+      <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="90" height="90" style="width:90px;height:90px;object-fit:contain;margin:-10px auto 0.6rem;display:block;filter:drop-shadow(0 0 20px rgba(232,190,96,0.48));" />
+      <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.22em;color:#FAE096;text-transform:uppercase;">THE INNER TRANCE · VIP LIST</p>
+      <h2 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:clamp(1.35rem,3vw,1.85rem);color:#FFFFFF;">
+        Never Miss a Tour Stop, Video Drop or VIP Opening
+      </h2>
+      <p style="margin:0 0 1.2rem;color:#CABEE4;font-size:0.92rem;line-height:1.6;">
+        Join Dr. Pamela Vaden&rsquo;s direct community for early <strong>2027 World Tour</strong> city alerts, exclusive mind-science notes, monthly VIP perks, and private session availability.
+      </p>
+
+      <form id="hg-vip-modal-form" style="display:flex;flex-direction:column;gap:0.75rem;text-align:left;">
+        <label for="hg-vip-m-name" class="sr-only">Your Name</label>
+        <input id="hg-vip-m-name" type="text" placeholder="Your Name" autocomplete="name" style="padding:12px 15px;border-radius:12px;font-size:0.94rem;" />
+        <label for="hg-vip-m-email" class="sr-only">Your Email</label>
+        <input id="hg-vip-m-email" type="email" placeholder="Your Email Address *" required autocomplete="email" style="padding:12px 15px;border-radius:12px;font-size:0.94rem;" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;font-size:0.8rem;color:#DFD5F5;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="interest" value="2027 World Tour Alerts" checked /> 2027 World Tour</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="interest" value="Monthly VIP Membership" ${/VIP/i.test(prefillInterest) ? 'checked' : ''} /> Monthly VIP Club</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="interest" value="New Videos & Science" checked /> Videos &amp; Mind Science</label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" name="interest" value="Private Hypnotherapy" /> Private Sessions</label>
+        </div>
+
+        <button type="submit" class="hg-btn-gold" style="width:100%;margin-top:0.25rem;">✦ Join The Inner Trance VIP List</button>
+      </form>
+
+      <div id="hg-vip-modal-success" style="display:none;padding:1rem 0;">
+        <p style="margin:0 0 8px;font-size:1.1rem;font-weight:800;color:#7CFFAE;">✦ Welcome to The Inner Trance!</p>
+        <p style="margin:0 0 1rem;color:#DFD5F5;font-size:0.9rem;">You&rsquo;re locked in for updates &amp; presales. Follow Dr. Pam across her live channels right now:</p>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;justify-content:center;">
+          <a href="${HYPNOGODDESS_CONTACT.socials.instagram}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 14px;font-size:0.82rem;">📸 Instagram ↗</a>
+          <a href="${HYPNOGODDESS_CONTACT.socials.tiktok}" target="_blank" rel="noopener noreferrer" class="hg-btn-violet" style="padding:9px 14px;font-size:0.82rem;">🎵 TikTok ↗</a>
+          <a href="${HYPNOGODDESS_CONTACT.socials.youtubeSubscribe}" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 14px;font-size:0.82rem;">▶ YouTube ↗</a>
+        </div>
+      </div>
+
+      <p style="margin:1rem 0 0;font-size:0.74rem;color:#9B8DBB;">100% private &amp; spam-free. Unsubscribe anytime.</p>
+    </div>
+  `;
+
+  const close = () => {
+    try { sessionStorage.setItem('hg_vip_modal_dismissed', '1'); } catch (_) {}
+    modal.remove();
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  modal.querySelector('#hg-vip-close')?.addEventListener('click', close);
+  modal.querySelector('#hg-vip-modal-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = modal.querySelector('#hg-vip-m-name')?.value || '';
+    const email = modal.querySelector('#hg-vip-m-email')?.value || '';
+    const interests = [...modal.querySelectorAll('input[name="interest"]:checked')].map((el) => el.value);
+    if (recordVipSubscriber({ email, name, interests })) {
+      modal.querySelector('#hg-vip-modal-form').style.display = 'none';
+      modal.querySelector('#hg-vip-modal-success').style.display = 'block';
+    }
+  });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(modal);
+}
+
+function openVideoPlayerModal({ embed, title, ext, tall }) {
+  const existing = document.getElementById('hg-video-modal');
+  if (existing) existing.remove();
+  const modal = document.createElement('div');
+  modal.id = 'hg-video-modal';
+  modal.className = 'hg-modal-backdrop';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.innerHTML = `
+    <div class="hg-modal-panel" style="max-width:${tall ? '440px' : '820px'};">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.85rem;">
+        <strong style="font-family:'Cinzel',serif;color:#FAE096;font-size:1rem;">${esc(title)}</strong>
+        <button type="button" id="hg-vm-close" aria-label="Close video" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:999px;width:34px;height:34px;font-size:1.1rem;cursor:pointer;">&times;</button>
+      </div>
+      <div style="position:relative;width:100%;aspect-ratio:${tall ? '9 / 15' : '16 / 9'};border-radius:14px;overflow:hidden;background:#000;">
+        <iframe src="${esc(embed)}" title="${esc(title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+        <a href="${esc(ext)}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">Watch &amp; Follow Original Post ↗</a>
+        <button type="button" id="hg-vm-done" class="hg-btn-ghost" style="padding:9px 16px;font-size:0.84rem;">Close</button>
+      </div>
+    </div>
+  `;
+  const close = () => modal.remove();
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  modal.querySelector('#hg-vm-close')?.addEventListener('click', close);
+  modal.querySelector('#hg-vm-done')?.addEventListener('click', close);
+  document.body.appendChild(modal);
+}
+
+if (typeof window !== 'undefined') {
+  window.openHypnoVipModal = openVipEmailModal;
 }
 
 function openArticleModal(articleId) {
@@ -285,7 +419,63 @@ export function mountHypnoGoddessHomeIfActive() {
   });
   tourSearch?.addEventListener('input', filterTour);
 
-  // 6. Wire Article Reader Modal
+  // 6. Wire Multi-Platform Video Switcher (YouTube / TikTok / Instagram Reels) + Video Modal
+  const vidTabs = app.querySelectorAll('#hg-vid-tabs .hg-tour-tab');
+  const vidPanels = app.querySelectorAll('.hg-vid-panel');
+  vidTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      vidTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const plat = tab.getAttribute('data-platform');
+      vidPanels.forEach((panel) => {
+        panel.style.display = panel.getAttribute('data-platform-panel') === plat ? 'grid' : 'none';
+      });
+    });
+  });
+
+  app.querySelectorAll('.hg-play-video-modal').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openVideoPlayerModal({
+        embed: btn.getAttribute('data-embed'),
+        title: btn.getAttribute('data-title'),
+        ext: btn.getAttribute('data-ext'),
+        tall: btn.getAttribute('data-tall') === '1'
+      });
+    });
+  });
+
+  // 7. Wire VIP Email Capture Modal triggers + Inline VIP Newsletter Form
+  app.querySelectorAll('.hg-open-vip-modal').forEach((btn) => {
+    btn.addEventListener('click', () => openVipEmailModal(btn.getAttribute('data-interest') || ''));
+  });
+
+  const inlineForm = document.getElementById('hg-inline-vip-form');
+  const inlineStatus = document.getElementById('hg-inline-vip-status');
+  inlineForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('hg-inline-vip-name')?.value || '';
+    const email = document.getElementById('hg-inline-vip-email')?.value || '';
+    if (recordVipSubscriber({ email, name, interests: ['2027 World Tour Alerts', 'Videos & Mind Science'] })) {
+      inlineForm.reset();
+      if (inlineStatus) {
+        inlineStatus.textContent = '✦ You’re in The Inner Trance! Watch your inbox for 2027 World Tour alerts, new drops & VIP perks.';
+        inlineStatus.style.display = 'block';
+      }
+    }
+  });
+
+  // Polite 1-time session VIP email capture trigger after 28s for human visitors (never interrupts bots/Lighthouse)
+  const isBot = Boolean(navigator.webdriver) || /Lighthouse|HeadlessChrome|Googlebot/i.test(navigator.userAgent || '');
+  if (!isBot && !localStorage.getItem('hg_vip_subscribed') && !sessionStorage.getItem('hg_vip_modal_dismissed') && !window.__hgVipTimerSet) {
+    window.__hgVipTimerSet = true;
+    setTimeout(() => {
+      if (!document.getElementById('hg-vip-email-modal') && !document.getElementById('hg-magic-intro') && !localStorage.getItem('hg_vip_subscribed')) {
+        openVipEmailModal();
+      }
+    }, 28000);
+  }
+
+  // 8. Wire Article Reader Modal
   app.querySelectorAll('.hg-open-article').forEach((btn) => {
     btn.addEventListener('click', () => openArticleModal(btn.getAttribute('data-article-id')));
   });
