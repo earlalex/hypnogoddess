@@ -1,0 +1,641 @@
+/* =========================================================================
+ * site/theme.css — HypnoGoddess® Cosmic Obsidian × Hypnotic Violet × Gold
+ * Inspired by Dr. Pamela Vaden's 2027 Global Tour Poster & Official Banner.
+ * ========================================================================= */
+
+:root[data-foundation-theme='hypnogoddess'] {
+  --hg-bg: #07040f;
+  --hg-bg-alt: #0d071b;
+  --hg-surface: #130b26;
+  --hg-surface-2: #1c1138;
+  --hg-border: rgba(157, 107, 255, 0.26);
+  --hg-border-gold: rgba(229, 184, 87, 0.38);
+  --hg-gold: #e5b857;
+  --hg-gold-bright: #f5d37f;
+  --hg-violet: #9d6bff;
+  --hg-violet-deep: #6f3ce8;
+  --hg-text: #f6f2ff;
+  --hg-text-muted: #c2b8d9;
+
+  --theme-color-primary: #e5b857;
+  --theme-color-primary-hover: #f5d37f;
+  --theme-color-surface: #130b26;
+  --theme-color-surface-alt: #1c1138;
+  --theme-color-background: #07040f;
+  --theme-color-text-primary: #f6f2ff;
+  --theme-color-text-secondary: #c2b8d9;
+  --theme-color-border: rgba(157, 107, 255, 0.26);
+  --theme-color-accent: #9d6bff;
+  --theme-font-heading: 'Cinzel', Georgia, serif;
+  --theme-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --theme-layout-container-max-width: 1280px;
+}
+
+html[data-foundation-theme='hypnogoddess'],
+html[data-foundation-theme='hypnogoddess'] body {
+  background-color: var(--hg-bg) !important;
+  color: var(--hg-text) !important;
+  font-family: var(--theme-font-body) !important;
+  overflow-x: hidden;
+}
+
+/* --- Global Header & Navigation --- */
+html[data-foundation-theme='hypnogoddess'] #global-header,
+html[data-foundation-theme='hypnogoddess'] header.site-header {
+  background: rgba(7, 4, 15, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(229, 184, 87, 0.24) !important;
+  color: var(--hg-text) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-header a,
+html[data-foundation-theme='hypnogoddess'] #global-header button {
+  color: var(--hg-text);
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-header nav a:hover,
+html[data-foundation-theme='hypnogoddess'] #global-header nav a.active {
+  color: var(--hg-gold-bright) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-header img.site-logo,
+html[data-foundation-theme='hypnogoddess'] #global-header .header-logo img {
+  max-height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* --- Global Footer --- */
+html[data-foundation-theme='hypnogoddess'] #global-footer,
+html[data-foundation-theme='hypnogoddess'] footer.site-footer {
+  background: linear-gradient(180deg, #0b0618 0%, #05020b 100%) !important;
+  border-top: 1px solid rgba(229, 184, 87, 0.24) !important;
+  color: var(--hg-text-muted) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-footer h3,
+html[data-foundation-theme='hypnogoddess'] #global-footer h4,
+html[data-foundation-theme='hypnogoddess'] #global-footer strong {
+  color: var(--hg-gold-bright) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-footer a {
+  color: var(--hg-text-muted) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #global-footer a:hover {
+  color: var(--hg-gold-bright) !important;
+}
+
+/* --- Shared Foundation Page Dark Cosmic Overrides (/shop, /events, /videos, /gallery, /about, /contact, /cart) --- */
+html[data-foundation-theme='hypnogoddess'] #app .card,
+html[data-foundation-theme='hypnogoddess'] #shop-products-container .card {
+  background: linear-gradient(160deg, #160d2d 0%, #100920 100%) !important;
+  border: 1px solid rgba(157, 107, 255, 0.28) !important;
+  color: var(--hg-text) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 42px rgba(4, 1, 14, 0.55) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #shop-products-container .card h3,
+html[data-foundation-theme='hypnogoddess'] #app .card h2,
+html[data-foundation-theme='hypnogoddess'] #app .card h3,
+html[data-foundation-theme='hypnogoddess'] #app .card h4 {
+  color: #ffffff !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] #shop-products-container .card p,
+html[data-foundation-theme='hypnogoddess'] #app .card p {
+  color: var(--hg-text-muted) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] .btn-primary {
+  background: linear-gradient(135deg, #d8a236 0%, #f5d37f 100%) !important;
+  color: #0b0616 !important;
+  border: none !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 24px rgba(229, 184, 87, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+html[data-foundation-theme='hypnogoddess'] .btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(229, 184, 87, 0.42);
+}
+
+html[data-foundation-theme='hypnogoddess'] input,
+html[data-foundation-theme='hypnogoddess'] select,
+html[data-foundation-theme='hypnogoddess'] textarea {
+  background-color: #160e2b !important;
+  color: #f6f2ff !important;
+  border: 1px solid rgba(157, 107, 255, 0.34) !important;
+}
+
+html[data-foundation-theme='hypnogoddess'] input::placeholder,
+html[data-foundation-theme='hypnogoddess'] textarea::placeholder {
+  color: #9e92bb !important;
+}
+
+/* =========================================================================
+ * BESPOKE HYPNOGODDESS HOMEPAGE SECTIONS
+ * ========================================================================= */
+.hg-home {
+  background: var(--hg-bg);
+  color: var(--hg-text);
+  overflow-x: hidden;
+}
+
+.hg-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hg-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  position: relative;
+}
+
+.hg-section-alt {
+  background: linear-gradient(180deg, #0d071c 0%, #080412 100%);
+  border-top: 1px solid rgba(157, 107, 255, 0.16);
+  border-bottom: 1px solid rgba(157, 107, 255, 0.16);
+}
+
+.hg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hg-gold);
+  margin: 0 0 0.75rem 0;
+}
+
+.hg-heading {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.85rem 0;
+  color: #ffffff;
+}
+
+.hg-subcopy {
+  color: var(--hg-text-muted);
+  font-size: clamp(0.96rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  max-width: 66ch;
+  margin: 0;
+}
+
+/* --- HERO SECTION --- */
+.hg-hero {
+  position: relative;
+  padding: clamp(1.75rem, 3.5vw, 3rem) 0 clamp(3rem, 5vw, 4.75rem);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(126, 62, 232, 0.34), transparent 70%),
+    radial-gradient(circle at 82% 35%, rgba(229, 184, 87, 0.14), transparent 45%),
+    var(--hg-bg);
+  border-bottom: 1px solid rgba(229, 184, 87, 0.25);
+}
+
+.hg-banner-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 184, 87, 0.42);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.8),
+    0 0 55px rgba(157, 107, 255, 0.22);
+  background: #090414;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.hg-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1920 / 320;
+  object-fit: cover;
+}
+
+.hg-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.hg-hero-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0 0 0.65rem 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f5d37f 52%, #d8a236 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hg-hero-script {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  color: #e9d9ff;
+  margin: 0 0 1.1rem 0;
+}
+
+.hg-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.hg-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8a236 0%, #f5d37f 100%);
+  color: #0b0616 !important;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(229, 184, 87, 0.32);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hg-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(229, 184, 87, 0.45);
+}
+
+.hg-btn-violet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: rgba(157, 107, 255, 0.16);
+  border: 1px solid rgba(157, 107, 255, 0.55);
+  color: #f6f2ff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hg-btn-violet:hover {
+  background: rgba(157, 107, 255, 0.28);
+  border-color: var(--hg-gold);
+  transform: translateY(-2px);
+}
+
+.hg-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(229, 184, 87, 0.44);
+  color: #f5d37f !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hg-btn-ghost:hover {
+  background: rgba(229, 184, 87, 0.12);
+  transform: translateY(-2px);
+}
+
+.hg-cred-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+
+.hg-cred-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e6defa;
+  background: rgba(157, 107, 255, 0.13);
+  border: 1px solid rgba(157, 107, 255, 0.32);
+}
+
+.hg-hero-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 50% 25%, rgba(157, 107, 255, 0.28), #120b24 72%);
+  border: 1px solid rgba(229, 184, 87, 0.34);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.hg-hero-portrait {
+  width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 18px 34px rgba(111, 60, 232, 0.45));
+}
+
+.hg-hero-statbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(229, 184, 87, 0.22);
+}
+
+.hg-hero-statbar strong {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--hg-gold-bright);
+}
+
+.hg-hero-statbar span {
+  font-size: 0.72rem;
+  color: var(--hg-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* --- 2027 GLOBAL TOUR SPOTLIGHT --- */
+.hg-tour-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.hg-tour-poster-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 184, 87, 0.4);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.8), 0 0 42px rgba(111, 60, 232, 0.32);
+  background: #090414;
+}
+
+.hg-tour-poster-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hg-tour-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.hg-tour-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  background: rgba(24, 15, 48, 0.86);
+  border: 1px solid rgba(157, 107, 255, 0.26);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hg-tour-stop:hover {
+  border-color: var(--hg-gold);
+  transform: translateY(-2px);
+}
+
+.hg-tour-stop-city {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.hg-tour-stop-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--hg-gold-bright);
+}
+
+.hg-tour-stop-venue {
+  font-size: 0.78rem;
+  color: var(--hg-text-muted);
+}
+
+/* --- CARDS GRIDS (SERVICES, MERCH, TESTIMONIALS, ARTICLES) --- */
+.hg-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.hg-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.35rem;
+  margin-top: 2.25rem;
+}
+
+.hg-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #160e2d 0%, #0f0820 100%);
+  border: 1px solid rgba(157, 107, 255, 0.26);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(4, 1, 14, 0.55);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.hg-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 184, 87, 0.55);
+}
+
+.hg-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0a0516;
+  overflow: hidden;
+}
+
+.hg-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hg-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(7, 4, 15, 0.85);
+  color: var(--hg-gold-bright);
+  border: 1px solid rgba(229, 184, 87, 0.45);
+}
+
+.hg-card-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.65rem;
+}
+
+.hg-card-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.hg-card-price {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--hg-gold-bright);
+  margin: 0;
+}
+
+.hg-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--hg-text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.hg-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+/* --- BIO & SPIRIT-FI FEATURE --- */
+.hg-bio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+
+.hg-bio-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 184, 87, 0.36);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7);
+}
+
+.hg-bio-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hg-dibia-banner {
+  margin-top: 2rem;
+  padding: 1.45rem 1.6rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(229, 184, 87, 0.13) 0%, rgba(157, 107, 255, 0.14) 100%);
+  border: 1px solid rgba(229, 184, 87, 0.42);
+}
+
+/* --- GALLERY STRIP --- */
+.hg-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.hg-gallery-tile {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(157, 107, 255, 0.28);
+  background: #100822;
+}
+
+.hg-gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.hg-gallery-tile:hover img {
+  transform: scale(1.05);
+}
+
+/* --- ARTICLE READER MODAL --- */
+.hg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(4, 2, 10, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.hg-modal-panel {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #130b26;
+  border: 1px solid rgba(229, 184, 87, 0.44);
+  border-radius: 20px;
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  color: #f6f2ff;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .hg-hero-grid,
+  .hg-tour-grid,
+  .hg-bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hg-banner-img {
+    aspect-ratio: 16 / 5;
+  }
+}

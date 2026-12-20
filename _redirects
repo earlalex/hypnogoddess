@@ -1,0 +1,19 @@
+# Legacy hypnogoddess.org / UENI route redirects -> Foundation SPA routes
+/about-us /about 301
+/about-us/* /about 301
+/bio /about 301
+/bio/* /about 301
+/contact-us /contact 301
+/booking /contact 301
+/products /shop 301
+/products/* /shop 301
+/services /shop 301
+/services/* /shop 301
+/on-the-road-upcoming-shows-appearances /events 301
+/shows /events 301
+/tour /events 301
+/merchant-policies /about#policies 301
+/return-and-refund-policy /about#policies 301
+/terms-and-conditions /legal 301
+/privacy-policy /legal 301
+/legal-notice /legal 301
