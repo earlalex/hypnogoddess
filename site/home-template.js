@@ -97,8 +97,8 @@ export function renderHypnoGoddessHomeHTML() {
               <div class="hg-medallion-frame">
                 <img
                   id="hg-hero-active-photo"
-                  src="./assets/images/ig/ig-post-09.jpg"
-                  alt="HypnoGoddess — Dr. Pamela Vaden conjuring golden light"
+                  src="./assets/images/ig/ueni-54.jpg"
+                  alt="HypnoGoddess — Dr. Pamela Vaden live stage headliner portrait"
                   width="640"
                   height="800"
                   fetchpriority="high"
@@ -106,10 +106,10 @@ export function renderHypnoGoddessHomeHTML() {
               </div>
 
               <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
-                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ig-post-09.jpg" data-alt="HypnoGoddess conjuring golden light">✦ The Sorceress</button>
+                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ig-post-09.jpg" data-alt="HypnoGoddess conjuring golden light">✦ The Sorceress</button>
               </div>
 
               <div class="hg-hero-statbar">
