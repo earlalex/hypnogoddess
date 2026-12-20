@@ -464,7 +464,7 @@ export function launchMagicRevealIntro({ force = false, stageApi = null } = {}) 
       </div>
       <p class="hg-intro-kicker">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
       <div class="hg-intro-portrait-reveal">
-        <img src="./assets/images/ig/ig-post-09.jpg" alt="HypnoGoddess conjuring golden light" />
+        <img src="./assets/images/ig/ueni-54.jpg" alt="Dr. Pamela Vaden — HypnoGoddess live stage portrait" />
       </div>
       <h2 class="hg-intro-title">
         <span class="hg-intro-hypno">HYPNO</span>

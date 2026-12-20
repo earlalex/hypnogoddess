@@ -109,7 +109,7 @@ export function renderHypnoGoddessHomeHTML() {
                 <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ig-post-09.jpg" data-alt="HypnoGoddess conjuring golden light">✦ The Sorceress</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.jpg" data-alt="Dr. Pamela Vaden World Tour 2027 official portrait">👑 World Tour</button>
               </div>
 
               <div class="hg-hero-statbar">
@@ -476,14 +476,21 @@ export function renderHypnoGoddessHomeHTML() {
               </p>
 
               <div class="hg-dibia-banner">
-                <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">✦ SPIRIT-FI CINEMA COLLABORATION</p>
-                <h3 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:1.15rem;color:#FFFFFF;">Real-World Inspiration for Dibịa The Oracle in D.F.E.C.T.</h3>
-                <p style="margin:0 0 12px;font-size:0.9rem;color:#E7DDFB;line-height:1.6;">
-                  With Dr. Pamela Vaden&rsquo;s permission and creative partnership, <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s Spirit-Fi series <strong>D.F.E.C.T.</strong> is inspired by HypnoGoddess&rsquo;s signature fusion of clinical neuroscience, hypnotic wisdom, and luminous presence.
-                </p>
-                <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
-                  <a href="https://dibiatheoracle.online/" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">Visit Dibịa The Oracle ↗</a>
-                  <a href="https://innertainment.media/" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 18px;font-size:0.84rem;">Explore Innertainment Media ↗</a>
+                <div style="display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:1.15rem;align-items:center;">
+                  <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(232,190,96,0.52);aspect-ratio:3/4;background:#080412;">
+                    <img src="./assets/images/ig/ig-post-09.jpg" alt="Dr. Elampa Dibịa Tomèn — D.F.E.C.T. character inspired by Dr. Pamela Vaden" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+                  </div>
+                  <div>
+                    <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">✦ SPIRIT-FI CINEMA COLLABORATION</p>
+                    <h3 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:1.15rem;color:#FFFFFF;">Real-World Inspiration for Dibịa The Oracle in D.F.E.C.T.</h3>
+                    <p style="margin:0 0 12px;font-size:0.9rem;color:#E7DDFB;line-height:1.6;">
+                      With Dr. Pamela Vaden&rsquo;s permission and creative partnership, <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s Spirit-Fi series <strong>D.F.E.C.T.</strong> is inspired by HypnoGoddess&rsquo;s signature fusion of clinical neuroscience, hypnotic wisdom, and luminous presence.
+                    </p>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+                      <a href="https://dibiatheoracle.online/" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">Visit Dibịa The Oracle ↗</a>
+                      <a href="https://innertainment.media/" target="_blank" rel="noopener noreferrer" class="hg-btn-ghost" style="padding:9px 18px;font-size:0.84rem;">Explore Innertainment Media ↗</a>
+                    </div>
+                  </div>
                 </div>
               </div>
 

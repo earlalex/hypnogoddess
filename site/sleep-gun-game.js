@@ -244,7 +244,7 @@ export function renderSleepGunArcadeHTML() {
                       src="./assets/images/mf-hypnogoddess-game-banner.jpg"
                       alt="MF HypnoGoddess: Sleep Gun Overdrive"
                       class="hg-game-marquee-img"
-                      onerror="this.src='./assets/images/ig/ig-post-09.jpg'"
+                      onerror="this.src='./assets/images/ig/ueni-54.jpg'"
                     />
                     <span class="hg-card-badge" style="position:static;display:inline-block;margin-bottom:8px;">ALL CAPS · 3 STAGES · 3 BOSSES</span>
                     <h3 style="margin:0 0 6px;font-family:'Cinzel',serif;font-size:clamp(1.3rem,2.6vw,1.9rem);color:#FAE096;">

@@ -148,7 +148,7 @@ export const HYPNOGODDESS_PRODUCTS = [
     tags: ['Hypnotherapy', 'Biospiritual', 'QHHT', 'Past-Life'],
     rating: 5.0,
     date: '2026-12-18',
-    image: './assets/images/ig/ig-post-09.jpg'
+    image: './assets/images/services/hypnotherapy-biospiritual.jpg'
   },
   {
     id: 'hypnotherapy-session-novelty',
@@ -288,7 +288,7 @@ const TOUR_EVENT_IMAGES = [
   './assets/images/world-tour-2027-flyer.webp',
   './assets/images/ig/ueni-54.jpg',
   './assets/images/ig/ueni-60.jpg',
-  './assets/images/ig/ig-post-09.jpg',
+  './assets/images/ig/ig-post-07.jpg',
   './assets/images/ig/ueni-42.jpg',
   './assets/images/ig/ueni-52.jpg',
   './assets/images/ig/ueni-38.jpg',
@@ -344,7 +344,7 @@ export const HYPNOGODDESS_ARTICLES = [
     date: 'January 24, 2025',
     readTime: '4 min feature',
     category: 'Quantum Mind Science',
-    image: './assets/images/ig/ig-post-09.jpg',
+    image: './assets/images/services/hypnotherapy-biospiritual.jpg',
     excerpt:
       'Dr. Pam explores the connection between hypnosis, biological magnetite crystals in the brain, and piezoelectricity — where subtle pressure generates electrical signal.',
     body: [
@@ -509,9 +509,8 @@ export const HYPNOGODDESS_VIDEOS = [
  */
 const FEATURED_IG_AND_MAGIC_PHOTOS = [
   ['./assets/images/world-tour-2027-flyer.webp', 'World Tour 2027 Official Master Flyer', 'Tour & Travel', 'One Mic. Every Continent. All Energy. No Limits — 45+ stops across Asia, South America, Africa, Australia, Texas & Europe.'],
-  ['./assets/images/ig/ig-post-09.jpg', 'The Energy. The Experience. The Goddess.', 'Instagram Highlights', 'Mystical golden-energy portrait from @hypnogoddessisis — bridging ancient wisdom and modern hypnosis.'],
-  ['./assets/images/ig/ueni-60.jpg', 'Hypnotic Spiral Illusion Portrait', 'Instagram Highlights', 'Optical illusion spiral portrait with silver pocket watch — step inside the trance.'],
   ['./assets/images/ig/ueni-54.jpg', 'Stage Glamour Spotlight', 'Stage & Comedy', 'Dr. Pamela Vaden backstage before taking the live comedy & hypnosis stage.'],
+  ['./assets/images/ig/ueni-60.jpg', 'Hypnotic Spiral Illusion Portrait', 'Instagram Highlights', 'Optical illusion spiral portrait with silver pocket watch — step inside the trance.'],
   ['./assets/images/ig/ueni-52.jpg', 'Watch The Pendulum — Classic Induction', 'Instagram Highlights', 'Signature HypnoGoddess pocket-watch portrait — Shift Your Mind, Change Your Reality.'],
   ['./assets/images/ig/ig-post-07.jpg', 'Editorial Studio Portrait — Dr. Pamela Vaden', 'Instagram Highlights', 'Off-stage editorial portrait from @hypnogoddessisis.'],
   ['./assets/images/ig/ueni-38.jpg', 'World Tour 2027 Official Portrait', 'Tour & Travel', 'Featured look from the HypnoGoddess World Tour 2027 campaign.'],
