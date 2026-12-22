@@ -1,0 +1,1 @@
+﻿foundation-core=88efae2
