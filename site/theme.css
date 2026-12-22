@@ -1760,3 +1760,119 @@ html[data-foundation-theme="hypnogoddess"] photo-gallery .author-badge img {
   object-fit: cover !important;
   object-position: center top !important;
 }
+
+/* =========================================================================
+ * UNIFIED TRANSPARENT / OBSIDIAN INNER-PAGE HERO HEADERS (No Blue Gradients)
+ * ========================================================================= */
+html[data-foundation-theme="hypnogoddess"] #events-hero,
+html[data-foundation-theme="hypnogoddess"] #education-hero,
+html[data-foundation-theme="hypnogoddess"] #about-hero,
+html[data-foundation-theme="hypnogoddess"] #podcast-hero,
+html[data-foundation-theme="hypnogoddess"] .events-hero-banner,
+html[data-foundation-theme="hypnogoddess"] .live-page-hero,
+html[data-foundation-theme="hypnogoddess"] .videos-live-banner,
+html[data-foundation-theme="hypnogoddess"] #app > section > div:first-child[style*="linear-gradient"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(232, 190, 96, 0.24) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] #events-hero h1,
+html[data-foundation-theme="hypnogoddess"] #education-hero h1,
+html[data-foundation-theme="hypnogoddess"] #shop-hero h1,
+html[data-foundation-theme="hypnogoddess"] #about-hero h1,
+html[data-foundation-theme="hypnogoddess"] #podcast-hero h1,
+html[data-foundation-theme="hypnogoddess"] #app > section > div:first-child[style*="linear-gradient"] h1 {
+  color: #ffffff !important;
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] #events-hero p,
+html[data-foundation-theme="hypnogoddess"] #education-hero p,
+html[data-foundation-theme="hypnogoddess"] #shop-hero p,
+html[data-foundation-theme="hypnogoddess"] #about-hero p,
+html[data-foundation-theme="hypnogoddess"] #podcast-hero p,
+html[data-foundation-theme="hypnogoddess"] #app > section > div:first-child[style*="linear-gradient"] p {
+  color: #cabee4 !important;
+}
+
+/* =========================================================================
+ * COLLECTION-GROUPED GALLERY — COSMIC OBSIDIAN & GOLD POLISH
+ * ========================================================================= */
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-pill {
+  background: rgba(18, 9, 36, 0.78) !important;
+  border-color: rgba(232, 190, 96, 0.28) !important;
+  color: #cabee4 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-pill:hover {
+  border-color: rgba(232, 190, 96, 0.68) !important;
+  color: #ffffff !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-pill.active {
+  background: linear-gradient(135deg, #c98e25, #fae096) !important;
+  color: #090414 !important;
+  border-color: #fae096 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-eyebrow,
+html[data-foundation-theme="hypnogoddess"] photo-gallery .lightbox-collection-kicker {
+  color: #fae096 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-title {
+  font-family: 'Cinzel', Georgia, serif !important;
+  color: #ffffff !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-desc {
+  color: #cabee4 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-header {
+  border-bottom-color: rgba(232, 190, 96, 0.24) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-action {
+  color: #fae096 !important;
+  border-color: rgba(232, 190, 96, 0.36) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .gallery-collection-action:hover {
+  background: rgba(232, 190, 96, 0.14) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-item {
+  background: #120924 !important;
+  border-color: rgba(169, 108, 255, 0.26) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-item:hover {
+  border-color: rgba(232, 190, 96, 0.58) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-title,
+html[data-foundation-theme="hypnogoddess"] photo-gallery .lightbox-title,
+html[data-foundation-theme="hypnogoddess"] photo-gallery .lightbox-author-name {
+  color: #ffffff !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-teaser,
+html[data-foundation-theme="hypnogoddess"] photo-gallery .masonry-meta,
+html[data-foundation-theme="hypnogoddess"] photo-gallery .lightbox-caption {
+  color: #cabee4 !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .lightbox-content {
+  background: #120924 !important;
+  border-color: rgba(232, 190, 96, 0.36) !important;
+}
+
+html[data-foundation-theme="hypnogoddess"] photo-gallery .tag-pill {
+  background: rgba(232, 190, 96, 0.14) !important;
+  color: #fae096 !important;
+  border-color: rgba(232, 190, 96, 0.32) !important;
+}

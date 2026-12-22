@@ -238,7 +238,52 @@ export async function initSiteOverlay() {
     });
   });
 
-  // 4. /gallery — All 47 Real Photos (Instagram @hypnogoddessisis + Curated Stage/Magic + Flyers)
+  // 4. /gallery — All 46 Real Photos Grouped by Curated HypnoGoddess Collections
+  addFilter('gallery_collections', () => ({
+    'Tour & Travel': {
+      eyebrow: 'Global Tour Campaign',
+      title: 'World Tour 2027 & Key Art',
+      description: 'Official 2027 World Tour master flyers, cosmic spiral posters, and campaign portraits.',
+      order: 1
+    },
+    'Stage & Comedy': {
+      eyebrow: 'Headlining Shows',
+      title: 'Live Stage & Stand-Up Comedy',
+      description: 'Laugh Factory Hollywood, Rick Bronson’s House of Comedy, Las Vegas Live, and onstage hypnosis.',
+      order: 2
+    },
+    'Instagram Highlights': {
+      eyebrow: '@hypnogoddessisis',
+      title: 'Portraits & Illusion Highlights',
+      description: 'Signature pendulum portraits, spiral illusions, and behind-the-scenes Hollywood moments.',
+      order: 3
+    },
+    'Street Hypnosis': {
+      eyebrow: 'Unscripted Magic',
+      title: 'Street Hypnosis & Crowd Inductions',
+      description: 'Live, spontaneous crowd inductions and unforgettable street hypnosis reactions.',
+      order: 4
+    },
+    'Clinical Practice': {
+      eyebrow: 'Dr. Pamela Vaden, NMD',
+      title: 'Clinical & Biospiritual Hypnotherapy',
+      description: 'Private 1-on-1 clinical sessions, QHHT breakthroughs, and naturopathic mind-body healing.',
+      order: 5
+    },
+    'Education & Keynotes': {
+      eyebrow: 'Speaking & Education',
+      title: 'Keynotes, Workshops & Mind Science',
+      description: 'Conference halls, interactive seminars, and neuropsychology workshops worldwide.',
+      order: 6
+    },
+    'Merch & Collabs': {
+      eyebrow: 'Official Merch & Partners',
+      title: 'MesmerPins & Collaborations',
+      description: 'Official mirror-finish gold MesmerPins and peak-performance partnerships like Arizona Long Drive.',
+      order: 7
+    }
+  }));
+
   addFilter('gallery_items', () => HYPNOGODDESS_GALLERY);
 
   // 5. /videos — ALL 86 REAL MULTI-PLATFORM VIDEOS (YouTube Full, YouTube Shorts, Livestreams, TikTok & Instagram Reels)
@@ -499,11 +544,16 @@ export async function initSiteOverlay() {
   addFilter('i18n_preserve_terms', (terms) => [
     ...(terms || []),
     'HypnoGoddess',
+    'HypnoGoddess®',
     'Dr. Pamela Vaden',
+    'Dr. Pam',
+    'QHHT',
     'MesmerPins',
     'ICON Maker Method',
     'The Camden Club',
     'HypnoThoughts Live',
+    'World Tour 2027',
+    'Arizona Long Drive',
     'Dibịa The Oracle',
     'D.F.E.C.T.'
   ]);
