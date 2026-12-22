@@ -1,5 +1,6 @@
 dist/
 node_modules/
+tarot-deck/
 .wrangler/
 .dev.vars
 .env

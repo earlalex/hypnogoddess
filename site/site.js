@@ -238,25 +238,31 @@ export async function initSiteOverlay() {
     });
   });
 
-  // 4. /gallery — All 46 Real Photos Grouped by Curated HypnoGoddess Collections
+  // 4. /gallery — Curated HypnoGoddess Collections including Official 78-Card Tarot Showcase
   addFilter('gallery_collections', () => ({
+    'HypnoGoddess Tarot': {
+      eyebrow: '78-Card Collector’s Edition',
+      title: 'HypnoGoddess® Alchemical Tarot Deck',
+      description: 'Preview cards from Dr. Pamela Vaden’s 78-card Afro-royal tarot deck featuring 22 custom Hermetic Alchemical sigils and 4 elemental suits.',
+      order: 1
+    },
     'Tour & Travel': {
       eyebrow: 'Global Tour Campaign',
       title: 'World Tour 2027 & Key Art',
       description: 'Official 2027 World Tour master flyers, cosmic spiral posters, and campaign portraits.',
-      order: 1
+      order: 2
     },
     'Stage & Comedy': {
       eyebrow: 'Headlining Shows',
       title: 'Live Stage & Stand-Up Comedy',
       description: 'Laugh Factory Hollywood, Rick Bronson’s House of Comedy, Las Vegas Live, and onstage hypnosis.',
-      order: 2
+      order: 3
     },
     'Instagram Highlights': {
       eyebrow: '@hypnogoddessisis',
       title: 'Portraits & Illusion Highlights',
       description: 'Signature pendulum portraits, spiral illusions, and behind-the-scenes Hollywood moments.',
-      order: 3
+      order: 4
     },
     'Street Hypnosis': {
       eyebrow: 'Unscripted Magic',
