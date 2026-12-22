@@ -60,11 +60,12 @@ const HEAD_INJECT_HTML = `
   <meta name="twitter:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD" />
   <meta name="twitter:description" content="Hypnosis • Comedy • Science • Transformation. Clinical hypnotherapy, 2027 Global Tour, keynote speaking &amp; official merch." />
   <meta name="twitter:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
-  <link rel="preload" as="image" href="./assets/images/world-tour-2027-flyer.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/hypnogoddess-logo.webp" fetchpriority="high" />
   <link rel="preload" as="image" href="./assets/images/ig/ueni-54.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

@@ -11,8 +11,22 @@
 import { themePresets } from '../core/theme.js';
 import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL, HYPNOGODDESS_CONTACT } from './data.js';
 import { renderHypnoGoddessHomeHTML } from './home-template.js';
-import { mountHypnoMagicStage, launchMagicRevealIntro } from './magic-stage.js';
-import { initSleepGunGame } from './sleep-gun-game.js';
+
+let magicStageModPromise = null;
+function loadMagicStageModule() {
+  if (!magicStageModPromise) {
+    magicStageModPromise = import('./magic-stage.js');
+  }
+  return magicStageModPromise;
+}
+
+let sleepGunModPromise = null;
+function loadSleepGunModule() {
+  if (!sleepGunModPromise) {
+    sleepGunModPromise = import('./sleep-gun-game.js');
+  }
+  return sleepGunModPromise;
+}
 
 const THEME_NAME = 'HypnoGoddess Cosmic Violet & Gold';
 
@@ -47,6 +61,8 @@ themePresets[THEME_NAME] = {
 
 let activeStageApi = null;
 let activeGameApi = null;
+let activeGameObserver = null;
+let homeMountEpoch = 0;
 let sparklesBound = false;
 let sparklesEnabled = true;
 
@@ -76,8 +92,8 @@ function initCursorStardust() {
       lastSpawn = now;
       const dot = document.createElement('span');
       dot.className = 'hg-sparkle-dot';
-      dot.style.left = `${e.clientX}px`;
-      dot.style.top = `${e.clientY}px`;
+      dot.style.setProperty('--sx', `${e.clientX}px`);
+      dot.style.setProperty('--sy', `${e.clientY}px`);
       document.body.appendChild(dot);
       setTimeout(() => dot.remove(), 760);
     },
@@ -304,6 +320,12 @@ export function mountHypnoGoddessHomeIfActive() {
   const cleanPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
   const isHome = cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html';
   document.documentElement.classList.toggle('hg-route-home', isHome);
+  const myEpoch = ++homeMountEpoch;
+
+  if (activeGameObserver) {
+    activeGameObserver.disconnect();
+    activeGameObserver = null;
+  }
 
   if (!isHome) {
     if (activeStageApi) {
@@ -327,19 +349,73 @@ export function mountHypnoGoddessHomeIfActive() {
 
   app.innerHTML = renderHypnoGoddessHomeHTML();
 
-  // 1. Mount Three.js 3D Illusion Hero Stage & Optional One-Time Magic Reveal Intro
+  // 1. Mount Three.js 3D Illusion Hero Stage asynchronously right AFTER first paint (never blocks FCP/LCP!)
   const stageHost = document.getElementById('hg-three-stage');
-  activeStageApi = mountHypnoMagicStage(stageHost);
-  activeGameApi = initSleepGunGame();
   const initialHash = window.location.hash || '';
-  if (!initialHash || initialHash === '#') {
-    launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      if (myEpoch !== homeMountEpoch || !stageHost?.isConnected) return;
+      loadMagicStageModule()
+        .then(({ mountHypnoMagicStage, launchMagicRevealIntro }) => {
+          if (myEpoch !== homeMountEpoch || !stageHost.isConnected) return;
+          activeStageApi = mountHypnoMagicStage(stageHost);
+          if (!initialHash || initialHash === '#') {
+            launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
+          }
+        })
+        .catch((err) => console.warn('[HypnoGoddess]: 3D stage deferred load warning:', err));
+    }, 0);
+  });
+
+  // 1B. Lazy-mount the 48KB Sleep Gun Arcade only when scrolled near viewport (or jumped to via #sleep-gun-arcade)
+  let arcadeMounted = false;
+  const hydrateSleepGunArcade = () => {
+    if (arcadeMounted || myEpoch !== homeMountEpoch) return;
+    arcadeMounted = true;
+    if (activeGameObserver) {
+      activeGameObserver.disconnect();
+      activeGameObserver = null;
+    }
+    loadSleepGunModule()
+      .then(({ renderSleepGunArcadeHTML, initSleepGunGame }) => {
+        if (myEpoch !== homeMountEpoch) return;
+        const host = document.getElementById('sleep-gun-arcade-host');
+        if (host) {
+          host.outerHTML = renderSleepGunArcadeHTML();
+        }
+        activeGameApi = initSleepGunGame();
+      })
+      .catch((err) => console.warn('[HypnoGoddess]: Arcade lazy-load warning:', err));
+  };
+
+  const arcadePlaceholder = document.getElementById('sleep-gun-arcade-host');
+  if (arcadePlaceholder) {
+    if (initialHash === '#sleep-gun-arcade' || typeof IntersectionObserver === 'undefined') {
+      hydrateSleepGunArcade();
+    } else {
+      activeGameObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            hydrateSleepGunArcade();
+          }
+        },
+        { rootMargin: '480px 0px' }
+      );
+      activeGameObserver.observe(arcadePlaceholder);
+    }
   }
+
+  app.querySelector('a[href="#sleep-gun-arcade"]')?.addEventListener('click', () => {
+    hydrateSleepGunArcade();
+  });
+
   initCursorStardust();
 
-  // 2. Wire 3D Stage Interactive Spell Buttons
+  // 2. Wire 3D Stage Interactive Spell Buttons (on-demand load if clicked before 3D finishes mounting)
   document.getElementById('hg-btn-replay-intro')?.addEventListener('click', () => {
-    launchMagicRevealIntro({ force: true, stageApi: activeStageApi });
+    loadMagicStageModule()
+      .then(({ launchMagicRevealIntro }) => launchMagicRevealIntro({ force: true, stageApi: activeStageApi }))
+      .catch(() => {});
   });
   document.getElementById('hg-btn-scatter-cards')?.addEventListener('click', () => {
     activeStageApi?.scatterCards();

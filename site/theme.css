@@ -1222,8 +1222,8 @@ html[data-foundation-theme='hypnogoddess'] textarea {
 }
 
 @keyframes hg-sparkle-fade {
-  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -22px) scale(0.15); }
+  0% { opacity: 0.95; transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--sx, 0px), calc(var(--sy, 0px) - 22px), 0) translate(-50%, -50%) scale(0.15); }
 }
 
 @media (max-width: 900px) {
@@ -1875,4 +1875,23 @@ html[data-foundation-theme="hypnogoddess"] photo-gallery .tag-pill {
   background: rgba(232, 190, 96, 0.14) !important;
   color: #fae096 !important;
   border-color: rgba(232, 190, 96, 0.32) !important;
+}
+
+/* =========================================================================
+ * SMOOTH PAINTING, GPU COMPOSITING & BELOW-THE-FOLD CONTENT-VISIBILITY
+ * ========================================================================= */
+html[data-foundation-theme="hypnogoddess"] .hg-home > section:not(#magic-hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+html[data-foundation-theme="hypnogoddess"] .hg-three-canvas {
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+.hg-sparkle-dot {
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
 }

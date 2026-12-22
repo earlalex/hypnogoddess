@@ -270,10 +270,10 @@
   function mountSiteBootLoader() {
     if (typeof document === 'undefined' || document.getElementById('site-boot-loader')) return;
 
-    const BOOT_MIN_DISPLAY_MS = 220;
-    const NAV_MIN_DISPLAY_MS = 160;
-    const BOOT_MAX_WAIT_MS = 6000;
-    const NAV_MAX_WAIT_MS = 3200;
+    const BOOT_MIN_DISPLAY_MS = 60;
+    const NAV_MIN_DISPLAY_MS = 50;
+    const BOOT_MAX_WAIT_MS = 4500;
+    const NAV_MAX_WAIT_MS = 2800;
 
     document.documentElement.classList.add('site-booting');
     document.documentElement.setAttribute('aria-busy', 'true');
@@ -292,7 +292,7 @@
         color: #F6F2FF;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         text-align: center; opacity: 1; visibility: visible;
-        transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.34s ease;
+        transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
       }
       #site-boot-loader.is-instant { transition: none !important; }
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }

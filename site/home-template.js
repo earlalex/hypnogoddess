@@ -13,7 +13,6 @@ import {
   HYPNOGODDESS_ARTICLES,
   HYPNOGODDESS_GALLERY
 } from './data.js';
-import { renderSleepGunArcadeHTML } from './sleep-gun-game.js';
 import {
   YOUTUBE_FULL_VIDEOS,
   YOUTUBE_SHORTS,
@@ -252,9 +251,17 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           2B. PLAYABLE 3-STAGE GAME: MF HYPNOGODDESS — SLEEP GUN OVERDRIVE
+           2B. PLAYABLE 3-STAGE GAME: MF HYPNOGODDESS — SLEEP GUN OVERDRIVE (Lazy-Hydrated on Scroll)
            ================================================================= -->
-      ${renderSleepGunArcadeHTML()}
+      <div id="sleep-gun-arcade-host">
+        <section class="hg-section" id="sleep-gun-arcade" style="min-height: 520px; display: flex; align-items: center; justify-content: center;">
+          <div class="hg-container" style="text-align: center; opacity: 0.85;">
+            <p class="hg-eyebrow">✦ INTERACTIVE COSMIC ARCADE</p>
+            <h2 class="hg-heading">MF HypnoGoddess: <span class="hg-script-accent">Sleep Gun Overdrive</span></h2>
+            <p class="hg-subcopy" style="margin: 0.75rem auto 0;">Loading 3-stage interactive arcade experience&hellip;</p>
+          </div>
+        </section>
+      </div>
 
       <!-- =================================================================
            3. WORLD TOUR 2027 INTERACTIVE EXPLORER (ALL 46 SEPARATE STOPS!)

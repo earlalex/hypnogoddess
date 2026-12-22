@@ -528,6 +528,8 @@ export function mountHypnoMagicStage(containerEl) {
   renderer.toneMappingExposure = 1.18;
   renderer.domElement.className = 'hg-three-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
+  renderer.domElement.style.opacity = '0';
+  renderer.domElement.style.transition = 'opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)';
   containerEl.innerHTML = '';
   containerEl.appendChild(renderer.domElement);
 
@@ -977,9 +979,24 @@ export function mountHypnoMagicStage(containerEl) {
   const clock = new THREE.Clock();
   let rafId = 0;
   let destroyed = false;
+  let isVisibleInViewport = true;
+  let isTabVisible = typeof document === 'undefined' ? true : document.visibilityState !== 'hidden';
+  let hasRevealed = false;
+
+  const revealCanvas = () => {
+    if (hasRevealed) return;
+    hasRevealed = true;
+    requestAnimationFrame(() => {
+      if (!destroyed) renderer.domElement.style.opacity = '1';
+    });
+  };
 
   const animate = () => {
     if (destroyed) return;
+    if (!isVisibleInViewport || !isTabVisible) {
+      rafId = 0;
+      return;
+    }
     rafId = requestAnimationFrame(animate);
 
     const t = clock.getElapsedTime();
@@ -1048,10 +1065,40 @@ export function mountHypnoMagicStage(containerEl) {
     pendulumPivot.rotation.y = curMouseX * 0.32;
 
     renderer.render(scene, camera);
+    revealCanvas();
   };
+
+  const syncLoopState = () => {
+    if (destroyed || reducedMotion) return;
+    if (isVisibleInViewport && isTabVisible) {
+      if (!rafId) animate();
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  const onVisibilityChange = () => {
+    isTabVisible = document.visibilityState !== 'hidden';
+    syncLoopState();
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange, { passive: true });
+
+  let visibilityObserver = null;
+  if (typeof IntersectionObserver !== 'undefined') {
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisibleInViewport = entries.some((e) => e.isIntersecting);
+        syncLoopState();
+      },
+      { threshold: 0.01 }
+    );
+    visibilityObserver.observe(containerEl);
+  }
 
   if (reducedMotion) {
     renderer.render(scene, camera);
+    revealCanvas();
   } else {
     animate();
   }
@@ -1070,6 +1117,9 @@ export function mountHypnoMagicStage(containerEl) {
     destroy() {
       destroyed = true;
       cancelAnimationFrame(rafId);
+      rafId = 0;
+      visibilityObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', resize);
       envRT.dispose();
