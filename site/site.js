@@ -87,8 +87,10 @@ export async function initSiteOverlay() {
   window.addEventListener('pageLoaded', () => requestAnimationFrame(enhanceChrome));
   requestAnimationFrame(enhanceChrome);
 
-  // 1. Mount whimsical interactive homepage + Three.js 3D magic stage if on / or /home
-  mountHypnoGoddessHomeIfActive();
+  // 1. Mount interactive homepage only if router already rendered #app; otherwise let pageLoaded mount once (zero double-boot!)
+  if (document.getElementById('app')?.children?.length > 0) {
+    mountHypnoGoddessHomeIfActive();
+  }
 
   // 2. /shop Catalog — 5 Real Merch Items + 4 Priced Hypnotherapy Tiers + 2 Live Booking Offerings
   addFilter('shop_catalog', (existing) => {

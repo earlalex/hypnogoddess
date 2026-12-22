@@ -82,20 +82,30 @@ function initCursorStardust() {
   const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   if (reducedMotion || isTouch) return;
 
+  // Fixed ring-buffer pool of 8 recycled spans (zero createElement/remove DOM churn)
+  const pool = Array.from({ length: 8 }, () => {
+    const el = document.createElement('span');
+    el.className = 'hg-sparkle-dot';
+    el.style.display = 'none';
+    document.body.appendChild(el);
+    return el;
+  });
+  let poolIdx = 0;
   let lastSpawn = 0;
   window.addEventListener(
     'pointermove',
     (e) => {
       if (!sparklesEnabled) return;
       const now = performance.now();
-      if (now - lastSpawn < 55) return;
+      if (now - lastSpawn < 110) return;
       lastSpawn = now;
-      const dot = document.createElement('span');
-      dot.className = 'hg-sparkle-dot';
+      const dot = pool[poolIdx++ % pool.length];
+      dot.style.display = 'block';
       dot.style.setProperty('--sx', `${e.clientX}px`);
       dot.style.setProperty('--sy', `${e.clientY}px`);
-      document.body.appendChild(dot);
-      setTimeout(() => dot.remove(), 760);
+      dot.style.animation = 'none';
+      void dot.offsetWidth;
+      dot.style.animation = '';
     },
     { passive: true }
   );
@@ -349,7 +359,7 @@ export function mountHypnoGoddessHomeIfActive() {
 
   app.innerHTML = renderHypnoGoddessHomeHTML();
 
-  // 1. Mount Three.js 3D Illusion Hero Stage asynchronously right AFTER first paint (never blocks FCP/LCP!)
+  // 1. Mount Three.js 3D Illusion Hero Stage ONCE after route settles (prevents double WebGL/PMREM boot!)
   const stageHost = document.getElementById('hg-three-stage');
   const initialHash = window.location.hash || '';
   requestAnimationFrame(() => {
@@ -364,7 +374,7 @@ export function mountHypnoGoddessHomeIfActive() {
           }
         })
         .catch((err) => console.warn('[HypnoGoddess]: 3D stage deferred load warning:', err));
-    }, 0);
+    }, 180);
   });
 
   // 1B. Lazy-mount the 48KB Sleep Gun Arcade only when scrolled near viewport (or jumped to via #sleep-gun-arcade)

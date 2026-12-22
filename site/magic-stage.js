@@ -50,7 +50,7 @@ function buildStudioEnvironment(renderer) {
     envScene.add(mesh);
   }
 
-  const envRT = pmrem.fromScene(envScene, 0.045);
+  const envRT = pmrem.fromScene(envScene, 0.028);
   panelGeo.dispose();
   panelMats.forEach((m) => m.dispose());
   pmrem.dispose();
@@ -520,7 +520,7 @@ export function mountHypnoMagicStage(containerEl) {
     return null;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -533,7 +533,7 @@ export function mountHypnoMagicStage(containerEl) {
   containerEl.innerHTML = '';
   containerEl.appendChild(renderer.domElement);
 
-  const maxAniso = renderer.capabilities?.getMaxAnisotropy?.() || 4;
+  const maxAniso = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() || 2);
   const scene = new THREE.Scene();
 
   // Procedural studio softbox IBL for smooth liquid-gold & sapphire reflections
@@ -578,7 +578,7 @@ export function mountHypnoMagicStage(containerEl) {
   scene.add(rootGroup);
 
   // 1. DUAL-LAYER FINE GOLDEN STARDUST & SOFT BOKEH GLINTS
-  const particleCount = window.innerWidth < 768 ? 550 : 950;
+  const particleCount = window.innerWidth < 768 ? 320 : 520;
   const pPos = new Float32Array(particleCount * 3);
   const pCol = new Float32Array(particleCount * 3);
   const pBase = new Float32Array(particleCount * 3);
@@ -639,7 +639,7 @@ export function mountHypnoMagicStage(containerEl) {
   rootGroup.add(stardust);
 
   // Soft outer bokeh glints (sparse, luminous, non-cluttering)
-  const bokehCount = window.innerWidth < 768 ? 55 : 110;
+  const bokehCount = window.innerWidth < 768 ? 32 : 64;
   const bPos = new Float32Array(bokehCount * 3);
   for (let i = 0; i < bokehCount; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -744,7 +744,7 @@ export function mountHypnoMagicStage(containerEl) {
   // 3. SMOOTHLY TAPERED GOLDEN CRESCENT & HIGH-POLY SACRED ORBITAL RINGS
   const ringsGroup = new THREE.Group();
 
-  const crescentGeo = track(createTaperedCrescentGeometry(4.45, 0.068, Math.PI * 1.44, 144, 28));
+  const crescentGeo = track(createTaperedCrescentGeometry(4.45, 0.068, Math.PI * 1.44, 96, 18));
   const crescentRing = new THREE.Mesh(crescentGeo, polishedGoldMat);
   crescentRing.rotation.z = Math.PI * 0.32;
   ringsGroup.add(crescentRing);
@@ -900,19 +900,19 @@ export function mountHypnoMagicStage(containerEl) {
   watchGroup.add(caseMesh);
 
   // Polished outer bezel ring + delicate inner stepped bezel
-  const bezelGeo = track(new THREE.TorusGeometry(0.462, 0.036, 36, 128));
+  const bezelGeo = track(new THREE.TorusGeometry(0.462, 0.036, 20, 72));
   const bezelMesh = new THREE.Mesh(bezelGeo, polishedGoldMat);
   bezelMesh.position.z = 0.032;
   watchGroup.add(bezelMesh);
 
-  const innerBezelGeo = track(new THREE.TorusGeometry(0.41, 0.012, 24, 96));
+  const innerBezelGeo = track(new THREE.TorusGeometry(0.41, 0.012, 14, 64));
   const innerBezelMesh = new THREE.Mesh(innerBezelGeo, brushedGoldMat);
   innerBezelMesh.position.z = 0.05;
   watchGroup.add(innerBezelMesh);
 
   // High-DPI sunburst watch dial face (front & matching ornate back)
   const dialTex = track(createWatchDialTexture(maxAniso));
-  const dialGeo = track(new THREE.CircleGeometry(0.415, 72));
+  const dialGeo = track(new THREE.CircleGeometry(0.415, 48));
   const dialMat = track(
     new THREE.MeshPhysicalMaterial({
       map: dialTex,
@@ -927,27 +927,26 @@ export function mountHypnoMagicStage(containerEl) {
   watchGroup.add(frontDial);
 
   // Smooth polished amethyst center cabochon
-  const cabGeo = track(new THREE.SphereGeometry(0.095, 40, 32));
+  const cabGeo = track(new THREE.SphereGeometry(0.095, 24, 18));
   const cabMesh = new THREE.Mesh(cabGeo, amethystCrystalMat);
   cabMesh.scale.set(1, 1, 0.44);
   cabMesh.position.z = 0.054;
   watchGroup.add(cabMesh);
 
-  // Domed sapphire crystal glass lens seated flush inside the gold bezel (rim at z=+0.048, apex at z=+0.13)
-  const crystalGeo = track(new THREE.SphereGeometry(0.49, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.32));
+  // Domed sapphire crystal glass lens (crisp clearcoat specular without expensive full-scene transmission pass)
+  const crystalGeo = track(new THREE.SphereGeometry(0.49, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.32));
   crystalGeo.rotateX(Math.PI / 2);
   const crystalMat = track(
     new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      metalness: 0.0,
+      color: 0xeae2ff,
+      metalness: 0.12,
       roughness: 0.04,
-      transmission: 0.88,
       transparent: true,
-      opacity: 0.32,
-      ior: 1.52,
+      opacity: 0.24,
+      depthWrite: false,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
-      envMapIntensity: 1.8
+      clearcoatRoughness: 0.02,
+      envMapIntensity: 2.2
     })
   );
   const crystalMesh = new THREE.Mesh(crystalGeo, crystalMat);
