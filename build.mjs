@@ -42,7 +42,7 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 }
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="HypnoGoddess® (Dr. Pamela Vaden, NMD) — Clinical hypnotherapy, international stand-up comedy &amp; stage hypnosis, keynote speaking, 2027 Global Tour, and official HypnoGoddess merch. Shift Your Mind... Change Your Reality." />
+  <meta name="description" content="HypnoGoddess® (Dr. Pamela Vaden, NMD) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, and the 78-Card Alchemical Tarot Deck." />
   <meta name="theme-color" content="#0B0616" />
   <link rel="canonical" href="https://hypnogoddess.pages.dev/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -52,7 +52,7 @@ const HEAD_INJECT_HTML = `
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HypnoGoddess — Dr. Pamela Vaden, NMD" />
   <meta property="og:url" content="https://hypnogoddess.pages.dev/" />
-  <meta property="og:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis • Comedy • Science • Transformation" />
+  <meta property="og:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis &amp; Comedy" />
   <meta property="og:description" content="Shift Your Mind... Change Your Reality. Book clinical &amp; biospiritual hypnotherapy sessions, catch the 2027 Global Tour, and shop official HypnoGoddess merch." />
   <meta property="og:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -96,11 +96,13 @@ const HEAD_INJECT_HTML = `
         "name": "HypnoGoddess® — Hypnotherapy & Entertainment",
         "description": "Clinical and biospiritual hypnotherapy, international stand-up comedy & stage hypnosis shows, keynote speaking, and official HypnoGoddess merchandise by Dr. Pamela Vaden, NMD.",
         "url": "https://hypnogoddess.pages.dev/",
+        "dateModified": "2026-12-22",
         "logo": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-logo.webp",
         "image": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg",
         "telephone": "+1-520-477-1870",
         "email": "middlepillarhealth@gmail.com",
         "priceRange": "$7.35 - $750",
+        "areaServed": ["Phoenix, AZ", "United States", "Worldwide"],
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Phoenix",
@@ -124,10 +126,57 @@ const HEAD_INJECT_HTML = `
         },
         "image": "https://hypnogoddess.pages.dev/assets/images/world-tour-2027-flyer.jpg",
         "description": "46-stop HypnoGoddess World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European dates."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is HypnoGoddess (Dr. Pamela Vaden, NMD)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dr. Pamela Vaden, NMD — known worldwide as HypnoGoddess® — is a naturopathic physician, clinical and biospiritual hypnotherapist, international stand-up comedian, and stage hypnotist based in Phoenix, Arizona."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I get tickets to the HypnoGoddess World Tour 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browse all 46 stops of the HypnoGoddess World Tour 2027 on the Events page to reserve free RSVPs, VIP seats, and QR-verified digital passes with instant calendar invites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the HypnoGoddess 78-Card Alchemical Tarot Deck?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The HypnoGoddess Collector's Tarot Deck features 78 custom-illustrated cards pairing Major Arcana alchemical correspondences with Minor Arcana suits (Bags, Guns, Potions, Blunts) plus an illustrated printed guidebook."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
+`;
+
+const SEO_FALLBACK_HTML = `
+  <section class="hg-ssr-fallback" style="max-width:960px;margin:0 auto;padding:4rem 1.5rem;color:#f3ebff;">
+    <h1>HypnoGoddess® — Dr. Pamela Vaden, NMD</h1>
+    <p>Shift Your Mind... Change Your Reality. Dr. Pamela Vaden, NMD blends naturopathic medicine, clinical and biospiritual hypnotherapy, international stand-up comedy, stage hypnosis, and transformational keynote speaking from Phoenix, Arizona to stages worldwide.</p>
+    <h2>What services and experiences does HypnoGoddess offer?</h2>
+    <p>Explore private 1-on-1 clinical hypnotherapy sessions, corporate and festival comedy hypnosis shows, the 46-stop HypnoGoddess World Tour 2027 across six continents, and the collector's 78-Card Alchemical Tarot Deck and Guidebook.</p>
+    <h2>How do I book a session or reserve World Tour 2027 tickets?</h2>
+    <p>Visit the Events page to reserve QR-verified passes for all 46 international tour stops, or shop official tarot decks, audio programs, and collector apparel directly in the HypnoGoddess storefront.</p>
+    <ul>
+      <li><a href="/events">HypnoGoddess World Tour 2027 (46 Global Stops)</a></li>
+      <li><a href="/shop">78-Card Alchemical Tarot Deck &amp; Official Merch</a></li>
+      <li><a href="/gallery">Performance &amp; Tarot Art Collections</a></li>
+      <li><a href="/contact">Book Clinical Hypnotherapy or Keynote Speaking</a></li>
+    </ul>
+    <p><time datetime="2026-12-22">Updated December 22, 2026</time></p>
+  </section>
 `;
 
 try {
@@ -139,8 +188,9 @@ try {
     foundationRef: FOUNDATION_REF,
     localFoundationPath: corePath,
     siteName: 'hypnogoddess',
-    htmlTitle: 'HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis • Comedy • Science • Transformation',
-    headInjectHtml: HEAD_INJECT_HTML
+    htmlTitle: 'HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis & Comedy',
+    headInjectHtml: HEAD_INJECT_HTML,
+    seoFallbackHtml: SEO_FALLBACK_HTML
   });
 } finally {
   if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
