@@ -170,7 +170,7 @@ export function openVipEmailModal(prefillInterest = '') {
         Never Miss a Tour Stop, Video Drop or VIP Opening
       </h2>
       <p style="margin:0 0 1.2rem;color:#CABEE4;font-size:0.92rem;line-height:1.6;">
-        Join Dr. Pamela Vaden&rsquo;s direct community for early <strong>2027 World Tour</strong> city alerts, exclusive mind-science notes, monthly VIP perks, and private session availability.
+        Join Dr. Pam&rsquo;s direct community for early <strong>2027 World Tour</strong> city alerts, exclusive mind-science notes, monthly VIP perks, and private session availability.
       </p>
 
       <form id="hg-vip-modal-form" style="display:flex;flex-direction:column;gap:0.75rem;text-align:left;">

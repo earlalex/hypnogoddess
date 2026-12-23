@@ -1,7 +1,7 @@
 /**
  * site/sleep-gun-game.js — MF HYPNOGODDESS: SLEEP GUN OVERDRIVE
  *
- * Full 3-Stage Cosmic Arcade Shooter starring HypnoGoddess (Dr. Pamela Vaden)
+ * Full 3-Stage Cosmic Arcade Shooter starring HypnoGoddess (Dr. Pam)
  * as a masked MF DOOM-inspired cosmic heroine saving the universe with her Sleep Gun!
  *
  * Features:
@@ -21,7 +21,7 @@ const LEADERBOARD_KEY = 'hg_mf_sleep_gun_leaderboard_v1';
 
 const DEFAULT_LEADERBOARD = [
   { name: 'MF_HYPNO', score: 18500, stage: 3, cleared: true, maxCombo: 14, date: '2027-01-01' },
-  { name: 'DR_PAM_NMD', score: 14200, stage: 3, cleared: true, maxCombo: 11, date: '2027-01-01' },
+  { name: 'DR_PAM', score: 14200, stage: 3, cleared: true, maxCombo: 11, date: '2027-01-01' },
   { name: 'ALL_CAPS', score: 11400, stage: 3, cleared: false, maxCombo: 9, date: '2027-01-01' },
   { name: 'DIBIA_528', score: 8900, stage: 2, cleared: false, maxCombo: 8, date: '2027-01-01' },
   { name: 'CAMDEN_VIP', score: 6150, stage: 2, cleared: false, maxCombo: 6, date: '2027-01-01' },

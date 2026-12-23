@@ -1,5 +1,5 @@
 /**
- * site/site.js — HypnoGoddess® (Dr. Pamela Vaden, NMD) Thin Overlay Controller for Foundation
+ * site/site.js — HypnoGoddess® (Dr. Pam) Thin Overlay Controller for Foundation
  *
  * Wires ALL 46 separate 2027 World Tour stops onto /events, all 5 real merch items + 4 priced
  * hypnotherapy sessions onto /shop, all 47 real Instagram/stage/magic photos onto /gallery,
@@ -197,7 +197,7 @@ export async function initSiteOverlay() {
         }
       ],
       lineup: {
-        hosts: ['Dr. Pamela Vaden, NMD (HypnoGoddess®)'],
+        hosts: ['Dr. Pam (HypnoGoddess®)'],
         headliners: [`HypnoGoddess World Tour 2027 · ${stop.region} Leg`]
       }
     }));
@@ -245,7 +245,7 @@ export async function initSiteOverlay() {
     'HypnoGoddess Tarot': {
       eyebrow: '78-Card Collector’s Edition',
       title: 'HypnoGoddess® Alchemical Tarot Deck',
-      description: 'Preview cards from Dr. Pamela Vaden’s 78-card Afro-royal tarot deck featuring 22 custom Hermetic Alchemical sigils and 4 elemental suits.',
+      description: 'Preview cards from Dr. Pam’s 78-card Afro-royal tarot deck featuring 22 custom Hermetic Alchemical sigils and 4 elemental suits.',
       order: 1
     },
     'Tour & Travel': {
@@ -273,7 +273,7 @@ export async function initSiteOverlay() {
       order: 4
     },
     'Clinical Practice': {
-      eyebrow: 'Dr. Pamela Vaden, NMD',
+      eyebrow: 'Dr. Pam',
       title: 'Clinical & Biospiritual Hypnotherapy',
       description: 'Private 1-on-1 clinical sessions, QHHT breakthroughs, and naturopathic mind-body healing.',
       order: 5
@@ -302,7 +302,7 @@ export async function initSiteOverlay() {
         id: `hg-yt-full-${v.id}`,
         ytId: v.id,
         title: v.title,
-        description: `Official YouTube upload from @HypnoGoddess (Dr. Pamela Vaden, NMD).`,
+        description: `Official YouTube upload from @HypnoGoddess (Dr. Pam).`,
         category: 'YouTube Videos',
         duration: 'YouTube',
         date: '2026-12-01',
@@ -328,7 +328,7 @@ export async function initSiteOverlay() {
         id: `hg-yt-stream-${v.id}`,
         ytId: v.id,
         title: v.title,
-        description: `Recorded YouTube Livestream with Dr. Pamela Vaden (HypnoGoddess).`,
+        description: `Recorded YouTube Livestream with Dr. Pam (HypnoGoddess).`,
         category: 'YouTube Livestreams',
         duration: 'Livestream',
         date: '2026-08-18',
@@ -419,7 +419,7 @@ export async function initSiteOverlay() {
     {
       id: 'pl-hg-yt-streams',
       title: `YouTube Livestreams (${YOUTUBE_STREAMS.length})`,
-      description: 'Live Q&A and virtual hypnosis replays with Dr. Pamela Vaden.',
+      description: 'Live Q&A and virtual hypnosis replays with Dr. Pam.',
       section: 'free',
       accessMode: 'free',
       bundlePrice: 0,
@@ -430,7 +430,7 @@ export async function initSiteOverlay() {
 
   // 6. /about Page — Handled by bespoke pages/about/about.html (zero Foundation defaults)
   addAction('about_after_render', () => {
-    document.title = 'Dr. Pamela Vaden, NMD | About HypnoGoddess®';
+    document.title = 'Dr. Pamela Vaden | About HypnoGoddess®';
   });
 
   // 7. /contact Page — Direct Google Calendar Booking Banner + ?subject= Pre-fill
@@ -450,7 +450,7 @@ export async function initSiteOverlay() {
             <img src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess Logo" width="76" height="76" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 16px rgba(232,190,96,0.42));" />
             <div style="flex:1;min-width:240px;">
               <p style="margin:0 0 6px;font-size:0.74rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">${HOLIDAY_SALE.isActive() ? `✦ HOLIDAY SEASON SALE · 65% OFF THROUGH ${HOLIDAY_SALE.endsDisplay}` : 'INSTANT SESSION SCHEDULING'}</p>
-              <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly with Dr. Pamela Vaden, NMD</h2>
+              <h2 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:1.4rem;color:#FFFFFF;">Book Directly with Dr. Pam</h2>
               <p style="margin:0;color:#CABEE4;font-size:0.92rem;">${
                 HOLIDAY_SALE.isActive()
                   ? `Holiday Season 65% OFF rates through ${HOLIDAY_SALE.endsDisplay}: Demonstration $63 (reg. $180), Novelty $105 (reg. $300), Clinical Therapy $210/hr (reg. $600), or Biospiritual / QHHT $262.50/hr (reg. $750) — or inquire below for World Tour 2027 cities, Comedy Shows, Keynotes, or Merch.`
@@ -495,7 +495,7 @@ export async function initSiteOverlay() {
     }
     if (sub) {
       sub.textContent =
-        'Stage hypnosis, stand-up comedy, 2027 World Tour key art, and behind-the-scenes portraits of Dr. Pamela Vaden, NMD.';
+        'Stage hypnosis, stand-up comedy, 2027 World Tour key art, and behind-the-scenes portraits of Dr. Pam.';
       sub.style.color = '#C2B8D9';
     }
     document.title = 'Photo Gallery | HypnoGoddess®';

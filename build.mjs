@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build.mjs — HypnoGoddess (Dr. Pamela Vaden, NMD) Thin Overlay Builder
+ * build.mjs — HypnoGoddess (Dr. Pam) Thin Overlay Builder
  *
  * Pulls Foundation Core (`earlalex/foundation` in CI, or local sibling `../foundation-main` in dev)
  * and overlays HypnoGoddess's `site/`, `assets/`, `wrangler.json`, `_headers`, `_redirects`,
@@ -42,7 +42,7 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 }
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="HypnoGoddess® (Dr. Pamela Vaden, NMD) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, and the 78-Card Alchemical Tarot Deck." />
+  <meta name="description" content="HypnoGoddess® (Dr. Pam) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, and the 78-Card Alchemical Tarot Deck." />
   <meta name="theme-color" content="#0B0616" />
   <link rel="canonical" href="https://hypnogoddess.pages.dev/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -50,14 +50,14 @@ const HEAD_INJECT_HTML = `
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="HypnoGoddess — Dr. Pamela Vaden, NMD" />
+  <meta property="og:site_name" content="HypnoGoddess — Dr. Pam" />
   <meta property="og:url" content="https://hypnogoddess.pages.dev/" />
-  <meta property="og:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis &amp; Comedy" />
+  <meta property="og:title" content="HypnoGoddess® — Dr. Pam | Hypnosis &amp; Comedy" />
   <meta property="og:description" content="Shift Your Mind... Change Your Reality. Book clinical &amp; biospiritual hypnotherapy sessions, catch the 2027 Global Tour, and shop official HypnoGoddess merch." />
   <meta property="og:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@HypnoGoddesss" />
-  <meta name="twitter:title" content="HypnoGoddess® — Dr. Pamela Vaden, NMD" />
+  <meta name="twitter:title" content="HypnoGoddess® — Dr. Pam" />
   <meta name="twitter:description" content="Hypnosis • Comedy • Science • Transformation. Clinical hypnotherapy, 2027 Global Tour, keynote speaking &amp; official merch." />
   <meta name="twitter:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
   <link rel="preload" as="image" href="./assets/images/hypnogoddess-logo.webp" fetchpriority="high" />
@@ -72,10 +72,9 @@ const HEAD_INJECT_HTML = `
     "@graph": [
       {
         "@type": "Person",
-        "name": "Dr. Pamela Vaden",
-        "alternateName": ["HypnoGoddess", "Dr. Pam"],
+        "name": "Dr. Pam",
+        "alternateName": ["HypnoGoddess"],
         "honorificPrefix": "Dr.",
-        "honorificSuffix": "NMD",
         "jobTitle": "Naturopathic Doctor, Clinical Hypnotherapist, International Comedian & Stage Hypnotist",
         "url": "https://hypnogoddess.pages.dev/",
         "image": "https://hypnogoddess.pages.dev/assets/images/dr-pamela-vaden-portrait.jpg",
@@ -94,7 +93,7 @@ const HEAD_INJECT_HTML = `
       {
         "@type": "LocalBusiness",
         "name": "HypnoGoddess® — Hypnotherapy & Entertainment",
-        "description": "Clinical and biospiritual hypnotherapy, international stand-up comedy & stage hypnosis shows, keynote speaking, and official HypnoGoddess merchandise by Dr. Pamela Vaden, NMD.",
+        "description": "Clinical and biospiritual hypnotherapy, international stand-up comedy & stage hypnosis shows, keynote speaking, and official HypnoGoddess merchandise by Dr. Pam.",
         "url": "https://hypnogoddess.pages.dev/",
         "dateModified": "2026-12-22",
         "logo": "https://hypnogoddess.pages.dev/assets/images/hypnogoddess-logo.webp",
@@ -111,7 +110,7 @@ const HEAD_INJECT_HTML = `
         },
         "founder": {
           "@type": "Person",
-          "name": "Dr. Pamela Vaden, NMD"
+          "name": "Dr. Pam"
         }
       },
       {
@@ -122,7 +121,7 @@ const HEAD_INJECT_HTML = `
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "performer": {
           "@type": "Person",
-          "name": "HypnoGoddess (Dr. Pamela Vaden, NMD)"
+          "name": "HypnoGoddess (Dr. Pam)"
         },
         "image": "https://hypnogoddess.pages.dev/assets/images/world-tour-2027-flyer.jpg",
         "description": "46-stop HypnoGoddess World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European dates."
@@ -132,10 +131,10 @@ const HEAD_INJECT_HTML = `
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Who is HypnoGoddess (Dr. Pamela Vaden, NMD)?",
+            "name": "Who is HypnoGoddess (Dr. Pam)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Dr. Pamela Vaden, NMD — known worldwide as HypnoGoddess® — is a naturopathic physician, clinical and biospiritual hypnotherapist, international stand-up comedian, and stage hypnotist based in Phoenix, Arizona."
+              "text": "Dr. Pam — known worldwide as HypnoGoddess® — is a naturopathic physician, clinical and biospiritual hypnotherapist, international stand-up comedian, and stage hypnotist based in Phoenix, Arizona."
             }
           },
           {
@@ -163,8 +162,8 @@ const HEAD_INJECT_HTML = `
 
 const SEO_FALLBACK_HTML = `
   <section class="hg-ssr-fallback" style="max-width:960px;margin:0 auto;padding:4rem 1.5rem;color:#f3ebff;">
-    <h1>HypnoGoddess® — Dr. Pamela Vaden, NMD</h1>
-    <p>Shift Your Mind... Change Your Reality. Dr. Pamela Vaden, NMD blends naturopathic medicine, clinical and biospiritual hypnotherapy, international stand-up comedy, stage hypnosis, and transformational keynote speaking from Phoenix, Arizona to stages worldwide.</p>
+    <h1>HypnoGoddess® — Dr. Pam</h1>
+    <p>Shift Your Mind... Change Your Reality. Dr. Pam blends naturopathic medicine, clinical and biospiritual hypnotherapy, international stand-up comedy, stage hypnosis, and transformational keynote speaking from Phoenix, Arizona to stages worldwide.</p>
     <h2>What services and experiences does HypnoGoddess offer?</h2>
     <p>Explore private 1-on-1 clinical hypnotherapy sessions, corporate and festival comedy hypnosis shows, the 46-stop HypnoGoddess World Tour 2027 across six continents, and the collector's 78-Card Alchemical Tarot Deck and Guidebook.</p>
     <h2>How do I book a session or reserve World Tour 2027 tickets?</h2>
@@ -188,7 +187,7 @@ try {
     foundationRef: FOUNDATION_REF,
     localFoundationPath: corePath,
     siteName: 'hypnogoddess',
-    htmlTitle: 'HypnoGoddess® — Dr. Pamela Vaden, NMD | Hypnosis & Comedy',
+    htmlTitle: 'HypnoGoddess® — Dr. Pam | Hypnosis & Comedy',
     headInjectHtml: HEAD_INJECT_HTML,
     seoFallbackHtml: SEO_FALLBACK_HTML
   });

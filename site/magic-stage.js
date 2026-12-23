@@ -1,6 +1,6 @@
 /**
  * site/magic-stage.js — High-Resolution PBR Three.js 3D Illusion Intro
- * & Live Interactive Hero WebGL Stage for HypnoGoddess® (Dr. Pamela Vaden, NMD).
+ * & Live Interactive Hero WebGL Stage for HypnoGoddess® (Dr. Pam).
  *
  * Self-hosted Three.js r170 (../assets/vendor/three.module.min.js) — zero third-party CDN deps.
  * Visual Architecture:
@@ -1166,7 +1166,7 @@ export function launchMagicRevealIntro({ force = false, stageApi = null } = {}) 
       </div>
       <p class="hg-intro-kicker">THE ENERGY. THE EXPERIENCE. THE GODDESS.</p>
       <div class="hg-intro-portrait-reveal">
-        <img src="./assets/images/ig/ueni-54.jpg" alt="Dr. Pamela Vaden — HypnoGoddess live stage portrait" />
+        <img src="./assets/images/ig/ueni-54.jpg" alt="Dr. Pam — HypnoGoddess live stage portrait" />
       </div>
       <h2 class="hg-intro-title">
         <span class="hg-intro-hypno">HYPNO</span>

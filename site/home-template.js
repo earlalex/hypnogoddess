@@ -1,6 +1,6 @@
 /**
  * site/home-template.js — Whimsical, Interactive "Now You See Me" × World Tour 2027
- * Homepage for HypnoGoddess® (Dr. Pamela Vaden, NMD).
+ * Homepage for HypnoGoddess® (Dr. Pam).
  */
 import {
   BOOKING_CALENDAR_URL,
@@ -91,7 +91,7 @@ export function renderHypnoGoddessHomeHTML() {
               </p>
 
               <p class="hg-subcopy">
-                Step inside the mind-bending world of <strong>Dr. Pamela Vaden, NMD</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets mental&nbsp;magic.
+                Step inside the mind-bending world of <strong>Dr. Pam</strong> — Naturopathic Doctor, Harvard-trained mind-science researcher, international stand-up comedian, and live stage hypnotist. Where clinical precision meets mental&nbsp;magic.
                 <span class="hg-hero-mantra">
                   <span class="hg-mantra-line">You will feel&nbsp;it.</span>
                   <span class="hg-mantra-line">You will remember&nbsp;it.</span>
@@ -131,7 +131,7 @@ export function renderHypnoGoddessHomeHTML() {
                 <img
                   id="hg-hero-active-photo"
                   src="./assets/images/ig/ueni-54.jpg"
-                  alt="HypnoGoddess — Dr. Pamela Vaden live stage headliner portrait"
+                  alt="HypnoGoddess — Dr. Pam live stage headliner portrait"
                   width="640"
                   height="800"
                   fetchpriority="high"
@@ -140,7 +140,7 @@ export function renderHypnoGoddessHomeHTML() {
 
               <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
                 <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.jpg" data-alt="Dr. Pamela Vaden World Tour 2027 official portrait">👑 World Tour</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.jpg" data-alt="Dr. Pam World Tour 2027 official portrait">👑 World Tour</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
               </div>
@@ -283,7 +283,7 @@ export function renderHypnoGoddessHomeHTML() {
               <p class="hg-eyebrow">✦ ONE MIC. EVERY CONTINENT.</p>
               <h2 class="hg-heading">World Tour 2027 <span class="hg-script-accent">(${TOUR_2027_STOPS.length} Stops)</span></h2>
               <p class="hg-subcopy">
-                Every single stop on Dr. Pamela Vaden&rsquo;s 2027 World Tour is listed as its own dedicated event across Asia, South America, Africa, Australia, the USA Texas Leg, and 33 European cities. Filter by continent or search your city below.
+                Every single stop on Dr. Pam&rsquo;s 2027 World Tour is listed as its own dedicated event across Asia, South America, Africa, Australia, the USA Texas Leg, and 33 European cities. Filter by continent or search your city below.
               </p>
 
               <div class="hg-tour-controls">
@@ -666,7 +666,7 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           7. SUCCESS STORIES + DR. PAMELA VADEN BIO + D.F.E.C.T. TIE-IN
+           7. SUCCESS STORIES + DR. PAM BIO + D.F.E.C.T. TIE-IN
            ================================================================= -->
       <section class="hg-section hg-section-alt" id="testimonials">
         <div class="hg-container">
@@ -693,22 +693,22 @@ export function renderHypnoGoddessHomeHTML() {
             ).join('')}
           </div>
 
-          <!-- Meet Dr. Pamela Vaden -->
+          <!-- Meet Dr. Pam -->
           <div class="hg-bio-grid" style="margin-top: 4rem;">
             <div style="display:grid;gap:1rem;">
               <div class="hg-bio-photo">
-                <img src="./assets/images/ig/ueni-38.jpg" alt="Dr. Pamela Vaden — HypnoGoddess World Tour portrait" loading="lazy" />
+                <img src="./assets/images/ig/ueni-38.jpg" alt="Dr. Pam — HypnoGoddess World Tour portrait" loading="lazy" />
               </div>
               <div class="hg-bio-photo">
-                <img src="./assets/images/ig/ueni-44.jpg" alt="Dr. Pamela Vaden, NMD clinical portrait" loading="lazy" />
+                <img src="./assets/images/ig/ueni-44.jpg" alt="Dr. Pam clinical portrait" loading="lazy" />
               </div>
             </div>
 
             <div>
               <p class="hg-eyebrow">✦ MEET THE FOUNDER</p>
-              <h2 class="hg-heading">Dr. Pamela Vaden, <span class="hg-script-accent">NMD</span></h2>
+              <h2 class="hg-heading">Meet <span class="hg-script-accent">Dr. Pam</span></h2>
               <p class="hg-subcopy" style="margin-bottom: 1rem;">
-                Professionally known as <strong>HypnoGoddess®</strong>, Dr. Pamela Vaden holds a <strong>Doctorate in Naturopathic Medicine</strong> with academic research training through <strong>Harvard University</strong>, practicing <strong>Neuro-Emotional Technique (NET)</strong> alongside clinical &amp; stage hypnosis and international stand-up comedy.
+                Professionally known as <strong>HypnoGoddess®</strong>, Dr. Pam holds a <strong>Doctorate in Naturopathic Medicine</strong> with academic research training through <strong>Harvard University</strong>, practicing <strong>Neuro-Emotional Technique (NET)</strong> alongside clinical &amp; stage hypnosis and international stand-up comedy.
               </p>
               <p class="hg-subcopy" style="margin-bottom: 1rem;">
                 After conquering a rare form of cancer, she devoted her career to non-invasive mind-body healing. On stage at just 5&rsquo;1&rdquo;, she has lit up <strong>Kill Tony</strong>, <strong>Laugh Factory Hollywood</strong>, <strong>LA Comedy Club at The STRAT</strong>, <strong>Jimmy Kimmel&rsquo;s Comedy Club</strong>, <strong>The Space Las Vegas</strong>, <strong>SXSW</strong>, and <strong>12+ European countries</strong>, while presenting twice at <strong>HypnoThoughts Live</strong>, <strong>ICBCH</strong>, and <strong>DMT Quest</strong>.
@@ -717,13 +717,13 @@ export function renderHypnoGoddessHomeHTML() {
               <div class="hg-dibia-banner">
                 <div style="display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:1.15rem;align-items:center;">
                   <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(232,190,96,0.52);aspect-ratio:3/4;background:#080412;">
-                    <img src="./assets/images/ig/ig-post-09.jpg" alt="Dr. Elampa Dibịa Tomèn — D.F.E.C.T. character inspired by Dr. Pamela Vaden" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" loading="lazy" />
+                    <img src="./assets/images/ig/ig-post-09.jpg" alt="Dr. Elampa Dibịa Tomèn — D.F.E.C.T. character inspired by Dr. Pam" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" loading="lazy" />
                   </div>
                   <div>
                     <p style="margin:0 0 6px;font-size:0.72rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#FAE096;">✦ SPIRIT-FI CINEMA COLLABORATION</p>
                     <h3 style="margin:0 0 8px;font-family:'Cinzel',Georgia,serif;font-size:1.15rem;color:#FFFFFF;">Real-World Inspiration for Dibịa The Oracle in D.F.E.C.T.</h3>
                     <p style="margin:0 0 12px;font-size:0.9rem;color:#E7DDFB;line-height:1.6;">
-                      With Dr. Pamela Vaden&rsquo;s permission and creative partnership, <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s Spirit-Fi series <strong>D.F.E.C.T.</strong> is inspired by HypnoGoddess&rsquo;s signature fusion of clinical neuroscience, hypnotic wisdom, and luminous presence.
+                      With Dr. Pam&rsquo;s permission and creative partnership, <strong>Dr. Elampa &ldquo;Dibịa&rdquo; Tomèn</strong> in Innertainment Media&rsquo;s Spirit-Fi series <strong>D.F.E.C.T.</strong> is inspired by HypnoGoddess&rsquo;s signature fusion of clinical neuroscience, hypnotic wisdom, and luminous presence.
                     </p>
                     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
                       <a href="https://dibiatheoracle.online/" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:9px 18px;font-size:0.84rem;">Visit Dibịa The Oracle ↗</a>

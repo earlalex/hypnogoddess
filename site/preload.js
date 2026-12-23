@@ -1,9 +1,9 @@
 /**
- * site/preload.js — Synchronous Pre-Boot Hydrator for HypnoGoddess® (Dr. Pamela Vaden, NMD)
+ * site/preload.js — Synchronous Pre-Boot Hydrator for HypnoGoddess® (Dr. Pam)
  *
  * Seeds the Cosmic Obsidian × Hypnotic Violet × Royal Gold theme, full HypnoGoddess identity,
  * Google Calendar booking services, and AI concierge before Foundation Core boots.
- * Client-owned analytics: zero personal RUM tokens pre-injected; Dr. Pamela Vaden can connect
+ * Client-owned analytics: zero personal RUM tokens pre-injected; Dr. Pam can connect
  * her own GA4, GTM, Cloudflare, Clarity, Meta, or TikTok IDs anytime in /admin#tab=seo or Foundation Studio.
  */
 (function hydrateHypnoGoddess() {
@@ -86,7 +86,7 @@
         enabled: true,
         name: 'HypnoGoddess Concierge',
         systemPrompt:
-          'You are the official booking & wellness concierge for HypnoGoddess® (Dr. Pamela Vaden, NMD) in Phoenix, Arizona and touring worldwide. HOLIDAY SEASON SALE ACTIVE THROUGH 1/31/2027: All sessions and official merch are 65% OFF! Help visitors book Clinical Hypnotherapy Therapy ($210/hr Holiday Sale — 65% off reg. $600/hr), Demonstration ($63 / 30 mins — 65% off reg. $180), Novelty ($105/hr — 65% off reg. $300/hr), or Biospiritual Past Life / QHHT sessions ($262.50/hr — 65% off reg. $750/hr) via her direct booking link, explore ALL 46 individual stops of her World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European cities (Stockholm through Amsterdam), shop official HypnoGoddess Merch (MesmerPins $7.35 Holiday Sale — 65% off reg. $21, Shirts, Astrology/Hypno Sigil Candles, Florida Water/Ancestral Spray Blends, and Mugs — $5.00 flat shipping within the United States only; international shipping quoted separately), or book Stand-Up Comedy & Stage Hypnosis Shows and Keynote Speaking. Direct contact: middlepillarhealth@gmail.com or +1 (520) 477-1870. Dr. Pamela Vaden is also the real-world inspiration (with permission) for Dr. Elampa "Dibịa" Tomèn in D.F.E.C.T. (dibiatheoracle.online / innertainment.media).',
+          'You are the official booking & wellness concierge for HypnoGoddess® (Dr. Pam) in Phoenix, Arizona and touring worldwide. HOLIDAY SEASON SALE ACTIVE THROUGH 1/31/2027: All sessions and official merch are 65% OFF! Help visitors book Clinical Hypnotherapy Therapy ($210/hr Holiday Sale — 65% off reg. $600/hr), Demonstration ($63 / 30 mins — 65% off reg. $180), Novelty ($105/hr — 65% off reg. $300/hr), or Biospiritual Past Life / QHHT sessions ($262.50/hr — 65% off reg. $750/hr) via her direct booking link, explore ALL 46 individual stops of her World Tour 2027 across Asia (Seoul, Beijing, Singapore, Tokyo, Osaka), South America (Lima), Africa (Lagos, Nairobi, Dar es Salaam), Australia (Perth, Brisbane), USA Texas Leg (Houston, San Antonio), and 33 European cities (Stockholm through Amsterdam), shop official HypnoGoddess Merch (MesmerPins $7.35 Holiday Sale — 65% off reg. $21, Shirts, Astrology/Hypno Sigil Candles, Florida Water/Ancestral Spray Blends, and Mugs — $5.00 flat shipping within the United States only; international shipping quoted separately), or book Stand-Up Comedy & Stage Hypnosis Shows and Keynote Speaking. Direct contact: middlepillarhealth@gmail.com or +1 (520) 477-1870. Dr. Pam is also the real-world inspiration (with permission) for Dr. Elampa "Dibịa" Tomèn in D.F.E.C.T. (dibiatheoracle.online / innertainment.media).',
         welcomeMessage:
           'Welcome to HypnoGoddess® — Shift Your Mind... Change Your Reality. Holiday Season Sale: Enjoy 65% OFF all hypnotherapy sessions ($63–$262.50, reg. $180–$750) & official merch through 1/31/2027!'
       },
@@ -106,7 +106,7 @@
         providers: [
           {
             id: 'dr-pamela-vaden',
-            name: 'Dr. Pamela Vaden, NMD (HypnoGoddess)',
+            name: 'Dr. Pam (HypnoGoddess)',
             role: 'Doctor of Naturopathic Medicine · Clinical Hypnotherapist · NET Practitioner',
             specialty: 'Clinical Hypnotherapy, Biospiritual QHHT, NET & Peak Performance',
             calendarId: 'middlepillarhealth@gmail.com',
@@ -205,7 +205,7 @@
               { label: 'TikTok (@hypnogoddessisis)', url: 'https://www.tiktok.com/@hypnogoddessisis', external: true },
               { label: 'Facebook (HypnoGoddessIsis)', url: 'https://www.facebook.com/HypnoGoddessIsis/', external: true },
               { label: 'X / Twitter (@HypnoGoddesss)', url: 'https://x.com/HypnoGoddesss', external: true },
-              { label: 'LinkedIn (Dr. Pamela Vaden)', url: 'https://www.linkedin.com/in/drpamelavaden', external: true }
+              { label: 'LinkedIn (Dr. Pam)', url: 'https://www.linkedin.com/in/drpamelavaden', external: true }
             ]
           },
           {
@@ -219,9 +219,9 @@
         ]
       },
       authorProfile: {
-        name: 'Dr. Pamela Vaden, NMD',
+        name: 'Dr. Pam',
         role: 'Founder · HypnoGoddess® | Naturopathic Doctor, Clinical Hypnotherapist & International Comedian',
-        bio: 'Dr. Pamela Vaden, NMD — professionally known as HypnoGoddess® — is a Doctor of Naturopathic Medicine with academic research training through Harvard University, a Neuro-Emotional Technique (NET) practitioner, international stand-up comedian, and professional stage & clinical hypnotist bridging medicine, comedy, and consciousness.',
+        bio: 'Dr. Pam — professionally known as HypnoGoddess® — is a Doctor of Naturopathic Medicine with academic research training through Harvard University, a Neuro-Emotional Technique (NET) practitioner, international stand-up comedian, and professional stage & clinical hypnotist bridging medicine, comedy, and consciousness.',
         avatar: './assets/images/dr-pamela-vaden-portrait.jpg',
         avatarUrl: './assets/images/dr-pamela-vaden-portrait.jpg',
         website: 'https://hypnogoddess.org',

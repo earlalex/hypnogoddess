@@ -1,5 +1,5 @@
 /**
- * site/data.js — Single Source of Truth for HypnoGoddess® (Dr. Pamela Vaden, NMD)
+ * site/data.js — Single Source of Truth for HypnoGoddess® (Dr. Pam)
  * - ALL 46 Separate 2027 World Tour Stops (every single date from the official World Tour 2027 flyer
  *   + London The Camden Club Preview)
  * - All 5 Real Merch Products + 4 Priced Hypnotherapy Tiers + Live Comedy & Keynote Bookings
@@ -34,7 +34,7 @@ export function formatUsd(cents) {
 
 export const HYPNOGODDESS_CONTACT = {
   brand: 'HypnoGoddess®',
-  founder: 'Dr. Pamela Vaden, NMD',
+  founder: 'Dr. Pam',
   email: 'middlepillarhealth@gmail.com',
   phoneDisplay: '+1 (520) 477-1870',
   phoneHref: 'tel:+15204771870',
@@ -57,7 +57,7 @@ export const HYPNOGODDESS_PRODUCTS = [
     title: 'HypnoGoddess® Tarot — 78-Card Alchemical Collector’s Edition',
     subtitle: '78 Custom Cards + Companion Guidebook · 22 Hermetic Alchemical Sigils · 330gsm Black-Core',
     description:
-      'Created by Dr. Pamela Vaden, NMD (HypnoGoddess®). A complete 78-card Afro-royal luxury tarot deck uniting neuro-hypnotic consciousness, Hermetic Alchemy (22 unique Major Arcana sigils culminating in the Philosopher’s Stone on XXI Awakening), and four modern elemental suits — Blunts (Fire), Potions (Water), Guns (Air), and Bags (Earth). Includes the official HypnoGoddess® Companion Guidebook featuring the Trataka Meditation Ritual, Spine-to-Kabbalah Map, Hypnotic Spiral Spread, and Nsibidi Compendium. Printed to order at 300 DPI on 330gsm black-core tarot stock.',
+      'Created by Dr. Pam (HypnoGoddess®). A complete 78-card Afro-royal luxury tarot deck uniting neuro-hypnotic consciousness, Hermetic Alchemy (22 unique Major Arcana sigils culminating in the Philosopher’s Stone on XXI Awakening), and four modern elemental suits — Blunts (Fire), Potions (Water), Guns (Air), and Bags (Earth). Includes the official HypnoGoddess® Companion Guidebook featuring the Trataka Meditation Ritual, Spine-to-Kabbalah Map, Hypnotic Spiral Spread, and Nsibidi Compendium. Printed to order at 300 DPI on 330gsm black-core tarot stock.',
     category: 'HypnoGoddess Merch',
     pricing: { basePrice: 6800, currency: 'USD' },
     isPhysicalProduct: true,
@@ -252,7 +252,7 @@ export const HYPNOGODDESS_PRODUCTS = [
     title: 'Keynote Speaking & Mind-Science Workshops',
     subtitle: 'Conferences · Wellness Retreats · Universities · ICON Maker Method',
     description:
-      'Dr. Pamela Vaden blends her Doctorate in Naturopathic Medicine, Harvard research training, neuropsychology, and Quantum Mechanics of Hypnosis into unforgettable keynotes and workshops including The ICON Maker Method and The Role of Humor in Hypnosis.',
+      'Dr. Pam blends her Doctorate in Naturopathic Medicine, Harvard research training, neuropsychology, and Quantum Mechanics of Hypnosis into unforgettable keynotes and workshops including The ICON Maker Method and The Role of Humor in Hypnosis.',
     category: 'Live Shows & Keynotes',
     pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
     priceOnRequest: true,
@@ -319,7 +319,7 @@ export const HYPNOGODDESS_PRODUCTS = [
     title: 'HypnoGoddess Inner Circle — Direct Monthly VIP Club',
     subtitle: 'Direct Website Membership · Guided Audio Trances · Tour Presales',
     description:
-      'Join Dr. Pamela Vaden’s direct-to-fan Inner Circle for monthly subconscious reprogramming notes, early 2027 World Tour ticket access, private Q&A invites, and member-only merch drops.',
+      'Join Dr. Pam’s direct-to-fan Inner Circle for monthly subconscious reprogramming notes, early 2027 World Tour ticket access, private Q&A invites, and member-only merch drops.',
     category: 'VIP Subscriptions',
     pricing: { basePrice: 0, currency: 'USD', priceOnRequest: true },
     priceOnRequest: true,
@@ -465,7 +465,7 @@ export const HYPNOGODDESS_ARTICLES = [
     excerpt:
       'Dr. Pam explores the connection between hypnosis, biological magnetite crystals in the brain, and piezoelectricity — where subtle pressure generates electrical signal.',
     body: [
-      'In this mind-expanding installment of The Quantum Mechanics of Hypnosis, Dr. Pamela Vaden (HypnoGoddess) investigates the bridge between piezoelectricity, biological crystals inside the human brain, and altered states of hypnotic focus.',
+      'In this mind-expanding installment of The Quantum Mechanics of Hypnosis, Dr. Pam (HypnoGoddess) investigates the bridge between piezoelectricity, biological crystals inside the human brain, and altered states of hypnotic focus.',
       'Piezoelectricity is the physical phenomenon where mechanical pressure creates an electrical charge inside crystalline structures. Research into biogenic magnetite and pineal microcrystals invites a deeper question: how do subtle shifts in breath, sound vibration, and focused attention influence the bio-electrical field of consciousness?',
       'Hypnosis taps directly into this receptive state — quieting analytical static so the nervous system can reorganize habits, sharpen perception, and unlock dormant cognitive potential.'
     ]
@@ -510,7 +510,7 @@ export const HYPNOGODDESS_ARTICLES = [
     excerpt:
       'At HypnoGoddess in Phoenix, Arizona (and online worldwide), Dr. Pam blends naturopathic medicine, NET, and hypnotherapy for weight loss, smoking cessation, anxiety, and phobias.',
     body: [
-      'At HypnoGoddess in Phoenix, Arizona — and remotely for private clients around the world — Dr. Pamela Vaden, NMD works with clients navigating a wide range of mental, emotional, and physical challenges.',
+      'At HypnoGoddess in Phoenix, Arizona — and remotely for private clients around the world — Dr. Pam works with clients navigating a wide range of mental, emotional, and physical challenges.',
       'From weight loss, smoking cessation, anxiety, and insomnia to deep-seated phobias, trauma imprints, chronic tension, and peak athletic or executive performance, every session is customized as a grounded laboratory of the mind.',
       'Ready to explore your options? Book directly online via Google Calendar or call +1 (520) 477-1870.'
     ]
@@ -553,7 +553,7 @@ export const HYPNOGODDESS_VIDEOS = [
     ytId: 'h9UeQEqjHQI',
     title: 'ICON MAKER METHOD — Hypnotic Branding for Performers, Healers & Creatives',
     description:
-      'Dr. Pamela Vaden breaks down The ICON Maker Method — hypnotic identity development and presence coaching for performers, healers, founders, and creatives.',
+      'Dr. Pam breaks down The ICON Maker Method — hypnotic identity development and presence coaching for performers, healers, founders, and creatives.',
     category: 'Keynotes & Mind Science',
     duration: 'Featured Talk',
     date: '2026-08-12',
@@ -563,7 +563,7 @@ export const HYPNOGODDESS_VIDEOS = [
     id: 'hg-yt-sxsw-1',
     ytId: 'kf1sNhmCs54',
     title: 'Street Hypnosis @ SXSW — HypnoGoddess Live',
-    description: 'Live impromptu street hypnosis in Austin during SXSW with Dr. Pamela Vaden (HypnoGoddess).',
+    description: 'Live impromptu street hypnosis in Austin during SXSW with Dr. Pam (HypnoGoddess).',
     category: 'Street Hypnosis',
     duration: 'Live Clip',
     date: '2026-06-21',
@@ -612,8 +612,8 @@ export const HYPNOGODDESS_VIDEOS = [
   {
     id: 'hg-yt-live-session',
     ytId: 'zZYBQz5bBa4',
-    title: 'HypnoGoddess (Dr. Pamela Vaden) — Live Q&A & Mind Science Broadcast',
-    description: 'Recorded livestream with Dr. Pamela Vaden covering hypnosis, transformation, upcoming world tour dates, and audience questions.',
+    title: 'HypnoGoddess (Dr. Pam) — Live Q&A & Mind Science Broadcast',
+    description: 'Recorded livestream with Dr. Pam covering hypnosis, transformation, upcoming world tour dates, and audience questions.',
     category: 'Keynotes & Mind Science',
     duration: 'Livestream Replay',
     date: '2026-08-18',
@@ -625,7 +625,7 @@ export const HYPNOGODDESS_VIDEOS = [
  * EXPANDED 48-PHOTO GALLERY — Instagram @hypnogoddessisis + Curated Stage/Magic/Glamour + 2027 Flyers
  */
 const FEATURED_IG_AND_MAGIC_PHOTOS = [
-  ['./assets/images/tarot/tarot-deck-hero-spread.jpg', 'HypnoGoddess® Tarot — 78-Card Collector’s Edition Spread', 'HypnoGoddess Tarot', 'Official 78-card Alchemical Tarot Deck by Dr. Pamela Vaden, NMD — featuring 22 custom Hermetic Major Arcana sigils & 4 elemental suits.'],
+  ['./assets/images/tarot/tarot-deck-hero-spread.jpg', 'HypnoGoddess® Tarot — 78-Card Collector’s Edition Spread', 'HypnoGoddess Tarot', 'Official 78-card Alchemical Tarot Deck by Dr. Pam — featuring 22 custom Hermetic Major Arcana sigils & 4 elemental suits.'],
   ['./assets/images/tarot/00_card_back.jpg', 'Official Card Back — HypnoGoddess® Tarot', 'HypnoGoddess Tarot', 'Signature gold-and-velvet Art Deco card back designed for commercial 330gsm black-core printing.'],
   ['./assets/images/tarot/01_major_00_the_subconscious.jpg', '0 · The Subconscious (Mercury)', 'HypnoGoddess Tarot', 'Major Arcana 0 — Fluid limitless mind, pure potential, and the bridge between conscious and subconscious states.'],
   ['./assets/images/tarot/02_major_01_the_hypnotist.jpg', 'I · The Hypnotist (Sulfur)', 'HypnoGoddess Tarot', 'Major Arcana I — Focused will, active consciousness, and the power to initiate deep transformation.'],
@@ -639,10 +639,10 @@ const FEATURED_IG_AND_MAGIC_PHOTOS = [
   ['./assets/images/tarot/49_potions_13_queen.jpg', 'Queen of Potions (Water)', 'HypnoGoddess Tarot', 'Suit of Potions — Emotional alchemy, deep empathy, and intuitive mastery.'],
   ['./assets/images/tarot/78_bags_14_king.jpg', 'King of Bags (Earth)', 'HypnoGoddess Tarot', 'Suit of Bags — Material mastery, generational abundance, and grounded self-reflection.'],
   ['./assets/images/world-tour-2027-flyer.webp', 'World Tour 2027 Official Master Flyer', 'Tour & Travel', 'One Mic. Every Continent. All Energy. No Limits — 45+ stops across Asia, South America, Africa, Australia, Texas & Europe.'],
-  ['./assets/images/ig/ueni-54.jpg', 'Stage Glamour Spotlight', 'Stage & Comedy', 'Dr. Pamela Vaden backstage before taking the live comedy & hypnosis stage.'],
+  ['./assets/images/ig/ueni-54.jpg', 'Stage Glamour Spotlight', 'Stage & Comedy', 'Dr. Pam backstage before taking the live comedy & hypnosis stage.'],
   ['./assets/images/ig/ueni-60.jpg', 'Hypnotic Spiral Illusion Portrait', 'Instagram Highlights', 'Optical illusion spiral portrait with silver pocket watch — step inside the trance.'],
   ['./assets/images/ig/ueni-52.jpg', 'Watch The Pendulum — Classic Induction', 'Instagram Highlights', 'Signature HypnoGoddess pocket-watch portrait — Shift Your Mind, Change Your Reality.'],
-  ['./assets/images/ig/ig-post-07.jpg', 'Editorial Studio Portrait — Dr. Pamela Vaden', 'Instagram Highlights', 'Off-stage editorial portrait from @hypnogoddessisis.'],
+  ['./assets/images/ig/ig-post-07.jpg', 'Editorial Studio Portrait — Dr. Pam', 'Instagram Highlights', 'Off-stage editorial portrait from @hypnogoddessisis.'],
   ['./assets/images/ig/ueni-38.jpg', 'World Tour 2027 Official Portrait', 'Tour & Travel', 'Featured look from the HypnoGoddess World Tour 2027 campaign.'],
   ['./assets/images/ig/ig-post-04.jpg', 'Back at The Space Las Vegas — He Forgot His Own Name', 'Instagram Highlights', 'Live Las Vegas stage hypnosis at The Space from @hypnogoddessisis.'],
   ['./assets/images/ig/ig-post-02.jpg', 'I Made Her Forget Her Name — Street Hypnosis', 'Street Hypnosis', 'Live street hypnosis induction captured on @hypnogoddessisis.'],
@@ -656,7 +656,7 @@ const FEATURED_IG_AND_MAGIC_PHOTOS = [
   ['./assets/images/ig/ueni-41.jpg', 'SLEEP! — Live Television Hypnosis Appearance', 'Stage & Comedy', 'TV studio appearance demonstrating instant hypnotic suggestion.'],
   ['./assets/images/ig/ueni-51.jpg', 'Live Stage Induction — Row of Volunteers', 'Stage & Comedy', 'Audience volunteers entering deep hypnotic focus live onstage.'],
   ['./assets/images/ig/ueni-49.jpg', 'Keynote Speaking — Packed Conference Hall', 'Education & Keynotes', 'Dr. Pam presenting on mind science, neuropsychology, and hypnosis.'],
-  ['./assets/images/ig/ueni-44.jpg', 'Dr. Pamela Vaden, NMD — Clinical Portrait', 'Clinical Practice', 'Naturopathic Doctor & clinical hypnotherapist in Phoenix, Arizona.'],
+  ['./assets/images/ig/ueni-44.jpg', 'Dr. Pam — Clinical Portrait', 'Clinical Practice', 'Naturopathic Doctor & clinical hypnotherapist in Phoenix, Arizona.'],
   ['./assets/images/ig/ueni-46.jpg', 'Private 1-on-1 Clinical Hypnotherapy', 'Clinical Practice', 'Safe, deeply restorative subconscious healing session with Dr. Pam.'],
   ['./assets/images/ig/ueni-47.jpg', 'In-Studio Subconscious Activation', 'Clinical Practice', 'Personalized hypnotherapy induction inside the studio.'],
   ['./assets/images/ig/ueni-65.jpg', 'MesmerPin — Hypnotic Gold Spinner Close-Up', 'Merch & Collabs', HOLIDAY_SALE.isActive() ? 'Official mirror-finish gold-plated lapel fidget spinner — Holiday Sale $7.35 (65% off reg. $21.00 through 1/31/2027).' : 'Official mirror-finish gold-plated lapel fidget spinner ($21.00).'],
@@ -691,7 +691,7 @@ const EXTRA_STAGE_GALLERY = [
   id: `hg-gal-pic-${idx}`,
   src: `./assets/images/gallery/pic-${idx}.jpg`,
   title,
-  caption: 'Captured live onstage and off with HypnoGoddess (Dr. Pamela Vaden, NMD).',
+  caption: 'Captured live onstage and off with HypnoGoddess (Dr. Pam).',
   author: 'HypnoGoddess · @hypnogoddessisis',
   authorAvatar: './assets/images/dr-pamela-vaden-portrait.jpg',
   date: '2026-12-01',
