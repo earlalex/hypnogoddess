@@ -553,15 +553,16 @@ export function mountHypnoGoddessHomeIfActive() {
     }
   });
 
-  // Polite 1-time session VIP email capture trigger after 28s for human visitors (never interrupts bots/Lighthouse)
+  // Polite 1-time session VIP email capture trigger ONLY after scrolling past hero & 45s dwell (never occludes hero CTAs)
   const isBot = Boolean(navigator.webdriver) || /Lighthouse|HeadlessChrome|Googlebot/i.test(navigator.userAgent || '');
   if (!isBot && !localStorage.getItem('hg_vip_subscribed') && !sessionStorage.getItem('hg_vip_modal_dismissed') && !window.__hgVipTimerSet) {
     window.__hgVipTimerSet = true;
     setTimeout(() => {
-      if (!document.getElementById('hg-vip-email-modal') && !document.getElementById('hg-magic-intro') && !localStorage.getItem('hg_vip_subscribed')) {
+      const scrolledPastHero = (window.scrollY || 0) > 480;
+      if (scrolledPastHero && !document.getElementById('hg-vip-email-modal') && !document.getElementById('hg-magic-intro') && !localStorage.getItem('hg_vip_subscribed')) {
         openVipEmailModal();
       }
-    }, 28000);
+    }, 45000);
   }
 
   // 8. Wire Article Reader Modal

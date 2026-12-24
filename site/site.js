@@ -6,6 +6,7 @@
  * and 7 official @HypnoGoddess YouTube videos onto /videos — with ZERO filler/dummy items.
  */
 import { addAction, addFilter } from '../core/hooks.js';
+import { configManager } from '../core/config.js';
 import { mountHypnoGoddessHomeIfActive } from './theme.js';
 import {
   BOOKING_CALENDAR_URL,
@@ -13,6 +14,7 @@ import {
   formatUsd,
   HYPNOGODDESS_CONTACT,
   HYPNOGODDESS_PRODUCTS,
+  HYPNOGODDESS_TESTIMONIALS,
   TOUR_2027_STOPS,
   HYPNOGODDESS_GALLERY
 } from './data.js';
@@ -559,6 +561,55 @@ export async function initSiteOverlay() {
     'Dibịa The Oracle',
     'D.F.E.C.T.'
   ]);
+
+  // 10. Resolve HypnoGoddess shop items cleanly on /detail?id=...
+  addFilter('detail_content_item', (item, contentId) => {
+    if (item) return item;
+    const match = HYPNOGODDESS_PRODUCTS.find((p) => String(p.id) === String(contentId));
+    return match ? { ...match, type: 'product' } : item;
+  });
+
+  // 11. Render real HypnoGoddess client testimonials on /contact instead of empty Google Reviews block
+  addFilter('contact_testimonials_html', () => `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:0.5rem;">
+      ${HYPNOGODDESS_TESTIMONIALS.map((t) => `
+        <blockquote style="margin:0;padding:1.35rem;border-radius:14px;background:rgba(24,14,48,0.85);border:1px solid rgba(232,190,96,0.28);display:flex;flex-direction:column;justify-content:space-between;gap:0.85rem;">
+          <p style="margin:0;font-size:0.92rem;line-height:1.6;color:#E6DFF7;font-style:italic;">“${t.quote}”</p>
+          <footer style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:0.8rem;">
+            <strong style="color:#FAE096;">${t.name}</strong>
+            <span style="color:#B4A5D8;">${t.role}</span>
+          </footer>
+        </blockquote>
+      `).join('')}
+    </div>
+  `);
+
+  // 12. Strip any stale cached "NMD" / "Dr. Pamela Vaden" outside /about from synced config
+  const sanitizeDrPamConfig = () => {
+    const cfg = configManager?.current;
+    if (!cfg) return;
+    if (cfg.authorProfile) {
+      if (/\bNMD\b|Pamela Vaden/i.test(cfg.authorProfile.name || '')) {
+        cfg.authorProfile.name = 'Dr. Pam';
+      }
+      if (/\bNMD\b|Pamela Vaden/i.test(cfg.authorProfile.bio || '')) {
+        cfg.authorProfile.bio = String(cfg.authorProfile.bio)
+          .replace(/Dr\.\s*Pamela\s+Vaden\s*,?\s*NMD/gi, 'Dr. Pam')
+          .replace(/,?\s*\bNMD\b/g, '');
+      }
+    }
+    if (Array.isArray(cfg.calendarBooking?.providers)) {
+      cfg.calendarBooking.providers.forEach((prov) => {
+        if (prov && /\bNMD\b|Pamela Vaden/i.test(prov.name || '')) {
+          prov.name = 'Dr. Pam (HypnoGoddess)';
+        }
+      });
+    }
+  };
+  sanitizeDrPamConfig();
+  if (typeof window !== 'undefined') {
+    window.addEventListener('configUpdated', sanitizeDrPamConfig);
+  }
 
   console.log(`[HypnoGoddess Overlay]: 3D Three.js Magic Stage, ${TOUR_2027_STOPS.length} separate World Tour 2027 events, ${HYPNOGODDESS_GALLERY.length} photos & ${HYPNOGODDESS_PRODUCTS.length} store offerings active.`);
 }

@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v8';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v9';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -253,7 +253,16 @@
         features: { ...(existingCfg.features || {}), ...HYPNOGODDESS_CONFIG.features },
         chatbot: { ...(existingCfg.chatbot || {}), ...HYPNOGODDESS_CONFIG.chatbot },
         businessProfile: { ...(existingCfg.businessProfile || {}), ...HYPNOGODDESS_CONFIG.businessProfile },
-        authorProfile: { ...(existingCfg.authorProfile || {}), ...HYPNOGODDESS_CONFIG.authorProfile }
+        calendarBooking: {
+          ...(existingCfg.calendarBooking || {}),
+          ...HYPNOGODDESS_CONFIG.calendarBooking,
+          providers: HYPNOGODDESS_CONFIG.calendarBooking.providers
+        },
+        authorProfile: {
+          ...(existingCfg.authorProfile || {}),
+          ...HYPNOGODDESS_CONFIG.authorProfile,
+          name: 'Dr. Pam'
+        }
       };
       localStorage.setItem('foundation_config', JSON.stringify(merged));
       localStorage.setItem(SEED_KEY, 'true');

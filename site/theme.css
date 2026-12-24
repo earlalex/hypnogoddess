@@ -1170,19 +1170,32 @@ html[data-foundation-theme='hypnogoddess'] textarea {
 
 .hg-fx-toggle {
   position: fixed;
-  bottom: 18px;
-  left: 18px;
-  z-index: 9990;
-  padding: 8px 14px;
+  bottom: 14px;
+  left: 14px;
+  z-index: 90;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(12, 6, 24, 0.88);
-  border: 1px solid rgba(232, 190, 96, 0.45);
+  background: rgba(12, 6, 24, 0.78);
+  border: 1px solid rgba(232, 190, 96, 0.35);
   color: var(--hg-gold-bright);
-  font-size: 0.76rem;
-  font-weight: 800;
+  font-size: 0.7rem;
+  font-weight: 700;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0.82;
+  transition: opacity 0.2s ease;
+}
+.hg-fx-toggle:hover {
+  opacity: 1;
+}
+@media (max-width: 1180px) {
+  .hg-fx-toggle {
+    bottom: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    font-size: 0.66rem;
+  }
 }
 
 /* --- MODAL --- */
