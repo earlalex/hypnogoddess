@@ -240,25 +240,19 @@ export async function initSiteOverlay() {
     });
   });
 
-  // 4. /gallery — Curated HypnoGoddess Collections including Official 78-Card Tarot Showcase
+  // 4. /gallery — Curated HypnoGoddess Collections
   addFilter('gallery_collections', () => ({
-    'HypnoGoddess Tarot': {
-      eyebrow: '78-Card Collector’s Edition',
-      title: 'HypnoGoddess® Alchemical Tarot Deck',
-      description: 'Preview cards from Dr. Pam’s 78-card Afro-royal tarot deck featuring 22 custom Hermetic Alchemical sigils and 4 elemental suits.',
-      order: 1
-    },
     'Tour & Travel': {
       eyebrow: 'Global Tour Campaign',
       title: 'World Tour 2027 & Key Art',
       description: 'Official 2027 World Tour master flyers, cosmic spiral posters, and campaign portraits.',
-      order: 2
+      order: 1
     },
     'Stage & Comedy': {
       eyebrow: 'Headlining Shows',
       title: 'Live Stage & Stand-Up Comedy',
       description: 'Laugh Factory Hollywood, Rick Bronson’s House of Comedy, Las Vegas Live, and onstage hypnosis.',
-      order: 3
+      order: 2
     },
     'Instagram Highlights': {
       eyebrow: '@hypnogoddessisis',
@@ -566,5 +560,5 @@ export async function initSiteOverlay() {
     'D.F.E.C.T.'
   ]);
 
-  console.log(`[HypnoGoddess Overlay]: 3D Three.js Magic Stage, ${TOUR_2027_STOPS.length} separate World Tour 2027 events, ${HYPNOGODDESS_GALLERY.length} photos & 11 store offerings active.`);
+  console.log(`[HypnoGoddess Overlay]: 3D Three.js Magic Stage, ${TOUR_2027_STOPS.length} separate World Tour 2027 events, ${HYPNOGODDESS_GALLERY.length} photos & ${HYPNOGODDESS_PRODUCTS.length} store offerings active.`);
 }

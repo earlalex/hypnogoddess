@@ -53,24 +53,6 @@ export const HYPNOGODDESS_CONTACT = {
 
 export const HYPNOGODDESS_PRODUCTS = [
   {
-    id: 'hypnogoddess-tarot-78-card-collectors-deck',
-    title: 'HypnoGoddess® Tarot — 78-Card Alchemical Collector’s Edition',
-    subtitle: '78 Custom Cards + Companion Guidebook · 22 Hermetic Alchemical Sigils · 330gsm Black-Core',
-    description:
-      'Created by Dr. Pam (HypnoGoddess®). A complete 78-card Afro-royal luxury tarot deck uniting neuro-hypnotic consciousness, Hermetic Alchemy (22 unique Major Arcana sigils culminating in the Philosopher’s Stone on XXI Awakening), and four modern elemental suits — Blunts (Fire), Potions (Water), Guns (Air), and Bags (Earth). Includes the official HypnoGoddess® Companion Guidebook featuring the Trataka Meditation Ritual, Spine-to-Kabbalah Map, Hypnotic Spiral Spread, and Nsibidi Compendium. Printed to order at 300 DPI on 330gsm black-core tarot stock.',
-    category: 'HypnoGoddess Merch',
-    pricing: { basePrice: 6800, currency: 'USD' },
-    isPhysicalProduct: true,
-    fulfillmentMode: 'print-to-order',
-    fulfillmentProvider: 'qpmn',
-    inventory: { stockQuantity: 999, lowStockThreshold: 5, trackInventory: false },
-    tags: ['Tarot', 'Collector-Edition', '78-Cards', 'Alchemy', 'Guidebook', 'Print-To-Order'],
-    rating: 5.0,
-    date: '2026-12-22',
-    image: './assets/images/tarot/tarot-deck-hero-spread.jpg',
-    secondaryImage: './assets/images/tarot/03_major_02_hypnogoddess.jpg'
-  },
-  {
     id: 'mesmerpins-hypnotic-gold-spinner',
     title: 'MesmerPins — Hypnotic Gold Spinner',
     subtitle: 'Solid Brass Core · Mirror-Finish Gold Plating · Lapel Fidget Spinner',
@@ -625,19 +607,6 @@ export const HYPNOGODDESS_VIDEOS = [
  * EXPANDED 48-PHOTO GALLERY — Instagram @hypnogoddessisis + Curated Stage/Magic/Glamour + 2027 Flyers
  */
 const FEATURED_IG_AND_MAGIC_PHOTOS = [
-  ['./assets/images/tarot/tarot-deck-hero-spread.jpg', 'HypnoGoddess® Tarot — 78-Card Collector’s Edition Spread', 'HypnoGoddess Tarot', 'Official 78-card Alchemical Tarot Deck by Dr. Pam — featuring 22 custom Hermetic Major Arcana sigils & 4 elemental suits.'],
-  ['./assets/images/tarot/00_card_back.jpg', 'Official Card Back — HypnoGoddess® Tarot', 'HypnoGoddess Tarot', 'Signature gold-and-velvet Art Deco card back designed for commercial 330gsm black-core printing.'],
-  ['./assets/images/tarot/01_major_00_the_subconscious.jpg', '0 · The Subconscious (Mercury)', 'HypnoGoddess Tarot', 'Major Arcana 0 — Fluid limitless mind, pure potential, and the bridge between conscious and subconscious states.'],
-  ['./assets/images/tarot/02_major_01_the_hypnotist.jpg', 'I · The Hypnotist (Sulfur)', 'HypnoGoddess Tarot', 'Major Arcana I — Focused will, active consciousness, and the power to initiate deep transformation.'],
-  ['./assets/images/tarot/03_major_02_hypnogoddess.jpg', 'II · HypnoGoddess (Silver / Luna)', 'HypnoGoddess Tarot', 'Major Arcana II — The High Priestess reimagined as HypnoGoddess: intuition, sacred mystery, and lunar mastery.'],
-  ['./assets/images/tarot/06_major_05_the_hierophant.jpg', 'V · The Hierophant (Salt)', 'HypnoGoddess Tarot', 'Major Arcana V — Ancestral wisdom, sacred spiritual structure, and sovereign guardianship.'],
-  ['./assets/images/tarot/11_major_10_vortex_of_destiny.jpg', 'X · Vortex of Destiny (Circulation)', 'HypnoGoddess Tarot', 'Major Arcana X — The golden hypnotic wheel of cycles, fate, and energetic circulation.'],
-  ['./assets/images/tarot/15_major_14_pillar_of_equilibrium.jpg', 'XIV · Pillar of Equilibrium (Recombination)', 'HypnoGoddess Tarot', 'Major Arcana XIV — Integration of opposites, nervous-system balance, and illuminated alignment.'],
-  ['./assets/images/tarot/22_major_21_awakening.jpg', 'XXI · Awakening (Philosopher’s Stone)', 'HypnoGoddess Tarot', 'Major Arcana XXI — The deck’s crowning alchemical synthesis: wholeness, global consciousness, and mastery.'],
-  ['./assets/images/tarot/33_blunts_11_princess.jpg', 'Princess of Blunts (Fire)', 'HypnoGoddess Tarot', 'Suit of Blunts — Creative spark, artistic vision, and luminous inspired ideas rising into form.'],
-  ['./assets/images/tarot/35_blunts_13_queen.jpg', 'Queen of Blunts (Fire)', 'HypnoGoddess Tarot', 'Suit of Blunts — Radiant charisma, botanical sovereignty, and bold magnetic presence.'],
-  ['./assets/images/tarot/49_potions_13_queen.jpg', 'Queen of Potions (Water)', 'HypnoGoddess Tarot', 'Suit of Potions — Emotional alchemy, deep empathy, and intuitive mastery.'],
-  ['./assets/images/tarot/78_bags_14_king.jpg', 'King of Bags (Earth)', 'HypnoGoddess Tarot', 'Suit of Bags — Material mastery, generational abundance, and grounded self-reflection.'],
   ['./assets/images/world-tour-2027-flyer.webp', 'World Tour 2027 Official Master Flyer', 'Tour & Travel', 'One Mic. Every Continent. All Energy. No Limits — 45+ stops across Asia, South America, Africa, Australia, Texas & Europe.'],
   ['./assets/images/ig/ueni-54.jpg', 'Stage Glamour Spotlight', 'Stage & Comedy', 'Dr. Pam backstage before taking the live comedy & hypnosis stage.'],
   ['./assets/images/ig/ueni-60.jpg', 'Hypnotic Spiral Illusion Portrait', 'Instagram Highlights', 'Optical illusion spiral portrait with silver pocket watch — step inside the trance.'],

@@ -42,7 +42,7 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 }
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="HypnoGoddess® (Dr. Pam) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, and the 78-Card Alchemical Tarot Deck." />
+  <meta name="description" content="HypnoGoddess® (Dr. Pam) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, keynote speaking, and official HypnoGoddess merch." />
   <meta name="theme-color" content="#0B0616" />
   <link rel="canonical" href="https://hypnogoddess.pages.dev/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -144,14 +144,6 @@ const HEAD_INJECT_HTML = `
               "@type": "Answer",
               "text": "Browse all 46 stops of the HypnoGoddess World Tour 2027 on the Events page to reserve free RSVPs, VIP seats, and QR-verified digital passes with instant calendar invites."
             }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in the HypnoGoddess 78-Card Alchemical Tarot Deck?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The HypnoGoddess Collector's Tarot Deck features 78 custom-illustrated cards pairing Major Arcana alchemical correspondences with Minor Arcana suits (Bags, Guns, Potions, Blunts) plus an illustrated printed guidebook."
-            }
           }
         ]
       }
@@ -165,13 +157,13 @@ const SEO_FALLBACK_HTML = `
     <h1>HypnoGoddess® — Dr. Pam</h1>
     <p>Shift Your Mind... Change Your Reality. Dr. Pam blends naturopathic medicine, clinical and biospiritual hypnotherapy, international stand-up comedy, stage hypnosis, and transformational keynote speaking from Phoenix, Arizona to stages worldwide.</p>
     <h2>What services and experiences does HypnoGoddess offer?</h2>
-    <p>Explore private 1-on-1 clinical hypnotherapy sessions, corporate and festival comedy hypnosis shows, the 46-stop HypnoGoddess World Tour 2027 across six continents, and the collector's 78-Card Alchemical Tarot Deck and Guidebook.</p>
+    <p>Explore private 1-on-1 clinical &amp; biospiritual hypnotherapy sessions, corporate and festival comedy hypnosis shows, the 46-stop HypnoGoddess World Tour 2027 across six continents, and official HypnoGoddess merchandise.</p>
     <h2>How do I book a session or reserve World Tour 2027 tickets?</h2>
-    <p>Visit the Events page to reserve QR-verified passes for all 46 international tour stops, or shop official tarot decks, audio programs, and collector apparel directly in the HypnoGoddess storefront.</p>
+    <p>Visit the Events page to reserve QR-verified passes for all 46 international tour stops, or shop official HypnoGoddess sessions, MesmerPins, intention candles, and collector apparel directly in the storefront.</p>
     <ul>
       <li><a href="/events">HypnoGoddess World Tour 2027 (46 Global Stops)</a></li>
-      <li><a href="/shop">78-Card Alchemical Tarot Deck &amp; Official Merch</a></li>
-      <li><a href="/gallery">Performance &amp; Tarot Art Collections</a></li>
+      <li><a href="/shop">Hypnotherapy Sessions &amp; Official Merch</a></li>
+      <li><a href="/gallery">Performance, Stage &amp; Tour Photo Collections</a></li>
       <li><a href="/contact">Book Clinical Hypnotherapy or Keynote Speaking</a></li>
     </ul>
     <p><time datetime="2026-12-22">Updated December 22, 2026</time></p>
