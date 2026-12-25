@@ -62,6 +62,8 @@ themePresets[THEME_NAME] = {
 let activeStageApi = null;
 let activeGameApi = null;
 let activeGameObserver = null;
+let activeArcadeIdleTimer = null;
+let activeArcadeHashListener = null;
 let homeMountEpoch = 0;
 let sparklesBound = false;
 let sparklesEnabled = true;
@@ -336,6 +338,14 @@ export function mountHypnoGoddessHomeIfActive() {
     activeGameObserver.disconnect();
     activeGameObserver = null;
   }
+  if (activeArcadeIdleTimer) {
+    clearTimeout(activeArcadeIdleTimer);
+    activeArcadeIdleTimer = null;
+  }
+  if (activeArcadeHashListener) {
+    window.removeEventListener('hashchange', activeArcadeHashListener);
+    activeArcadeHashListener = null;
+  }
 
   if (!isHome) {
     if (activeStageApi) {
@@ -377,11 +387,24 @@ export function mountHypnoGoddessHomeIfActive() {
     }, 180);
   });
 
-  // 1B. Lazy-mount the 48KB Sleep Gun Arcade only when scrolled near viewport (or jumped to via #sleep-gun-arcade)
+  // 1B. Hydrate the Sleep Gun Arcade reliably on scroll, Game nav click, hash jump, or post-LCP idle fallback
   let arcadeMounted = false;
-  const hydrateSleepGunArcade = () => {
-    if (arcadeMounted || myEpoch !== homeMountEpoch) return;
+  const scrollToArcadeSection = () => {
+    const target = document.getElementById('sleep-gun-arcade');
+    if (!target) return;
+    const headerHeight = document.getElementById('global-header')?.getBoundingClientRect?.().height || 76;
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 12);
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  const hydrateSleepGunArcade = (shouldScrollAfter = false) => {
+    if (arcadeMounted || myEpoch !== homeMountEpoch) {
+      if (shouldScrollAfter) requestAnimationFrame(scrollToArcadeSection);
+      return;
+    }
     arcadeMounted = true;
+    clearTimeout(activeArcadeIdleTimer);
+    activeArcadeIdleTimer = null;
     if (activeGameObserver) {
       activeGameObserver.disconnect();
       activeGameObserver = null;
@@ -394,30 +417,42 @@ export function mountHypnoGoddessHomeIfActive() {
           host.outerHTML = renderSleepGunArcadeHTML();
         }
         activeGameApi = initSleepGunGame();
+        if (shouldScrollAfter) {
+          requestAnimationFrame(scrollToArcadeSection);
+        }
       })
-      .catch((err) => console.warn('[HypnoGoddess]: Arcade lazy-load warning:', err));
+      .catch((err) => {
+        arcadeMounted = false;
+        console.warn('[HypnoGoddess]: Arcade load error:', err);
+      });
   };
 
   const arcadePlaceholder = document.getElementById('sleep-gun-arcade-host');
   if (arcadePlaceholder) {
     if (initialHash === '#sleep-gun-arcade' || typeof IntersectionObserver === 'undefined') {
-      hydrateSleepGunArcade();
+      hydrateSleepGunArcade(initialHash === '#sleep-gun-arcade');
     } else {
       activeGameObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
-            hydrateSleepGunArcade();
+            hydrateSleepGunArcade(false);
           }
         },
-        { rootMargin: '480px 0px' }
+        { rootMargin: '640px 0px' }
       );
       activeGameObserver.observe(arcadePlaceholder);
+      // Automatic post-LCP fallback so visitors NEVER see a stuck "Loading..." box
+      activeArcadeIdleTimer = setTimeout(() => hydrateSleepGunArcade(false), 750);
     }
   }
 
-  app.querySelector('a[href="#sleep-gun-arcade"]')?.addEventListener('click', () => {
-    hydrateSleepGunArcade();
+  document.querySelectorAll('a[href*="#sleep-gun-arcade"]').forEach((link) => {
+    link.addEventListener('click', () => hydrateSleepGunArcade(true));
   });
+  activeArcadeHashListener = () => {
+    if (window.location.hash === '#sleep-gun-arcade') hydrateSleepGunArcade(true);
+  };
+  window.addEventListener('hashchange', activeArcadeHashListener, { passive: true });
 
   initCursorStardust();
 

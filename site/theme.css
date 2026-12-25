@@ -1451,6 +1451,7 @@ body.hg-game-scroll-lock {
   overscroll-behavior: none !important;
 }
 
+.hg-cabinet-wrap:fullscreen,
 .hg-cabinet-wrap.is-mobile-fullscreen {
   position: fixed !important;
   inset: 0 !important;
@@ -1469,6 +1470,7 @@ body.hg-game-scroll-lock {
   box-sizing: border-box !important;
 }
 
+.hg-cabinet-wrap:fullscreen .hg-canvas-frame,
 .hg-cabinet-wrap.is-mobile-fullscreen .hg-canvas-frame {
   flex: 1 1 auto !important;
   aspect-ratio: auto !important;
@@ -1479,13 +1481,16 @@ body.hg-game-scroll-lock {
   justify-content: center !important;
 }
 
+.hg-cabinet-wrap:fullscreen #hg-sleep-gun-canvas,
 .hg-cabinet-wrap.is-mobile-fullscreen #hg-sleep-gun-canvas {
-  width: 100% !important;
-  height: 100% !important;
+  aspect-ratio: 900 / 540 !important;
+  max-width: 100% !important;
   max-height: 100% !important;
-  object-fit: contain !important;
+  width: auto !important;
+  height: auto !important;
 }
 
+.hg-cabinet-wrap:fullscreen .hg-controls-tip,
 .hg-cabinet-wrap.is-mobile-fullscreen .hg-controls-tip {
   display: none !important;
 }
@@ -1893,9 +1898,14 @@ html[data-foundation-theme="hypnogoddess"] photo-gallery .tag-pill {
 /* =========================================================================
  * SMOOTH PAINTING, GPU COMPOSITING & BELOW-THE-FOLD CONTENT-VISIBILITY
  * ========================================================================= */
-html[data-foundation-theme="hypnogoddess"] .hg-home > section:not(#magic-hero) {
+html[data-foundation-theme="hypnogoddess"] .hg-home > section:not(#magic-hero):not(#sleep-gun-arcade) {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+html[data-foundation-theme="hypnogoddess"] #sleep-gun-arcade {
+  content-visibility: visible !important;
+  contain: none !important;
 }
 
 html[data-foundation-theme="hypnogoddess"] .hg-three-canvas {

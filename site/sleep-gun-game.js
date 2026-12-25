@@ -338,13 +338,35 @@ export function initSleepGunGame() {
   const pauseCtrlBtn = document.getElementById('hg-ctrl-pause');
   const fsExitBtn = document.getElementById('hg-ctrl-fullscreen-exit');
   const fsHeaderBtn = document.getElementById('hg-game-fullscreen');
-  const isTouchDevice =
+  const isCoarseTouch =
     typeof window !== 'undefined' &&
-    (('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.matchMedia?.('(pointer: coarse)').matches);
-  let autoFireEnabled = Boolean(isTouchDevice);
+    Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+  const useCssFullscreen =
+    isCoarseTouch && typeof window !== 'undefined' && window.innerWidth <= 960;
+  let autoFireEnabled = Boolean(isCoarseTouch);
   let mobileFullscreen = false;
   let activeTouchId = null;
   let lastTouchCanvasPos = null;
+  let hoverTarget = null;
+  let stageClearing = false;
+  let stageAdvanceTimer = null;
+
+  const drawRoundRect = (x, y, w, h, r) => {
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+  };
 
   const syncFireBtn = () => {
     if (!fireCtrlBtn) return;
@@ -463,6 +485,9 @@ export function initSleepGunGame() {
   };
 
   const startStage = (idx) => {
+    clearTimeout(stageAdvanceTimer);
+    stageAdvanceTimer = null;
+    stageClearing = false;
     stageIdx = idx;
     stageKills = 0;
     enemies = [];
@@ -476,6 +501,15 @@ export function initSleepGunGame() {
   };
 
   const startNewGame = () => {
+    clearTimeout(stageAdvanceTimer);
+    stageAdvanceTimer = null;
+    stageClearing = false;
+    keys.clear();
+    pointerActive = false;
+    hoverTarget = null;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     score = 0;
     combo = 1;
     maxCombo = 1;
@@ -487,6 +521,7 @@ export function initSleepGunGame() {
     player.nova = 100;
     player.overdriveTimer = 0;
     player.invulnTimer = 45;
+    player.fireCooldown = 0;
     powerups = [];
     particles = [];
     popups = [];
@@ -500,6 +535,12 @@ export function initSleepGunGame() {
   };
 
   const finishRun = (won) => {
+    clearTimeout(stageAdvanceTimer);
+    stageAdvanceTimer = null;
+    stageClearing = false;
+    keys.clear();
+    pointerActive = false;
+    hoverTarget = null;
     state = won ? 'victory' : 'gameover';
     sound.stopBeat();
     if (won) {
@@ -639,7 +680,8 @@ export function initSleepGunGame() {
   };
 
   const handleBossDefeated = () => {
-    if (!boss) return;
+    if (!boss || stageClearing) return;
+    stageClearing = true;
     const pts = boss.points * Math.min(combo, 4);
     score += pts;
     screenShake = 24;
@@ -651,12 +693,15 @@ export function initSleepGunGame() {
     enemyBullets = [];
     syncHud();
 
+    clearTimeout(stageAdvanceTimer);
     if (stageIdx < STAGES.length - 1) {
-      setTimeout(() => {
+      stageAdvanceTimer = setTimeout(() => {
         if (state === 'playing') startStage(stageIdx + 1);
       }, 1250);
     } else {
-      setTimeout(() => finishRun(true), 1100);
+      stageAdvanceTimer = setTimeout(() => {
+        if (state === 'playing') finishRun(true);
+      }, 1100);
     }
   };
 
@@ -717,7 +762,7 @@ export function initSleepGunGame() {
     // Body / Obsidian Gold-Trimmed Armor
     ctx.fillStyle = '#1C0D38';
     ctx.beginPath();
-    ctx.roundRect(-14, 6, 26, 22, 8);
+    drawRoundRect(-14, 6, 26, 22, 8);
     ctx.fill();
     ctx.strokeStyle = '#E8BE60';
     ctx.lineWidth = 2;
@@ -764,7 +809,7 @@ export function initSleepGunGame() {
     // THE SLEEP GUN (Ornate Gold & Amethyst Spiral Blaster!)
     ctx.fillStyle = '#E8BE60';
     ctx.beginPath();
-    ctx.roundRect(10, 1, 24, 10, 4);
+    drawRoundRect(10, 1, 24, 10, 4);
     ctx.fill();
     ctx.fillStyle = '#9D5CFF';
     ctx.fillRect(15, 3, 12, 6);
@@ -888,16 +933,18 @@ export function initSleepGunGame() {
     ctx.fillText(`BOSS: ${b.name}`, W / 2, 28);
     ctx.fillStyle = 'rgba(255,255,255,0.16)';
     ctx.fillRect(W / 2 - 190, 34, 380, 9);
-    ctx.fillStyle = 'linear-gradient';
     ctx.fillStyle = stageIdx === 2 ? '#38F6F6' : '#FF4D79';
     ctx.fillRect(W / 2 - 190, 34, Math.max(0, 380 * (b.hp / b.maxHp)), 9);
     ctx.restore();
   };
 
-  // --- MAIN UPDATE & RENDER LOOP ---
-  const loop = () => {
+  // --- MAIN UPDATE & RENDER LOOP (60fps delta-normalized for 60/120/144/240Hz displays) ---
+  let lastFrameTime = performance.now();
+  const loop = (now = performance.now()) => {
     rafId = requestAnimationFrame(loop);
-    frameTick++;
+    const dt = Math.min(2, Math.max(0.2, (now - lastFrameTime) / 16.6667));
+    lastFrameTime = now;
+    frameTick += dt;
 
     const st = STAGES[stageIdx] || STAGES[0];
 
@@ -911,13 +958,13 @@ export function initSleepGunGame() {
     ctx.save();
     if (screenShake > 0) {
       ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
-      screenShake *= 0.84;
+      screenShake *= Math.pow(0.84, dt);
       if (screenShake < 0.5) screenShake = 0;
     }
 
     // Golden Stardust & Stars
     for (const s of stars) {
-      s.x -= s.spd * (state === 'playing' ? 1.5 : 0.6);
+      s.x -= s.spd * (state === 'playing' ? 1.5 : 0.6) * dt;
       if (s.x < 0) {
         s.x = W;
         s.y = Math.random() * H;
@@ -938,7 +985,7 @@ export function initSleepGunGame() {
     ctx.restore();
 
     if (state === 'stageBanner') {
-      bannerTimer--;
+      bannerTimer -= dt;
       drawMFHypnoGoddess(player);
       ctx.fillStyle = 'rgba(5, 2, 10, 0.72)';
       ctx.fillRect(0, H / 2 - 64, W, 128);
@@ -956,18 +1003,23 @@ export function initSleepGunGame() {
 
     if (state === 'playing') {
       // Player Movement (Keyboard + Pointer/Touch)
-      const moveSpd = 6.2;
-      if (keys.has('ArrowUp') || keys.has('KeyW')) player.y -= moveSpd;
-      if (keys.has('ArrowDown') || keys.has('KeyS')) player.y += moveSpd;
-      if (keys.has('ArrowLeft') || keys.has('KeyA')) player.x -= moveSpd;
-      if (keys.has('ArrowRight') || keys.has('KeyD')) player.x += moveSpd;
+      const moveSpd = 6.2 * dt;
+      let keyMoved = false;
+      if (keys.has('ArrowUp') || keys.has('KeyW')) { player.y -= moveSpd; keyMoved = true; }
+      if (keys.has('ArrowDown') || keys.has('KeyS')) { player.y += moveSpd; keyMoved = true; }
+      if (keys.has('ArrowLeft') || keys.has('KeyA')) { player.x -= moveSpd; keyMoved = true; }
+      if (keys.has('ArrowRight') || keys.has('KeyD')) { player.x += moveSpd; keyMoved = true; }
+      if (keyMoved) hoverTarget = null;
 
-      if (pointerActive && activeTouchId === null) {
-        player.x += (pointerTarget.x - player.x) * 0.22;
-        player.y += (pointerTarget.y - player.y) * 0.22;
+      const mouseFollow = pointerActive && activeTouchId === null ? pointerTarget : (!keyMoved ? hoverTarget : null);
+      if (mouseFollow) {
+        const ease = 1 - Math.pow(1 - 0.22, dt);
+        player.x += (mouseFollow.x - player.x) * ease;
+        player.y += (mouseFollow.y - player.y) * ease;
+      }
+      if ((pointerActive && activeTouchId === null) || autoFireEnabled || keys.has('Space') || keys.has('KeyZ')) {
         fireSleepGun();
       }
-      if (autoFireEnabled || keys.has('Space') || keys.has('KeyZ')) fireSleepGun();
       if (novaCtrlBtn) {
         novaCtrlBtn.classList.toggle('is-nova-ready', player.nova >= 100);
         novaCtrlBtn.textContent = player.nova >= 100 ? '⚡ TRANCE NOVA READY!' : `⚡ NOVA ${Math.floor(player.nova)}%`;
@@ -975,23 +1027,23 @@ export function initSleepGunGame() {
 
       player.x = Math.max(46, Math.min(W * 0.62, player.x));
       player.y = Math.max(44, Math.min(H - 44, player.y));
-      if (player.fireCooldown > 0) player.fireCooldown--;
-      if (player.overdriveTimer > 0) player.overdriveTimer--;
-      if (player.invulnTimer > 0) player.invulnTimer--;
+      if (player.fireCooldown > 0) player.fireCooldown = Math.max(0, player.fireCooldown - dt);
+      if (player.overdriveTimer > 0) player.overdriveTimer = Math.max(0, player.overdriveTimer - dt);
+      if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
       if (comboTimer > 0) {
-        comboTimer--;
+        comboTimer = Math.max(0, comboTimer - dt);
         if (comboTimer === 0) {
           combo = 1;
           syncHud();
         }
       }
 
-      // Spawn enemies or stage Boss
-      if (!boss) {
+      // Spawn enemies or stage Boss (guarded against respawning during stage-clear transition)
+      if (!boss && !stageClearing) {
         if (stageKills >= st.wavesToBoss && enemies.length === 0) {
           spawnBoss();
         } else if (stageKills < st.wavesToBoss) {
-          spawnTimer--;
+          spawnTimer -= dt;
           if (spawnTimer <= 0) {
             spawnEnemy();
             spawnTimer = Math.max(24, 52 - stageIdx * 9);
@@ -1002,8 +1054,8 @@ export function initSleepGunGame() {
       // Update Sleep Gun Spiral Bullets
       for (let i = bullets.length - 1; i >= 0; i--) {
         const b = bullets[i];
-        b.x += b.vx;
-        b.y += b.vy;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
         if (b.x > W + 30 || b.y < -20 || b.y > H + 20) {
           bullets.splice(i, 1);
           continue;
@@ -1056,13 +1108,13 @@ export function initSleepGunGame() {
       // Update Enemies
       for (let i = enemies.length - 1; i >= 0; i--) {
         const e = enemies[i];
-        e.x -= e.spd;
+        e.x -= e.spd * dt;
         if (e.kind === 'specter' || e.kind === 'automaton') {
           e.y = e.baseY + Math.sin(frameTick * 0.06 + e.phase) * 52;
         }
         e.y = Math.max(36, Math.min(H - 36, e.y));
 
-        e.fireCd--;
+        e.fireCd -= dt;
         if (e.fireCd <= 0 && e.x < W - 40 && e.x > 160) {
           const ang = Math.atan2(player.y - e.y, player.x - e.x);
           enemyBullets.push({ x: e.x - 12, y: e.y, vx: Math.cos(ang) * (4.4 + stageIdx * 0.5), vy: Math.sin(ang) * (4.4 + stageIdx * 0.5), r: 6, color: e.color });
@@ -1079,11 +1131,11 @@ export function initSleepGunGame() {
 
       // Update Boss
       if (boss) {
-        if (boss.x > boss.targetX) boss.x -= 2.4;
-        boss.phase += 0.03 + stageIdx * 0.008;
+        if (boss.x > boss.targetX) boss.x -= 2.4 * dt;
+        boss.phase += (0.03 + stageIdx * 0.008) * dt;
         boss.y = H / 2 + Math.sin(boss.phase) * (H * 0.3);
 
-        boss.fireCd--;
+        boss.fireCd -= dt;
         if (boss.fireCd <= 0) {
           const spread = stageIdx === 2 ? 5 : stageIdx === 1 ? 4 : 3;
           const baseAng = Math.atan2(player.y - boss.y, player.x - boss.x);
@@ -1105,8 +1157,8 @@ export function initSleepGunGame() {
       // Update Enemy Bullets
       for (let i = enemyBullets.length - 1; i >= 0; i--) {
         const eb = enemyBullets[i];
-        eb.x += eb.vx;
-        eb.y += eb.vy;
+        eb.x += eb.vx * dt;
+        eb.y += eb.vy * dt;
         if (Math.hypot(eb.x - player.x, eb.y - player.y) < eb.r + 20) {
           enemyBullets.splice(i, 1);
           damagePlayer();
@@ -1118,7 +1170,7 @@ export function initSleepGunGame() {
       // Update Power-Ups
       for (let i = powerups.length - 1; i >= 0; i--) {
         const pw = powerups[i];
-        pw.x += pw.vx;
+        pw.x += pw.vx * dt;
         if (Math.hypot(pw.x - player.x, pw.y - player.y) < pw.r + 26) {
           sound.powerup();
           if (pw.type === 'watch') {
@@ -1193,9 +1245,9 @@ export function initSleepGunGame() {
     // Draw Particles
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i];
-      pt.x += pt.vx;
-      pt.y += pt.vy;
-      pt.life--;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
       ctx.globalAlpha = Math.max(0, pt.life / 40);
       ctx.fillStyle = pt.color;
       ctx.beginPath();
@@ -1208,8 +1260,8 @@ export function initSleepGunGame() {
     // Draw Floating "SLEEP!" & Score Popups
     for (let i = popups.length - 1; i >= 0; i--) {
       const pop = popups[i];
-      pop.y -= 1.1;
-      pop.life--;
+      pop.y -= 1.1 * dt;
+      pop.life -= dt;
       ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
       ctx.fillStyle = pop.color;
       ctx.font = `800 ${pop.size}px Cinzel, sans-serif`;
@@ -1220,7 +1272,7 @@ export function initSleepGunGame() {
     ctx.globalAlpha = 1;
 
     // Stage progress meter (when boss hasn't spawned yet)
-    if (state === 'playing' && !boss) {
+    if (state === 'playing' && !boss && !stageClearing) {
       const pct = Math.min(1, stageKills / st.wavesToBoss);
       ctx.fillStyle = 'rgba(5,2,10,0.65)';
       ctx.fillRect(W - 210, 14, 194, 18);
@@ -1246,25 +1298,36 @@ export function initSleepGunGame() {
 
   // --- EVENT LISTENERS ---
   const onKeyDown = (e) => {
-    if (state !== 'playing' && state !== 'paused') return;
+    const tag = String(document.activeElement?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (state !== 'playing' && state !== 'paused' && state !== 'stageBanner') return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
       e.preventDefault();
     }
     keys.add(e.code);
-    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE' || e.code === 'KeyX') {
+    if (state === 'playing' && (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE' || e.code === 'KeyX')) {
       triggerTranceNova();
     }
-    if (e.code === 'KeyP') {
+    if (e.code === 'KeyP' && (state === 'playing' || state === 'paused')) {
       state = state === 'playing' ? 'paused' : 'playing';
+      if (pauseCtrlBtn) pauseCtrlBtn.textContent = state === 'paused' ? '▶ Resume' : '⏸ Pause';
     }
   };
   const onKeyUp = (e) => keys.delete(e.code);
+  const onWindowBlur = () => {
+    keys.clear();
+    pointerActive = false;
+    activeTouchId = null;
+    lastTouchCanvasPos = null;
+  };
 
   const canvasCoords = (e) => {
     const rect = canvas.getBoundingClientRect();
+    const rw = Math.max(1, rect.width);
+    const rh = Math.max(1, rect.height);
     return {
-      x: ((e.clientX - rect.left) / rect.width) * W,
-      y: ((e.clientY - rect.top) / rect.height) * H
+      x: ((e.clientX - rect.left) / rw) * W,
+      y: ((e.clientY - rect.top) / rh) * H
     };
   };
 
@@ -1283,13 +1346,15 @@ export function initSleepGunGame() {
     } else {
       activeTouchId = null;
       pointerTarget = pos;
+      hoverTarget = pos;
     }
     if (state === 'playing') fireSleepGun();
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!pointerActive || (state !== 'playing' && state !== 'stageBanner')) return;
+    if (state !== 'playing' && state !== 'stageBanner') return;
     const pos = canvasCoords(e);
-    if (e.pointerType === 'touch' && activeTouchId === e.pointerId && lastTouchCanvasPos) {
+    if (e.pointerType === 'touch') {
+      if (!pointerActive || activeTouchId !== e.pointerId || !lastTouchCanvasPos) return;
       e.preventDefault();
       const dx = (pos.x - lastTouchCanvasPos.x) * 1.28;
       const dy = (pos.y - lastTouchCanvasPos.y) * 1.28;
@@ -1297,8 +1362,15 @@ export function initSleepGunGame() {
       player.y = Math.max(44, Math.min(H - 44, player.y + dy));
       lastTouchCanvasPos = pos;
     } else if (activeTouchId === null) {
-      pointerTarget = pos;
+      if (pointerActive) {
+        pointerTarget = pos;
+      } else {
+        hoverTarget = pos;
+      }
     }
+  });
+  canvas.addEventListener('pointerleave', () => {
+    if (!pointerActive) hoverTarget = null;
   });
   const endPointer = (e) => {
     if (activeTouchId !== null && e?.pointerId !== undefined && e.pointerId !== activeTouchId) return;
@@ -1306,14 +1378,21 @@ export function initSleepGunGame() {
     activeTouchId = null;
     lastTouchCanvasPos = null;
   };
+  const onFullscreenChange = () => {
+    const isNativeFs = document.fullscreenElement === cabinetWrap;
+    if (fsExitBtn) fsExitBtn.style.display = (isNativeFs || mobileFullscreen) ? 'inline-flex' : 'none';
+    if (fsHeaderBtn) fsHeaderBtn.textContent = (isNativeFs || mobileFullscreen) ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+  };
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onWindowBlur);
+  document.addEventListener('fullscreenchange', onFullscreenChange);
 
   document.getElementById('hg-game-start-btn')?.addEventListener('click', startNewGame);
   document.getElementById('hg-game-start-fs-btn')?.addEventListener('click', () => {
-    if (isTouchDevice || !cabinetWrap?.requestFullscreen) {
+    if (useCssFullscreen || !cabinetWrap?.requestFullscreen) {
       setMobileFullscreen(true);
     } else {
       cabinetWrap.requestFullscreen().catch(() => setMobileFullscreen(true));
@@ -1355,15 +1434,15 @@ export function initSleepGunGame() {
       setMobileFullscreen(false);
       return;
     }
-    if (isTouchDevice || !cabinetWrap?.requestFullscreen) {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+      return;
+    }
+    if (useCssFullscreen || !cabinetWrap?.requestFullscreen) {
       setMobileFullscreen(true);
       return;
     }
-    if (!document.fullscreenElement) {
-      cabinetWrap.requestFullscreen().catch(() => setMobileFullscreen(true));
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
+    cabinetWrap.requestFullscreen().catch(() => setMobileFullscreen(true));
   });
 
   lbForm?.addEventListener('submit', (e) => {
@@ -1382,12 +1461,15 @@ export function initSleepGunGame() {
   return {
     destroy() {
       cancelAnimationFrame(rafId);
+      clearTimeout(stageAdvanceTimer);
       sound.stopBeat();
       setMobileFullscreen(false);
       window.removeEventListener('pointerup', endPointer);
       window.removeEventListener('pointercancel', endPointer);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
     }
   };
 }
