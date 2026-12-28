@@ -352,7 +352,7 @@
       <button class="cam-chip" data-cam="open" type="button">Open Tray &amp; Inside Lid</button>
       <button class="cam-chip" id="btn-spin" type="button">⟳ Auto-Rotate: ON</button>
     </div>
-    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; 100% real deck artwork (Ace of Potions, XXI Awakening, Queen of Blunts, X Vortex of Destiny + Real Guidebook)</div>
+    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; 100% real deck artwork (Six of Guns, I The Hypnotist, Queen of Bags, X Vortex of Destiny + Real Guidebook)</div>
   </footer>
 
   <!-- Modal for Presentation Sheet & Dieline -->
@@ -503,9 +503,9 @@
 
     const tBookCover = loadTex('./assets/guidebook_cover.jpg');
     const tCardVortex = loadTex('./assets/card_x_vortex_of_destiny.jpg');
-    const tCardPotions = loadTex('./assets/card_ace_of_potions.jpg');
-    const tCardAwakening = loadTex('./assets/card_xxi_awakening.jpg');
-    const tCardBlunts = loadTex('./assets/card_queen_of_blunts.jpg');
+    const tCardSixGuns = loadTex('./assets/card_six_of_guns.jpg');
+    const tCardHypnotist = loadTex('./assets/card_i_the_hypnotist.jpg');
+    const tCardQueenBags = loadTex('./assets/card_queen_of_bags.jpg');
     const tCardBack = loadTex('./assets/card_back_real.jpg');
 
     // Shared luxury materials
@@ -727,9 +727,9 @@
     rootAssembly.add(fanGroup);
     const fanCards = [];
     const showcaseDefs = [
-      { tex: tCardPotions, openX: -2.45, openY: 3.45, openZ: 1.55, rotZ: 0.14, rotY: 0.24 },
-      { tex: tCardAwakening, openX: 0.0, openY: 3.80, openZ: 1.85, rotZ: 0.0, rotY: 0.0 },
-      { tex: tCardBlunts, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
+      { tex: tCardSixGuns, openX: -2.45, openY: 3.45, openZ: 1.55, rotZ: 0.14, rotY: 0.24 },
+      { tex: tCardHypnotist, openX: 0.0, openY: 3.80, openZ: 1.85, rotZ: 0.0, rotY: 0.0 },
+      { tex: tCardQueenBags, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
     ];
     for (const def of showcaseDefs) {
       const fMat = new THREE.MeshStandardMaterial({ map: def.tex, roughness: 0.36, metalness: 0.14 });
@@ -894,7 +894,7 @@
         `
           <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg" alt="HypnoGoddess Tarot Design 2 The Royal Sash Presentation" />
           <div class="spec-grid">
-            <div class="spec-item"><strong>Back Cover Showcase (100% Real Cards)</strong><span>Ace of Potions &bull; XXI Awakening &bull; Queen of Blunts (Zero HypnoGoddess card)</span></div>
+            <div class="spec-item"><strong>Back Cover Showcase (100% Real Cards)</strong><span>Six of Guns &bull; I The Hypnotist &bull; Queen of Bags (Zero HypnoGoddess card)</span></div>
             <div class="spec-item"><strong>Open Base Tray Contents</strong><span>78-Card Deck (Top Card: X Vortex of Destiny) + Real 28-Page Instructional &amp; Guidance Book</span></div>
             <div class="spec-item"><strong>Inside Lid Reveal</strong><span>Deep Royal Purple Concentric Hypnotic Swirls + Centered Antique Gold Foil "LOOK DEEPER."</span></div>
             <div class="spec-item"><strong>Finish &amp; Craft</strong><span>Two-Piece Rigid Lift-Off Box &bull; Soft-Touch Matte Lamination &bull; Antique Gold Hot Foil</span></div>
