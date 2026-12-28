@@ -125,15 +125,21 @@
       transform: translateY(-1px);
     }
     .pill-btn.gold {
-      background: linear-gradient(135deg, #b8944f 0%, #e4c687 55%, #b58f48 100%);
+      background: linear-gradient(135deg, #c29b52 0%, #edd092 55%, #bc9348 100%);
       color: #120c18;
-      border-color: #f4dca5;
+      border-color: #f6dfa9;
       font-weight: 700;
     }
+    .pill-btn.gold:hover,
+    .pill-btn.gold.active {
+      background: linear-gradient(135deg, #d7b269 0%, #f5dc9f 55%, #caa154 100%);
+      color: #0e0814;
+      border-color: #fff0c2;
+    }
     .pill-btn.active {
-      background: rgba(197, 164, 103, 0.22);
+      background: rgba(58, 26, 94, 0.85);
       border-color: var(--gold-hi);
-      color: var(--gold-hi);
+      color: #fff4d6;
     }
 
     /* Bottom Dock Controls */
@@ -393,59 +399,60 @@
     scene.environmentIntensity = 0.85;
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(4.8, 4.0, 7.6);
+    const aspectScale = () => Math.max(1, 1.35 / Math.max(0.55, window.innerWidth / Math.max(1, window.innerHeight)));
+    camera.position.set(5.4 * aspectScale(), 4.5 * aspectScale(), 9.8 * aspectScale());
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 3.6;
-    controls.maxDistance = 16.5;
-    controls.maxPolarAngle = Math.PI * 0.88;
-    controls.target.set(0, 0.65, 0);
+    controls.minDistance = 4.2;
+    controls.maxDistance = 24.0;
+    controls.maxPolarAngle = Math.PI * 0.86;
+    controls.target.set(0, 2.65, 0);
 
     // Studio 3-point key / gold rim / soft purple fill lighting
-    const hemi = new THREE.HemisphereLight(0xfff5e4, 0x24133a, 0.72);
+    const hemi = new THREE.HemisphereLight(0xfff5e4, 0x24133a, 0.78);
     scene.add(hemi);
 
     const keyLight = new THREE.DirectionalLight(0xfff4df, 2.0);
-    keyLight.position.set(5.5, 9.5, 6.5);
+    keyLight.position.set(6.0, 11.5, 7.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 25;
-    keyLight.shadow.camera.left = -7;
-    keyLight.shadow.camera.right = 7;
-    keyLight.shadow.camera.top = 7;
-    keyLight.shadow.camera.bottom = -7;
-    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.camera.left = -9;
+    keyLight.shadow.camera.right = 9;
+    keyLight.shadow.camera.top = 9;
+    keyLight.shadow.camera.bottom = -9;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.045;
     keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0xffd78a, 1.15);
-    rimLight.position.set(-6.5, 5.2, -5.0);
+    rimLight.position.set(-7.0, 6.0, -5.5);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0x9a5cff, 1.35, 18);
-    fillLight.position.set(-3.2, 2.4, 4.8);
+    const fillLight = new THREE.PointLight(0x9a5cff, 1.35, 22);
+    fillLight.position.set(-3.5, 3.0, 5.5);
     scene.add(fillLight);
 
-    // Soft studio pedestal shadow receiver
-    const floorGeo = new THREE.CircleGeometry(14, 64);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.36 });
+    // Soft studio pedestal shadow receiver (generous 8.2" radius so open box + lid + book rest well inside)
+    const floorGeo = new THREE.CircleGeometry(16, 64);
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.34 });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.02;
+    floor.position.y = -0.01;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Subtle luxury obsidian ring under the product
     const stageMat = new THREE.MeshStandardMaterial({
       color: 0x120c1c,
       roughness: 0.78,
-      metalness: 0.15,
+      metalness: 0.14,
     });
-    const stageDisc = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.9, 0.12, 72), stageMat);
-    stageDisc.position.y = -0.08;
+    const stageDisc = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.6, 0.16, 80), stageMat);
+    stageDisc.position.y = -0.09;
     stageDisc.receiveShadow = true;
     scene.add(stageDisc);
 
@@ -454,9 +461,9 @@
       metalness: 0.88,
       roughness: 0.28,
     });
-    const stageRing = new THREE.Mesh(new THREE.TorusGeometry(5.62, 0.02, 16, 96), goldRingMat);
+    const stageRing = new THREE.Mesh(new THREE.TorusGeometry(8.22, 0.024, 16, 112), goldRingMat);
     stageRing.rotation.x = Math.PI / 2;
-    stageRing.position.y = -0.02;
+    stageRing.position.y = -0.01;
     scene.add(stageRing);
 
     // Texture Loader with crisp anisotropy
@@ -488,6 +495,11 @@
     const tInside = loadTex('./assets/inside_lid_panel.jpg');
     const tInsideMet = loadTex('./assets/inside_lid_metalness.jpg', false);
     const tInsideRough = loadTex('./assets/inside_lid_roughness.jpg', false);
+    // Rotate inside lid UVs 180° so "LOOK DEEPER." reads 100% right-side up when lid flips open behind the tray
+    for (const tex of [tInside, tInsideMet, tInsideRough]) {
+      tex.center.set(0.5, 0.5);
+      tex.rotation = Math.PI;
+    }
 
     const tBookCover = loadTex('./assets/guidebook_cover.jpg');
     const tCardVortex = loadTex('./assets/card_x_vortex_of_destiny.jpg');
@@ -584,13 +596,16 @@
     addWallPair(baseGroup, BW - WT * 2, WT, skirtD, 0, BH / 2 - WT / 2, zSkirt, mattePurpleMat);
     addWallPair(baseGroup, BW - WT * 2, WT, skirtD, 0, -BH / 2 + WT / 2, zSkirt, mattePurpleMat);
 
-    // Upper luxury brushed antique gold neck rim (visible whenever lid lifts off!)
+    // Upper luxury brushed antique gold neck rim (flush mitered 4-corner join, zero notches!)
     const zCollar = -BD / 2 + skirtD + collarD / 2 - 0.02;
-    const cInset = 0.03;
-    addWallPair(baseGroup, WT * 0.85, BH - cInset * 2, collarD, -BW / 2 + WT / 2 + cInset, 0, zCollar, brushedGoldMat);
-    addWallPair(baseGroup, WT * 0.85, BH - cInset * 2, collarD, BW / 2 - WT / 2 - cInset, 0, zCollar, brushedGoldMat);
-    addWallPair(baseGroup, BW - WT * 2 - cInset * 2, WT * 0.85, collarD, 0, BH / 2 - WT / 2 - cInset, zCollar, brushedGoldMat);
-    addWallPair(baseGroup, BW - WT * 2 - cInset * 2, WT * 0.85, collarD, 0, -BH / 2 + WT / 2 + cInset, zCollar, brushedGoldMat);
+    const cInset = 0.025;
+    const cThick = WT * 0.86;
+    const cOuterW = BW - cInset * 2;
+    const cOuterH = BH - cInset * 2;
+    addWallPair(baseGroup, cThick, cOuterH, collarD, -cOuterW / 2 + cThick / 2, 0, zCollar, brushedGoldMat);
+    addWallPair(baseGroup, cThick, cOuterH, collarD, cOuterW / 2 - cThick / 2, 0, zCollar, brushedGoldMat);
+    addWallPair(baseGroup, cOuterW - cThick * 2, cThick, collarD, 0, cOuterH / 2 - cThick / 2, zCollar, brushedGoldMat);
+    addWallPair(baseGroup, cOuterW - cThick * 2, cThick, collarD, 0, -cOuterH / 2 + cThick / 2, zCollar, brushedGoldMat);
 
     // Satin Gold Pull Ribbon Tab at bottom center of Base Tray
     const ribbonGeo = new THREE.BoxGeometry(0.42, 0.24, 0.05);
@@ -706,20 +721,21 @@
 
     // -------------------------------------------------------------------------
     // 5. THREE REAL FLOATING SHOWCASE CARDS (Double-Sided: Real Artwork Front + Real 00_card_back.jpg Back!)
+    // Placed in world-aligned showcase arc cleanly ABOVE & IN FRONT of the tray (mathematically zero collisions!)
     // -------------------------------------------------------------------------
     const fanGroup = new THREE.Group();
-    boxPivot.add(fanGroup);
+    rootAssembly.add(fanGroup);
     const fanCards = [];
     const showcaseDefs = [
-      { tex: tCardPotions, restX: -0.05, openX: -2.45, openY: 0.95, openZ: 2.35, rotZ: 0.22, rotY: 0.24 },
-      { tex: tCardAwakening, restX: 0.0, openX: 0.0, openY: 1.35, openZ: 2.65, rotZ: 0.0, rotY: 0.0 },
-      { tex: tCardBlunts, restX: 0.05, openX: 2.45, openY: 0.95, openZ: 2.35, rotZ: -0.22, rotY: -0.24 },
+      { tex: tCardPotions, openX: -2.45, openY: 3.45, openZ: 1.55, rotZ: 0.14, rotY: 0.24 },
+      { tex: tCardAwakening, openX: 0.0, openY: 3.80, openZ: 1.85, rotZ: 0.0, rotY: 0.0 },
+      { tex: tCardBlunts, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
     ];
     for (const def of showcaseDefs) {
       const fMat = new THREE.MeshStandardMaterial({ map: def.tex, roughness: 0.36, metalness: 0.14 });
       const bMat = new THREE.MeshStandardMaterial({ map: tCardBack, roughness: 0.38, metalness: 0.14 });
       const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(2.15, 3.71, 0.024),
+        new THREE.BoxGeometry(1.95, 3.37, 0.024),
         [giltEdgeMat, giltEdgeMat, giltEdgeMat, giltEdgeMat, fMat, bMat]
       );
       mesh.castShadow = true;
@@ -761,9 +777,10 @@
     }
 
     function animateCameraTo(pos, target, durMs = 850) {
+      const sc = aspectScale();
       state.camAnim = {
         startPos: camera.position.clone(),
-        endPos: new THREE.Vector3(...pos),
+        endPos: new THREE.Vector3(pos[0] * sc, pos[1] * sc, pos[2] * sc),
         startTarget: controls.target.clone(),
         endTarget: new THREE.Vector3(...target),
         t0: performance.now(),
@@ -771,24 +788,29 @@
       };
     }
 
+    function setActiveChip(name) {
+      document.querySelectorAll('.cam-chip[data-cam]').forEach((c) => {
+        c.classList.toggle('active', c.dataset.cam === name);
+      });
+    }
+
     const CAM_PRESETS = {
-      hero: { pos: [4.6, 3.8, 7.6], target: [0, 2.55, 0], open: false, cards: false, book: false },
-      front: { pos: [0.0, 2.75, 8.2], target: [0, 2.65, 0], open: false, cards: false, book: false },
-      back: { pos: [0.0, 2.75, -8.2], target: [0, 2.65, 0], open: false, cards: false, book: false },
-      spine: { pos: [-7.6, 2.75, 1.5], target: [0, 2.65, 0], open: false, cards: false, book: false },
-      open: { pos: [3.2, 6.2, 7.9], target: [0.1, 1.55, 0.2], open: true, cards: false, book: true },
+      hero: { pos: [5.4, 4.5, 9.8], target: [0, 2.65, 0], open: false, cards: false, book: false },
+      front: { pos: [0.0, 2.85, 11.4], target: [0, 2.68, 0], open: false, cards: false, book: false },
+      back: { pos: [0.0, 2.85, -11.4], target: [0, 2.68, 0], open: false, cards: false, book: false },
+      spine: { pos: [-10.4, 2.85, 2.0], target: [0, 2.68, 0], open: false, cards: false, book: false },
+      open: { pos: [3.2, 6.4, 12.6], target: [0.4, 2.15, -0.4], open: true, cards: false, book: false },
     };
 
     document.querySelectorAll('.cam-chip[data-cam]').forEach((chip) => {
       chip.addEventListener('click', () => {
-        document.querySelectorAll('.cam-chip[data-cam]').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
+        setActiveChip(chip.dataset.cam);
         const p = CAM_PRESETS[chip.dataset.cam];
         if (!p) return;
         state.lidOpen = p.open;
         state.cardsFanned = p.cards;
         state.bookLifted = p.book;
-        if (chip.dataset.cam === 'back' || chip.dataset.cam === 'front' || chip.dataset.cam === 'spine') {
+        if (chip.dataset.cam === 'back' || chip.dataset.cam === 'front' || chip.dataset.cam === 'spine' || chip.dataset.cam === 'open') {
           state.autoRotate = false;
         }
         syncButtons();
@@ -801,9 +823,12 @@
       if (!state.lidOpen) {
         state.cardsFanned = false;
         state.bookLifted = false;
-        animateCameraTo([4.6, 3.8, 7.6], [0, 2.55, 0]);
+        setActiveChip('hero');
+        animateCameraTo([5.4, 4.5, 9.8], [0, 2.65, 0]);
       } else {
-        animateCameraTo([2.9, 6.0, 8.1], [0.0, 1.55, 0.2]);
+        state.autoRotate = false;
+        setActiveChip('open');
+        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
       }
       syncButtons();
     });
@@ -813,7 +838,10 @@
       if (state.cardsFanned) {
         state.lidOpen = true;
         state.autoRotate = false;
-        animateCameraTo([0.0, 4.9, 9.6], [0, 2.2, 0.8]);
+        setActiveChip('open');
+        animateCameraTo([0.0, 6.0, 14.5], [0.2, 2.55, 0.2]);
+      } else if (state.lidOpen) {
+        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
       }
       syncButtons();
     });
@@ -823,7 +851,10 @@
       if (state.bookLifted) {
         state.lidOpen = true;
         state.autoRotate = false;
-        animateCameraTo([3.4, 5.2, 7.8], [0.6, 1.75, 0.6]);
+        setActiveChip('open');
+        animateCameraTo([4.6, 5.6, 12.8], [1.6, 2.1, -0.2]);
+      } else if (state.lidOpen) {
+        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
       }
       syncButtons();
     });
@@ -906,53 +937,58 @@
       const eCards = ease(THREE.MathUtils.clamp(state.tCards, 0, 1));
       const eBook = ease(THREE.MathUtils.clamp(state.tBook, 0, 1));
 
-      // When box opens, tilt the entire assembly gently from upright standing (0 deg) down onto the table (-72 deg)
-      // so the open tray sits luxuriously flat facing the viewer!
-      boxPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI * 0.43, eLid);
-      boxPivot.position.y = THREE.MathUtils.lerp(2.70, 0.88, eLid);
+      // When box opens, tilt cleanly from upright standing (0) to 100% flat on the pedestal (-PI/2)
+      // Base tray bottom is at local z = -BD/2 (-0.71) -> at y = +0.72 it rests flush ON y=0 (zero floor penetration!)
+      boxPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI / 2, eLid);
+      boxPivot.position.y = THREE.MathUtils.lerp(LH / 2 + 0.04, BD / 2 + 0.02, eLid);
+      boxPivot.position.z = THREE.MathUtils.lerp(0, 0.95, eLid);
 
-      // Lid lifts cleanly off base tray, slides back-left, and props upright so "LOOK DEEPER." faces the camera!
+      // Lid opens cleanly BEHIND the flat base tray (local +y = world -Z behind tray, local +z = world +Y up)
+      // World X angle = -PI/2 + (-1.92) = -3.49 rad (+160°) -> Inside Lid (-Z) faces straight at camera, upright!
       lidGroup.position.set(
-        THREE.MathUtils.lerp(0, -1.65, eLid),
-        THREE.MathUtils.lerp(0, 3.10, eLid),
-        THREE.MathUtils.lerp(0.02, 1.55, eLid)
+        THREE.MathUtils.lerp(0, -0.35, eLid),
+        THREE.MathUtils.lerp(0, 4.35, eLid),
+        THREE.MathUtils.lerp(0.02, 2.25, eLid)
       );
       lidGroup.rotation.set(
-        THREE.MathUtils.lerp(0, -0.78, eLid),
-        THREE.MathUtils.lerp(0, 0.34, eLid),
-        THREE.MathUtils.lerp(0, 0.24, eLid)
+        THREE.MathUtils.lerp(0, -1.92, eLid),
+        0,
+        THREE.MathUtils.lerp(0, -0.06, eLid)
       );
 
-      // Guidebook slides smoothly out to the right of the tray & angles toward viewer when lifted (or rests cleanly on deck)
-      const bookSlideSide = Math.max(eLid * 0.85, eBook);
+      // Guidebook slides cleanly OUTSIDE to the right of the tray on the pedestal (zero tray wall clipping!)
+      // Tray right wall = +1.56; Guidebook centered at x = +3.55 -> left edge = +2.17 (0.61" clear gap!)
+      // When cards are fanned simultaneously, push book smoothly to +4.65 so cards NEVER touch book!
+      const bookSlideSide = Math.max(eLid, eBook);
+      const bookTargetX = 3.55 + eCards * 1.15;
+      const flatBookZ = -BD / 2 + bookD / 2 + 0.03;
       bookGroup.position.set(
-        THREE.MathUtils.lerp(0, 3.35, bookSlideSide),
-        THREE.MathUtils.lerp(0, eBook * 0.65, bookSlideSide),
-        THREE.MathUtils.lerp(bookRestZ, bookRestZ + eBook * 0.95 - (1 - eBook) * 0.38, bookSlideSide)
+        THREE.MathUtils.lerp(0, bookTargetX, bookSlideSide),
+        THREE.MathUtils.lerp(0, -0.15 * eBook, bookSlideSide),
+        THREE.MathUtils.lerp(bookRestZ, THREE.MathUtils.lerp(flatBookZ, flatBookZ + 1.85, eBook), bookSlideSide)
       );
       bookGroup.rotation.set(
-        THREE.MathUtils.lerp(0, eBook * 0.42, bookSlideSide),
-        THREE.MathUtils.lerp(0, -eBook * 0.22, bookSlideSide),
-        THREE.MathUtils.lerp(0, -0.06 * bookSlideSide, bookSlideSide)
+        THREE.MathUtils.lerp(0, 1.18 * eBook, bookSlideSide),
+        THREE.MathUtils.lerp(0, -0.18 * eBook, bookSlideSide),
+        THREE.MathUtils.lerp(0, -0.05 * bookSlideSide, bookSlideSide)
       );
 
-      // Three real showcase cards elevate & fan smoothly when toggled
+      // Three real showcase cards elevate & fan smoothly ABOVE and IN FRONT of the open tray (zero mesh collisions!)
       for (const { mesh, def } of fanCards) {
         mesh.visible = state.tCards > 0.015;
         if (mesh.visible) {
-          const hover = Math.sin(now * 0.0018 + def.openX) * 0.045 * eCards;
+          const hover = Math.sin(now * 0.0018 + def.openX) * 0.055 * eCards;
           mesh.position.set(
-            THREE.MathUtils.lerp(def.restX, def.openX, eCards),
-            THREE.MathUtils.lerp(0.1, def.openY + hover, eCards),
-            THREE.MathUtils.lerp(bookRestZ, def.openZ, eCards)
+            THREE.MathUtils.lerp(0, def.openX, eCards),
+            THREE.MathUtils.lerp(1.25, def.openY + hover, eCards),
+            THREE.MathUtils.lerp(0.95, def.openZ, eCards)
           );
           mesh.rotation.set(
-            THREE.MathUtils.lerp(0, Math.PI * 0.43, eCards),
+            THREE.MathUtils.lerp(-Math.PI / 2, -0.08, eCards),
             THREE.MathUtils.lerp(0, def.rotY, eCards),
             THREE.MathUtils.lerp(0, def.rotZ, eCards)
           );
-          const s = THREE.MathUtils.lerp(0.65, 1.0, eCards);
-          mesh.scale.setScalar(s);
+          mesh.scale.setScalar(THREE.MathUtils.lerp(0.55, 1.0, eCards));
         }
       }
 
