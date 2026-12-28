@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+Disallow: /tarot-3d/
 
 Sitemap: https://hypnogoddess.pages.dev/sitemap.xml

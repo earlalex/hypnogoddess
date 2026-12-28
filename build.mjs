@@ -183,6 +183,13 @@ try {
     headInjectHtml: HEAD_INJECT_HTML,
     seoFallbackHtml: SEO_FALLBACK_HTML
   });
+  // Expose standalone interactive 3D packaging showcase cleanly at /tarot-3d/ (zero raw 78-card deck files exposed)
+  const tarot3dSrc = path.join(SITE_ROOT, 'assets', 'royal-sash-3d');
+  const tarot3dDst = path.join(SITE_ROOT, 'dist', 'tarot-3d');
+  if (fs.existsSync(tarot3dSrc)) {
+    fs.cpSync(tarot3dSrc, tarot3dDst, { recursive: true });
+    console.log('[HypnoGoddess Build]: Published /tarot-3d/ interactive Three.js packaging showcase.');
+  }
 } finally {
   if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
 }
