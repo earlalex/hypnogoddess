@@ -363,7 +363,7 @@ export function renderHypnoGoddessHomeHTML() {
                     <p class="hg-card-desc">${esc(item.description)}</p>
                     <div class="hg-card-actions">
                       <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Book Now ↗</a>
-                      <a href="/shop" data-link class="hg-btn-violet" style="padding:10px 16px;font-size:0.84rem;">Details</a>
+                      <a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-violet" style="padding:10px 16px;font-size:0.84rem;">Details</a>
                     </div>
                   </div>
                 </article>
@@ -432,8 +432,8 @@ export function renderHypnoGoddessHomeHTML() {
                     <div class="hg-card-actions">
                       ${
                         hasPrice
-                          ? `<a href="/shop" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Shop Now (${saleLabel})</a>`
-                          : `<a href="/contact" data-link class="hg-btn-violet" style="padding:10px 18px;font-size:0.84rem;">Inquire / Order</a>`
+                          ? `<a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">View Details (${saleLabel})</a>`
+                          : `<a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-violet" style="padding:10px 18px;font-size:0.84rem;">Details / Inquire</a>`
                       }
                     </div>
                   </div>

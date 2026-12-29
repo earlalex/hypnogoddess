@@ -129,7 +129,7 @@ export async function initSiteOverlay() {
                   : '✦ Official HypnoGoddess Merch';
           }
         });
-        const addBtn = card.querySelector('.add-to-cart-btn, button[data-product-id]');
+        const addBtn = card.querySelector('.btn-add-product-cart, .add-to-cart-btn, button[data-product-id]');
         if (addBtn) {
           addBtn.textContent =
             matched.subscribeCtaLabel ||

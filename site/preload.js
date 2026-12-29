@@ -56,7 +56,7 @@
       siteTagline: 'Hypnosis • Comedy • Science • Transformation',
       siteDomain: window.location.origin,
       isInstalled: true,
-      adminEmails: ['middlepillarhealth@gmail.com', 'admin@earlalex.com'],
+      adminEmails: ['middlepillarhealth@gmail.com'],
       siteLogo: {
         src: './assets/images/hypnogoddess-logo.webp',
         alt: ''
