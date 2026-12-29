@@ -352,7 +352,7 @@
       <button class="cam-chip" data-cam="open" type="button">Open Tray &amp; Inside Lid</button>
       <button class="cam-chip" id="btn-spin" type="button">⟳ Auto-Rotate: ON</button>
     </div>
-    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; 100% real deck artwork (Six of Guns, I The Hypnotist, Queen of Bags, X Vortex of Destiny + Real Guidebook)</div>
+    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; 100% real deck artwork (Six of Guns, I The Hypnotist, Knight of Potions, X Vortex of Destiny + Real Guidebook)</div>
   </footer>
 
   <!-- Modal for Presentation Sheet & Dieline -->
@@ -480,33 +480,34 @@
       return t;
     }
 
-    const tFront = loadTex('./assets/front_panel.jpg');
-    const tFrontMet = loadTex('./assets/front_metalness.jpg', false);
-    const tFrontRough = loadTex('./assets/front_roughness.jpg', false);
+    const V = '?v=20261228c';
+    const tFront = loadTex('./assets/front_panel.jpg' + V);
+    const tFrontMet = loadTex('./assets/front_metalness.jpg' + V, false);
+    const tFrontRough = loadTex('./assets/front_roughness.jpg' + V, false);
 
-    const tBack = loadTex('./assets/back_panel.jpg');
-    const tBackMet = loadTex('./assets/back_metalness.jpg', false);
-    const tBackRough = loadTex('./assets/back_roughness.jpg', false);
+    const tBack = loadTex('./assets/back_panel.jpg' + V);
+    const tBackMet = loadTex('./assets/back_metalness.jpg' + V, false);
+    const tBackRough = loadTex('./assets/back_roughness.jpg' + V, false);
 
-    const tSpine = loadTex('./assets/spine_panel.jpg');
-    const tSpineMet = loadTex('./assets/spine_metalness.jpg', false);
-    const tSpineRough = loadTex('./assets/spine_roughness.jpg', false);
+    const tSpine = loadTex('./assets/spine_panel.jpg' + V);
+    const tSpineMet = loadTex('./assets/spine_metalness.jpg' + V, false);
+    const tSpineRough = loadTex('./assets/spine_roughness.jpg' + V, false);
 
-    const tInside = loadTex('./assets/inside_lid_panel.jpg');
-    const tInsideMet = loadTex('./assets/inside_lid_metalness.jpg', false);
-    const tInsideRough = loadTex('./assets/inside_lid_roughness.jpg', false);
+    const tInside = loadTex('./assets/inside_lid_panel.jpg' + V);
+    const tInsideMet = loadTex('./assets/inside_lid_metalness.jpg' + V, false);
+    const tInsideRough = loadTex('./assets/inside_lid_roughness.jpg' + V, false);
     // Rotate inside lid UVs 180° so "LOOK DEEPER." reads 100% right-side up when lid flips open behind the tray
     for (const tex of [tInside, tInsideMet, tInsideRough]) {
       tex.center.set(0.5, 0.5);
       tex.rotation = Math.PI;
     }
 
-    const tBookCover = loadTex('./assets/guidebook_cover.jpg');
-    const tCardVortex = loadTex('./assets/card_x_vortex_of_destiny.jpg');
-    const tCardSixGuns = loadTex('./assets/card_six_of_guns.jpg');
-    const tCardHypnotist = loadTex('./assets/card_i_the_hypnotist.jpg');
-    const tCardQueenBags = loadTex('./assets/card_queen_of_bags.jpg');
-    const tCardBack = loadTex('./assets/card_back_real.jpg');
+    const tBookCover = loadTex('./assets/guidebook_cover.jpg' + V);
+    const tCardVortex = loadTex('./assets/card_x_vortex_of_destiny.jpg' + V);
+    const tCardSixGuns = loadTex('./assets/card_six_of_guns.jpg' + V);
+    const tCardHypnotist = loadTex('./assets/card_i_the_hypnotist.jpg' + V);
+    const tCardKnightPotions = loadTex('./assets/card_knight_of_potions.jpg' + V);
+    const tCardBack = loadTex('./assets/card_back_real.jpg' + V);
 
     // Shared luxury materials
     const mattePurpleMat = new THREE.MeshStandardMaterial({
@@ -729,7 +730,7 @@
     const showcaseDefs = [
       { tex: tCardSixGuns, openX: -2.45, openY: 3.45, openZ: 1.55, rotZ: 0.14, rotY: 0.24 },
       { tex: tCardHypnotist, openX: 0.0, openY: 3.80, openZ: 1.85, rotZ: 0.0, rotY: 0.0 },
-      { tex: tCardQueenBags, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
+      { tex: tCardKnightPotions, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
     ];
     for (const def of showcaseDefs) {
       const fMat = new THREE.MeshStandardMaterial({ map: def.tex, roughness: 0.36, metalness: 0.14 });
@@ -892,9 +893,9 @@
       openModal(
         'DESIGN 2 — THE ROYAL SASH (FULL PACKAGING PRESENTATION WITH REAL CARDS & GUIDEBOOK)',
         `
-          <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg" alt="HypnoGoddess Tarot Design 2 The Royal Sash Presentation" />
+          <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg?v=20261228c" alt="HypnoGoddess Tarot Design 2 The Royal Sash Presentation" />
           <div class="spec-grid">
-            <div class="spec-item"><strong>Back Cover Showcase (100% Real Cards)</strong><span>Six of Guns &bull; I The Hypnotist &bull; Queen of Bags (Zero HypnoGoddess card)</span></div>
+            <div class="spec-item"><strong>Back Cover Showcase (100% Real Cards)</strong><span>Six of Guns &bull; I The Hypnotist &bull; Knight of Potions (Zero HypnoGoddess card)</span></div>
             <div class="spec-item"><strong>Open Base Tray Contents</strong><span>78-Card Deck (Top Card: X Vortex of Destiny) + Real 28-Page Instructional &amp; Guidance Book</span></div>
             <div class="spec-item"><strong>Inside Lid Reveal</strong><span>Deep Royal Purple Concentric Hypnotic Swirls + Centered Antique Gold Foil "LOOK DEEPER."</span></div>
             <div class="spec-item"><strong>Finish &amp; Craft</strong><span>Two-Piece Rigid Lift-Off Box &bull; Soft-Touch Matte Lamination &bull; Antique Gold Hot Foil</span></div>
@@ -907,7 +908,7 @@
       openModal(
         'QPMN DYNAMIC RIGID LIFT-OFF BOX DIELINE — 2.75" × 4.75" (78 CARDS + GUIDEBOOK)',
         `
-          <img src="./assets/QPMN_Royal_Sash_Rigid_Box_Dieline_Preview.jpg" alt="QPMN 300 DPI Rigid Box Dieline" />
+          <img src="./assets/QPMN_Royal_Sash_Rigid_Box_Dieline_Preview.jpg?v=20261228c" alt="QPMN 300 DPI Rigid Box Dieline" />
           <div class="spec-grid">
             <div class="spec-item"><strong>Outer Telescoping Lid</strong><span>3.30&Prime; &times; 5.30&Prime; &times; 1.50&Prime; (83.8 &times; 134.6 &times; 38.1 mm) + 0.125&Prime; Bleed</span></div>
             <div class="spec-item"><strong>Base Tray &amp; Gold Collar</strong><span>3.15&Prime; &times; 5.15&Prime; &times; 1.60&Prime; (80.0 &times; 130.8 &times; 40.6 mm) + Satin Gold Pull Ribbon</span></div>
