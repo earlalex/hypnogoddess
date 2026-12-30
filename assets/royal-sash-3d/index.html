@@ -11,21 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08060d;
-      --bg-panel: rgba(16, 11, 26, 0.82);
-      --border: rgba(197, 164, 103, 0.28);
-      --gold: #c5a467;
-      --gold-hi: #ebd19a;
-      --purple: #3a1a5e;
-      --text: #f5f0e6;
-      --muted: #b7aec4;
+      --bg: #07050c;
+      --bg-panel: rgba(15, 10, 25, 0.84);
+      --border: rgba(206, 172, 106, 0.30);
+      --gold: #c9a664;
+      --gold-hi: #f2d79c;
+      --purple: #3d1b63;
+      --text: #f7f2e8;
+      --muted: #b8aec7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #1b102d 0%, #0b0713 58%, #050408 100%);
+      background: radial-gradient(ellipse at 50% 38%, #211238 0%, #0d0817 54%, #050309 100%);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -43,14 +43,17 @@
       display: block;
       width: 100%;
       height: 100%;
+      cursor: grab;
     }
+    #canvas-wrap canvas:active { cursor: grabbing; }
+    #canvas-wrap.pointer canvas { cursor: pointer; }
 
     /* Top Header HUD */
     .hud-top {
       position: fixed;
-      top: 16px;
-      left: 18px;
-      right: 18px;
+      top: 14px;
+      left: 16px;
+      right: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -61,36 +64,36 @@
     .brand-card {
       pointer-events: auto;
       background: var(--bg-panel);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 18px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-      max-width: 470px;
+      padding: 11px 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      max-width: 460px;
     }
     .kicker {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .brand-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(16px, 2.2vw, 22px);
+      font-size: clamp(15px, 2vw, 21px);
       font-weight: 600;
       letter-spacing: 0.06em;
       color: #fffaf0;
-      line-height: 1.2;
+      line-height: 1.18;
     }
     .brand-sub {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .top-actions {
@@ -98,26 +101,27 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 7px;
     }
     .pill-btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--bg-panel);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 600;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 180ms ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      transition: all 170ms ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+      white-space: nowrap;
     }
     .pill-btn:hover {
       border-color: var(--gold-hi);
@@ -125,34 +129,35 @@
       transform: translateY(-1px);
     }
     .pill-btn.gold {
-      background: linear-gradient(135deg, #c29b52 0%, #edd092 55%, #bc9348 100%);
-      color: #120c18;
-      border-color: #f6dfa9;
+      background: linear-gradient(135deg, #c29b52 0%, #f0d598 52%, #b98f44 100%);
+      color: #130c1a;
+      border-color: #f7e1ad;
       font-weight: 700;
     }
     .pill-btn.gold:hover,
     .pill-btn.gold.active {
-      background: linear-gradient(135deg, #d7b269 0%, #f5dc9f 55%, #caa154 100%);
+      background: linear-gradient(135deg, #d7b269 0%, #f7e1aa 52%, #c99f51 100%);
       color: #0e0814;
-      border-color: #fff0c2;
+      border-color: #fff2c9;
     }
     .pill-btn.active {
-      background: rgba(58, 26, 94, 0.85);
+      background: linear-gradient(135deg, rgba(84, 38, 134, 0.92), rgba(45, 20, 76, 0.92));
       border-color: var(--gold-hi);
-      color: #fff4d6;
+      color: #fff5db;
+      box-shadow: 0 0 18px rgba(201, 166, 100, 0.28);
     }
 
     /* Bottom Dock Controls */
     .hud-bottom {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(94vw, 940px);
+      width: min(95vw, 940px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       z-index: 20;
       pointer-events: none;
     }
@@ -161,83 +166,91 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 7px;
       background: var(--bg-panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 8px 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      border-radius: 15px;
+      padding: 7px 10px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.56);
+    }
+    .dock-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(206, 172, 106, 0.26);
+      margin: 0 2px;
     }
     .cam-chip {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.04);
-      color: #ddd4e6;
+      color: #e0d7ea;
+      font-family: 'Inter', sans-serif;
       font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 6.5px 12px;
+      border-radius: 9px;
       cursor: pointer;
-      transition: all 160ms ease;
+      transition: all 150ms ease;
+      white-space: nowrap;
     }
     .cam-chip:hover {
       border-color: var(--gold);
       color: #fff;
+      background: rgba(201, 166, 100, 0.14);
     }
     .cam-chip.active {
-      background: rgba(197, 164, 103, 0.24);
+      background: rgba(201, 166, 100, 0.24);
       border-color: var(--gold-hi);
       color: var(--gold-hi);
     }
     .hint-bar {
       font-size: 11px;
-      color: rgba(215, 206, 226, 0.72);
-      letter-spacing: 0.04em;
+      color: rgba(222, 213, 234, 0.78);
+      letter-spacing: 0.03em;
       text-align: center;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* Fullscreen Lightbox Modal (Presentation Sheet & 300 DPI QPMN Dieline) */
+    /* Fullscreen Lightbox Modal (Presentation Sheet & QPMN 300 DPI Dieline) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 4, 11, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 50;
+      background: rgba(6, 4, 11, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal-panel {
       width: min(96vw, 1180px);
       max-height: 92vh;
-      background: #100c18;
+      background: #100c19;
       border: 1px solid var(--border);
       border-radius: 18px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 26px 76px rgba(0, 0, 0, 0.82);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
-      background: #0b0812;
+      background: #0a0712;
       gap: 10px;
     }
     .modal-head h2 {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 15px;
+      font-size: 14.5px;
       letter-spacing: 0.08em;
       color: var(--gold-hi);
     }
@@ -254,7 +267,7 @@
       height: auto;
       border-radius: 10px;
       border: 1px solid rgba(197, 164, 103, 0.25);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
     }
     .spec-grid {
       width: 100%;
@@ -286,7 +299,7 @@
     #loader {
       position: fixed;
       inset: 0;
-      background: #08060d;
+      background: radial-gradient(circle at 50% 45%, #1c1030 0%, #07050c 72%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -300,9 +313,9 @@
       pointer-events: none;
     }
     .spinner {
-      width: 42px;
-      height: 42px;
-      border: 2.5px solid rgba(197, 164, 103, 0.22);
+      width: 44px;
+      height: 44px;
+      border: 2.5px solid rgba(201, 166, 100, 0.22);
       border-top-color: var(--gold-hi);
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
@@ -311,10 +324,10 @@
 
     @media (max-width: 720px) {
       .hud-top { flex-direction: column; align-items: stretch; top: 10px; left: 10px; right: 10px; }
-      .brand-card { padding: 10px 14px; }
+      .brand-card { padding: 9px 13px; }
       .brand-sub { display: none; }
-      .top-actions { justify-content: flex-start; }
-      .pill-btn { padding: 7px 11px; font-size: 11px; }
+      .top-actions { justify-content: flex-start; gap: 5px; }
+      .pill-btn { padding: 6.5px 10px; font-size: 11px; }
       .hud-bottom { bottom: 10px; }
       .cam-chip { padding: 6px 9px; font-size: 10.5px; }
     }
@@ -323,7 +336,7 @@
 <body>
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-family:'Cinzel',serif;letter-spacing:0.16em;font-size:13px;color:#ebd19a;">LOADING HYPNOGODDESS&reg; 3D PACKAGING</div>
+    <div style="font-family:'Cinzel',serif;letter-spacing:0.18em;font-size:13px;color:#f2d79c;">LOADING HYPNOGODDESS&reg; 3D PACKAGING</div>
   </div>
 
   <div id="canvas-wrap"></div>
@@ -332,12 +345,12 @@
     <div class="brand-card">
       <div class="kicker">DESIGN 2 &bull; THE ROYAL SASH &bull; QPMN TWO-PIECE RIGID BOX</div>
       <div class="brand-title">HYPNOGODDESS&reg; TAROT</div>
-      <div class="brand-sub">78 Real Cards (2.75&Prime; &times; 4.75&Prime;) + 28-Page Guidebook &bull; Matte Royal Purple &amp; Antique Gold Foil</div>
+      <div class="brand-sub">78-Card Collector&rsquo;s Deck (2.75&Prime; &times; 4.75&Prime;) + 28-Page Guidebook &bull; Matte Royal Purple &amp; Antique Gold Foil</div>
     </div>
     <div class="top-actions">
       <button class="pill-btn gold" id="btn-toggle-lid" type="button">📦 Open Box ("LOOK DEEPER.")</button>
-      <button class="pill-btn" id="btn-toggle-cards" type="button">🃏 Fan 3 Real Cards</button>
-      <button class="pill-btn" id="btn-toggle-book" type="button">📖 Lift Real Guidebook</button>
+      <button class="pill-btn" id="btn-toggle-cards" type="button">🃏 Fan 3 Preview Cards</button>
+      <button class="pill-btn" id="btn-toggle-book" type="button">📖 Lift Guidebook</button>
       <button class="pill-btn" id="btn-presentation" type="button">📸 Presentation Sheet</button>
       <button class="pill-btn" id="btn-dieline" type="button">📐 QPMN Dieline</button>
     </div>
@@ -347,12 +360,13 @@
     <div class="dock-row">
       <button class="cam-chip active" data-cam="hero" type="button">Hero 3/4</button>
       <button class="cam-chip" data-cam="front" type="button">Front Cover</button>
-      <button class="cam-chip" data-cam="back" type="button">Back Cover (Real Cards)</button>
+      <button class="cam-chip" data-cam="back" type="button">Back Cover (3 Preview Cards)</button>
       <button class="cam-chip" data-cam="spine" type="button">Gold-Foil Spine</button>
       <button class="cam-chip" data-cam="open" type="button">Open Tray &amp; Inside Lid</button>
+      <div class="dock-divider"></div>
       <button class="cam-chip" id="btn-spin" type="button">⟳ Auto-Rotate: ON</button>
     </div>
-    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; 100% real deck artwork (Six of Guns, I The Hypnotist, Knight of Potions, X Vortex of Destiny + Real Guidebook)</div>
+    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; Click any fanned preview card to flip front &harr; back</div>
   </footer>
 
   <!-- Modal for Presentation Sheet & Dieline -->
@@ -379,94 +393,284 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+    const V = '?v=20261229d';
+
+    // =========================================================================
+    // 1. RENDERER, SCENE & CUSTOM LUXURY STUDIO SOFTBOX HDRI ENVIRONMENT
+    // =========================================================================
     const wrap = document.getElementById('canvas-wrap');
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x090611, 0.0175);
 
-    // Luxury Studio PMREM Environment so antique gold foil catches authentic metallic highlights
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.85;
+    function buildLuxuryStudioEnvironment() {
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x0e0819);
 
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-    const aspectScale = () => Math.max(1, 1.35 / Math.max(0.55, window.innerWidth / Math.max(1, window.innerHeight)));
-    camera.position.set(5.4 * aspectScale(), 4.5 * aspectScale(), 9.8 * aspectScale());
+      const addSoftbox = (w, h, color, intensity, pos, lookAt = [0, 0, 0]) => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(color).multiplyScalar(intensity),
+          side: THREE.DoubleSide,
+        });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+        mesh.position.set(...pos);
+        mesh.lookAt(...lookAt);
+        envScene.add(mesh);
+      };
+
+      addSoftbox(14, 14, 0xfff3d8, 2.4, [0, 12, 1]);
+      addSoftbox(4.5, 13, 0xffffff, 2.8, [9, 4, 8]);
+      addSoftbox(5, 9, 0xffe0a3, 1.5, [-8, 3, 7]);
+      addSoftbox(7, 12, 0xa864ff, 2.3, [-10, 5, -7]);
+      addSoftbox(6, 11, 0xffd07a, 2.0, [9, 6, -8]);
+      addSoftbox(16, 16, 0x3b2256, 0.9, [0, -8, 0]);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const rt = pmrem.fromScene(envScene, 0.032);
+      pmrem.dispose();
+      return rt.texture;
+    }
+
+    scene.environment = buildLuxuryStudioEnvironment();
+    scene.environmentIntensity = 0.96;
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 120);
+    const aspectScale = () => Math.max(1, 1.32 / Math.max(0.56, window.innerWidth / Math.max(1, window.innerHeight)));
+    camera.position.set(5.3 * aspectScale(), 4.35 * aspectScale(), 9.7 * aspectScale());
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.minDistance = 4.2;
+    controls.dampingFactor = 0.065;
+    controls.minDistance = 4.0;
     controls.maxDistance = 24.0;
-    controls.maxPolarAngle = Math.PI * 0.86;
-    controls.target.set(0, 2.65, 0);
+    controls.maxPolarAngle = Math.PI * 0.85;
+    controls.target.set(0, 2.68, 0);
 
-    // Studio 3-point key / gold rim / soft purple fill lighting
-    const hemi = new THREE.HemisphereLight(0xfff5e4, 0x24133a, 0.78);
+    // Multi-Point Studio Lighting
+    const hemi = new THREE.HemisphereLight(0xfff5e4, 0x221036, 0.82);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4df, 2.0);
-    keyLight.position.set(6.0, 11.5, 7.5);
+    const keyLight = new THREE.DirectionalLight(0xfff5e2, 2.15);
+    keyLight.position.set(5.8, 12.0, 8.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 28;
-    keyLight.shadow.camera.left = -9;
-    keyLight.shadow.camera.right = 9;
-    keyLight.shadow.camera.top = 9;
-    keyLight.shadow.camera.bottom = -9;
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.045;
-    keyLight.shadow.radius = 4;
+    keyLight.shadow.camera.far = 30;
+    keyLight.shadow.camera.left = -9.5;
+    keyLight.shadow.camera.right = 9.5;
+    keyLight.shadow.camera.top = 9.5;
+    keyLight.shadow.camera.bottom = -9.5;
+    keyLight.shadow.bias = -0.00045;
+    keyLight.shadow.normalBias = 0.04;
+    keyLight.shadow.radius = 3.5;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffd78a, 1.15);
-    rimLight.position.set(-7.0, 6.0, -5.5);
-    scene.add(rimLight);
+    const goldRimLight = new THREE.DirectionalLight(0xffd682, 1.35);
+    goldRimLight.position.set(-7.5, 6.2, -5.8);
+    scene.add(goldRimLight);
 
-    const fillLight = new THREE.PointLight(0x9a5cff, 1.35, 22);
-    fillLight.position.set(-3.5, 3.0, 5.5);
-    scene.add(fillLight);
+    const frontFillLight = new THREE.DirectionalLight(0xf6eeff, 0.58);
+    frontFillLight.position.set(0.0, 3.8, 10.5);
+    scene.add(frontFillLight);
 
-    // Soft studio pedestal shadow receiver (generous 8.2" radius so open box + lid + book rest well inside)
-    const floorGeo = new THREE.CircleGeometry(16, 64);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.34 });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
+    const purpleGlowLight = new THREE.PointLight(0x9b5bff, 0.92, 24, 1.5);
+    purpleGlowLight.position.set(-5.2, 4.6, 5.2);
+    scene.add(purpleGlowLight);
+
+    const warmAccentLight = new THREE.PointLight(0xffcf77, 1.05, 18, 1.8);
+    warmAccentLight.position.set(4.5, 3.8, 4.0);
+    scene.add(warmAccentLight);
+
+    // =========================================================================
+    // 2. PROCEDURAL MICRO-SURFACE TEXTURES
+    // =========================================================================
+    function createLinenBumpTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 3) {
+        ctx.fillStyle = y % 6 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.07)';
+        ctx.fillRect(0, y, 256, 1);
+      }
+      for (let x = 0; x < 256; x += 3) {
+        ctx.fillStyle = x % 6 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+        ctx.fillRect(x, 0, 1, 256);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 10);
+      return tex;
+    }
+
+    function createStackedPagesTexture(isGold = false) {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = isGold ? '#d9bc7a' : '#efe7d6';
+      ctx.fillRect(0, 0, 128, 256);
+      for (let x = 0; x < 128; x += 2) {
+        const v = (x % 4 === 0) ? 0.14 : 0.05;
+        ctx.fillStyle = isGold ? `rgba(75,52,14,${v})` : `rgba(110,95,70,${v})`;
+        ctx.fillRect(x, 0, 1, 256);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createPedestalTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(512, 512, 40, 512, 512, 512);
+      g.addColorStop(0.0, '#221536');
+      g.addColorStop(0.45, '#130c1f');
+      g.addColorStop(0.82, '#0c0815');
+      g.addColorStop(1.0, '#090611');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      ctx.strokeStyle = 'rgba(201, 166, 100, 0.14)';
+      ctx.lineWidth = 2;
+      [220, 320, 440, 488].forEach((r) => {
+        ctx.beginPath();
+        ctx.arc(512, 512, r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.strokeStyle = 'rgba(201, 166, 100, 0.09)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(512 + Math.cos(a) * 440, 512 + Math.sin(a) * 440);
+        ctx.lineTo(512 + Math.cos(a) * 488, 512 + Math.sin(a) * 488);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createDustMoteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255, 240, 198, 1)');
+      g.addColorStop(0.35, 'rgba(232, 190, 114, 0.55)');
+      g.addColorStop(1, 'rgba(180, 120, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const linenBumpTex = createLinenBumpTexture();
+    const giltEdgeTex = createStackedPagesTexture(true);
+    const paperEdgeTex = createStackedPagesTexture(false);
+    const pedestalTex = createPedestalTexture();
+
+    // =========================================================================
+    // 3. LUXURY OBSIDIAN & ANTIQUE-GOLD BEVELED STUDIO PEDESTAL + MOTES
+    // =========================================================================
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(18, 72),
+      new THREE.ShadowMaterial({ opacity: 0.36 })
+    );
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.01;
+    floor.position.y = 0.002;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const stageMat = new THREE.MeshStandardMaterial({
-      color: 0x120c1c,
-      roughness: 0.78,
+    const stageTopMat = new THREE.MeshPhysicalMaterial({
+      map: pedestalTex,
+      roughness: 0.48,
       metalness: 0.14,
+      clearcoat: 0.38,
+      clearcoatRoughness: 0.30,
+      envMapIntensity: 0.48,
     });
-    const stageDisc = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.6, 0.16, 80), stageMat);
-    stageDisc.position.y = -0.09;
+    const stageRimMat = new THREE.MeshPhysicalMaterial({
+      color: 0x100a1a,
+      roughness: 0.45,
+      metalness: 0.3,
+      clearcoat: 0.5,
+    });
+    const goldInlayMat = new THREE.MeshPhysicalMaterial({
+      color: 0xd9b66f,
+      metalness: 0.94,
+      roughness: 0.22,
+      clearcoat: 0.55,
+      iridescence: 0.14,
+    });
+
+    const stageDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(8.35, 8.75, 0.22, 96),
+      [stageRimMat, stageTopMat, stageRimMat]
+    );
+    stageDisc.position.y = -0.11;
     stageDisc.receiveShadow = true;
     scene.add(stageDisc);
 
-    const goldRingMat = new THREE.MeshStandardMaterial({
-      color: 0xc5a467,
-      metalness: 0.88,
-      roughness: 0.28,
-    });
-    const stageRing = new THREE.Mesh(new THREE.TorusGeometry(8.22, 0.024, 16, 112), goldRingMat);
-    stageRing.rotation.x = Math.PI / 2;
-    stageRing.position.y = -0.01;
-    scene.add(stageRing);
+    const stageBaseTier = new THREE.Mesh(
+      new THREE.CylinderGeometry(8.95, 9.25, 0.14, 96),
+      stageRimMat
+    );
+    stageBaseTier.position.y = -0.28;
+    scene.add(stageBaseTier);
 
-    // Texture Loader with crisp anisotropy
+    const outerGoldRing = new THREE.Mesh(new THREE.TorusGeometry(8.36, 0.028, 16, 128), goldInlayMat);
+    outerGoldRing.rotation.x = Math.PI / 2;
+    outerGoldRing.position.y = 0.004;
+    scene.add(outerGoldRing);
+
+    const innerGoldRing = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.014, 12, 96), goldInlayMat);
+    innerGoldRing.rotation.x = Math.PI / 2;
+    innerGoldRing.position.y = 0.003;
+    scene.add(innerGoldRing);
+
+    const MOTE_COUNT = 120;
+    const moteGeo = new THREE.BufferGeometry();
+    const motePos = new Float32Array(MOTE_COUNT * 3);
+    const moteSeed = new Float32Array(MOTE_COUNT);
+    for (let i = 0; i < MOTE_COUNT; i++) {
+      const r = 3.2 + Math.random() * 8.5;
+      const a = Math.random() * Math.PI * 2;
+      motePos[i * 3] = Math.cos(a) * r;
+      motePos[i * 3 + 1] = 0.6 + Math.random() * 7.8;
+      motePos[i * 3 + 2] = Math.sin(a) * r;
+      moteSeed[i] = Math.random() * 100;
+    }
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({
+      map: createDustMoteTexture(),
+      size: 0.13,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const motes = new THREE.Points(moteGeo, moteMat);
+    scene.add(motes);
+
+    // =========================================================================
+    // 4. PACKAGING & 3-CARD PREVIEW TEXTURES ONLY (ZERO FULL-DECK OR INTERIOR BOOK PAGES)
+    // =========================================================================
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const manager = new THREE.LoadingManager(() => {
       const el = document.getElementById('loader');
@@ -480,7 +684,6 @@
       return t;
     }
 
-    const V = '?v=20261228c';
     const tFront = loadTex('./assets/front_panel.jpg' + V);
     const tFrontMet = loadTex('./assets/front_metalness.jpg' + V, false);
     const tFrontRough = loadTex('./assets/front_roughness.jpg' + V, false);
@@ -496,7 +699,6 @@
     const tInside = loadTex('./assets/inside_lid_panel.jpg' + V);
     const tInsideMet = loadTex('./assets/inside_lid_metalness.jpg' + V, false);
     const tInsideRough = loadTex('./assets/inside_lid_roughness.jpg' + V, false);
-    // Rotate inside lid UVs 180° so "LOOK DEEPER." reads 100% right-side up when lid flips open behind the tray
     for (const tex of [tInside, tInsideMet, tInsideRough]) {
       tex.center.set(0.5, 0.5);
       tex.rotation = Math.PI;
@@ -509,65 +711,126 @@
     const tCardKnightPotions = loadTex('./assets/card_knight_of_potions.jpg' + V);
     const tCardBack = loadTex('./assets/card_back_real.jpg' + V);
 
-    // Shared luxury materials
-    const mattePurpleMat = new THREE.MeshStandardMaterial({
-      color: 0x2a1444,
+    // Physically Based Luxury Materials
+    const mattePurpleMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2a1445,
       roughness: 0.72,
-      metalness: 0.06,
+      metalness: 0.05,
+      bumpMap: linenBumpTex,
+      bumpScale: 0.004,
+      sheen: 0.25,
+      sheenRoughness: 0.75,
+      sheenColor: new THREE.Color(0x6f3da8),
     });
-    const deepPurpleVelvetMat = new THREE.MeshStandardMaterial({
-      color: 0x220f38,
+    const deepPurpleVelvetMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1e0d33,
+      roughness: 0.92,
+      metalness: 0.02,
+      sheen: 0.92,
+      sheenRoughness: 0.58,
+      sheenColor: new THREE.Color(0x914fd6),
+    });
+    const brushedGoldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xd8b46c,
+      metalness: 0.92,
+      roughness: 0.24,
+      clearcoat: 0.52,
+      clearcoatRoughness: 0.2,
+      iridescence: 0.12,
+    });
+    const giltDeckEdgeMat = new THREE.MeshPhysicalMaterial({
+      map: giltEdgeTex,
+      color: 0xebd093,
+      metalness: 0.78,
+      roughness: 0.30,
+      clearcoat: 0.35,
+    });
+    const creamPagesEdgeMat = new THREE.MeshStandardMaterial({
+      map: paperEdgeTex,
+      color: 0xf7f1e3,
       roughness: 0.88,
-      metalness: 0.04,
-    });
-    const brushedGoldMat = new THREE.MeshStandardMaterial({
-      color: 0xd4b06a,
-      metalness: 0.86,
-      roughness: 0.28,
-    });
-    const giltEdgeMat = new THREE.MeshStandardMaterial({
-      color: 0xe2c78b,
-      metalness: 0.65,
-      roughness: 0.36,
-    });
-    const creamPagesMat = new THREE.MeshStandardMaterial({
-      color: 0xf4eee0,
-      roughness: 0.85,
       metalness: 0.02,
     });
 
+    // Rounded-Corner Luxury Tarot Card Geometry Helper
+    function createRoundedCardGroup(w, h, radius, thickness, frontMat, backMat, edgeMat) {
+      const group = new THREE.Group();
+      const shape = new THREE.Shape();
+      const hw = w / 2, hh = h / 2, r = radius;
+      shape.moveTo(-hw + r, -hh);
+      shape.lineTo(hw - r, -hh);
+      shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+      shape.lineTo(hw, hh - r);
+      shape.quadraticCurveTo(hw, hh, hw - r, hh);
+      shape.lineTo(-hw + r, hh);
+      shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+      shape.lineTo(-hw, -hh + r);
+      shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+
+      const coreGeo = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness,
+        bevelEnabled: true,
+        bevelThickness: 0.004,
+        bevelSize: 0.004,
+        bevelSegments: 2,
+        curveSegments: 10,
+      });
+      coreGeo.center();
+      const coreMesh = new THREE.Mesh(coreGeo, edgeMat);
+      coreMesh.castShadow = true;
+      coreMesh.receiveShadow = true;
+      group.add(coreMesh);
+
+      const faceGeo = new THREE.ShapeGeometry(shape, 10);
+      const pos = faceGeo.attributes.position;
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        uv[i * 2] = (pos.getX(i) + hw) / w;
+        uv[i * 2 + 1] = (pos.getY(i) + hh) / h;
+      }
+      faceGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+
+      const frontMesh = new THREE.Mesh(faceGeo, frontMat);
+      frontMesh.position.z = thickness / 2 + 0.0055;
+      frontMesh.receiveShadow = true;
+      group.add(frontMesh);
+
+      const backMesh = new THREE.Mesh(faceGeo, backMat);
+      backMesh.rotation.y = Math.PI;
+      backMesh.position.z = -(thickness / 2 + 0.0055);
+      backMesh.receiveShadow = true;
+      group.add(backMesh);
+
+      return { group, frontMesh, backMesh, coreMesh };
+    }
+
     // =========================================================================
-    // MASTER PACKAGING ASSEMBLY (EXACT QPMN PROPORTIONS — 1 unit = 1 inch!)
-    // Standing upright by default when closed, smoothly settles flat when open!
+    // 5. MASTER PACKAGING ASSEMBLY (EXACT QPMN PROPORTIONS — 1 unit = 1 inch)
     // =========================================================================
     const rootAssembly = new THREE.Group();
     scene.add(rootAssembly);
 
-    // Exact dimensions in inches (scaled for comfortable viewport framing):
-    // Outer Lid: 3.30" W x 5.30" H x 1.50" D
-    // Base Tray: 3.15" W x 5.15" H x 1.48" D (recessed gold collar rises 0.25" inside)
-    // Cards: 2.75" W x 4.75" H x 1.05" deck stack
     const LW = 3.30, LH = 5.30, LD = 1.52, WT = 0.09;
     const BW = 3.12, BH = 5.12, BD = 1.42;
 
-    // Orient box upright standing like a luxury collector box, OR tilt smoothly flat-ish on open
     const boxPivot = new THREE.Group();
     boxPivot.position.set(0, 2.70, 0);
     rootAssembly.add(boxPivot);
 
-    // -------------------------------------------------------------------------
-    // 1. BASE TRAY GROUP (Holds Back Cover + Gold Neck Shoulder + Satin Ribbon + Real Deck + Real Book)
-    // -------------------------------------------------------------------------
+    // 5A. BASE TRAY
     const baseGroup = new THREE.Group();
     boxPivot.add(baseGroup);
 
-    // Base floor slab (outer bottom face = BACK COVER with the 3 REAL pixel-exact cards!)
-    const backFaceMat = new THREE.MeshStandardMaterial({
+    const backFaceMat = new THREE.MeshPhysicalMaterial({
       map: tBack,
       metalnessMap: tBackMet,
       roughnessMap: tBackRough,
-      metalness: 0.9,
-      roughness: 0.88,
+      metalness: 0.92,
+      roughness: 0.84,
+      clearcoat: 0.32,
+      clearcoatRoughness: 0.28,
+      bumpMap: linenBumpTex,
+      bumpScale: 0.003,
     });
     const baseFloor = new THREE.Mesh(
       new THREE.BoxGeometry(BW, BH, WT),
@@ -578,7 +841,6 @@
     baseFloor.receiveShadow = true;
     baseGroup.add(baseFloor);
 
-    // Outer lower purple skirt of Base Tray + upper Brushed Gold Neck Collar!
     const skirtD = BD * 0.68;
     const collarD = BD * 0.34;
     function addWallPair(parent, w, h, d, x, y, z, mat) {
@@ -590,14 +852,12 @@
       return m;
     }
 
-    // Lower matte purple walls of base tray
     const zSkirt = -BD / 2 + skirtD / 2;
     addWallPair(baseGroup, WT, BH, skirtD, -BW / 2 + WT / 2, 0, zSkirt, mattePurpleMat);
     addWallPair(baseGroup, WT, BH, skirtD, BW / 2 - WT / 2, 0, zSkirt, mattePurpleMat);
     addWallPair(baseGroup, BW - WT * 2, WT, skirtD, 0, BH / 2 - WT / 2, zSkirt, mattePurpleMat);
     addWallPair(baseGroup, BW - WT * 2, WT, skirtD, 0, -BH / 2 + WT / 2, zSkirt, mattePurpleMat);
 
-    // Upper luxury brushed antique gold neck rim (flush mitered 4-corner join, zero notches!)
     const zCollar = -BD / 2 + skirtD + collarD / 2 - 0.02;
     const cInset = 0.025;
     const cThick = WT * 0.86;
@@ -608,31 +868,33 @@
     addWallPair(baseGroup, cOuterW - cThick * 2, cThick, collarD, 0, cOuterH / 2 - cThick / 2, zCollar, brushedGoldMat);
     addWallPair(baseGroup, cOuterW - cThick * 2, cThick, collarD, 0, -cOuterH / 2 + cThick / 2, zCollar, brushedGoldMat);
 
-    // Satin Gold Pull Ribbon Tab at bottom center of Base Tray
-    const ribbonGeo = new THREE.BoxGeometry(0.42, 0.24, 0.05);
-    const ribbon = new THREE.Mesh(ribbonGeo, brushedGoldMat);
+    const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.24, 0.05), brushedGoldMat);
     ribbon.position.set(0, -BH / 2 - 0.09, -BD / 2 + skirtD * 0.62);
     ribbon.castShadow = true;
     baseGroup.add(ribbon);
 
-    // -------------------------------------------------------------------------
-    // 2. REAL 78-CARD TAROT DECK STACK (Sitting cleanly inside Base Tray!)
-    // -------------------------------------------------------------------------
+    // 5B. 78-CARD DECK STACK INSIDE TRAY (Top Card: X Vortex of Destiny)
     const deckGroup = new THREE.Group();
     const deckW = 2.75, deckH = 4.75, deckD = 0.92;
-    const topCardMat = new THREE.MeshStandardMaterial({
+    const topCardMat = new THREE.MeshPhysicalMaterial({
       map: tCardVortex,
-      roughness: 0.42,
-      metalness: 0.14,
+      roughness: 0.40,
+      metalness: 0.06,
+      clearcoat: 0.22,
+      clearcoatRoughness: 0.34,
+      bumpMap: linenBumpTex,
+      bumpScale: 0.003,
     });
-    const backCardMat = new THREE.MeshStandardMaterial({
+    const backCardMat = new THREE.MeshPhysicalMaterial({
       map: tCardBack,
-      roughness: 0.42,
-      metalness: 0.14,
+      roughness: 0.40,
+      metalness: 0.06,
+      clearcoat: 0.22,
+      clearcoatRoughness: 0.34,
     });
     const deckMesh = new THREE.Mesh(
       new THREE.BoxGeometry(deckW, deckH, deckD),
-      [giltEdgeMat, giltEdgeMat, giltEdgeMat, giltEdgeMat, topCardMat, backCardMat]
+      [giltDeckEdgeMat, giltDeckEdgeMat, giltDeckEdgeMat, giltDeckEdgeMat, topCardMat, backCardMat]
     );
     deckMesh.castShadow = true;
     deckMesh.receiveShadow = true;
@@ -640,62 +902,66 @@
     deckGroup.position.set(0, 0, -BD / 2 + WT + deckD / 2 + 0.02);
     baseGroup.add(deckGroup);
 
-    // -------------------------------------------------------------------------
-    // 3. REAL 28-PAGE HYPNOGODDESS® TAROT GUIDEBOOK (Rests neatly atop the deck, lifts smoothly!)
-    // -------------------------------------------------------------------------
+    // 5C. CLOSED PHYSICAL GUIDEBOOK (Cover Only — Interior Pages Kept Private Offline)
     const bookGroup = new THREE.Group();
     const bookW = 2.75, bookH = 4.75, bookD = 0.22;
-    const bookCoverMat = new THREE.MeshStandardMaterial({
+    const bookCoverMat = new THREE.MeshPhysicalMaterial({
       map: tBookCover,
-      roughness: 0.62,
-      metalness: 0.06,
+      roughness: 0.72,
+      metalness: 0.02,
+      clearcoat: 0.14,
+      envMapIntensity: 0.36,
     });
     const bookBackMat = new THREE.MeshStandardMaterial({
       color: 0xf7f2e7,
-      roughness: 0.78,
+      roughness: 0.80,
       metalness: 0.02,
     });
     const bookMesh = new THREE.Mesh(
       new THREE.BoxGeometry(bookW, bookH, bookD),
-      [creamPagesMat, brushedGoldMat, creamPagesMat, creamPagesMat, bookCoverMat, bookBackMat]
+      [creamPagesEdgeMat, brushedGoldMat, creamPagesEdgeMat, creamPagesEdgeMat, bookCoverMat, bookBackMat]
     );
     bookMesh.castShadow = true;
     bookMesh.receiveShadow = true;
     bookGroup.add(bookMesh);
-    // Rests neatly atop deck inside tray when closed, glides smoothly alongside/up when opened!
     const bookRestZ = -BD / 2 + WT + deckD + bookD / 2 + 0.05;
     bookGroup.position.set(0, 0, bookRestZ);
     baseGroup.add(bookGroup);
 
-    // -------------------------------------------------------------------------
-    // 4. TELESCOPING LIFT-OFF LID GROUP (Front Royal Sash + Gold Foil Spine + Inside "LOOK DEEPER.")
-    // -------------------------------------------------------------------------
+    // 5D. TELESCOPING LIFT-OFF LID GROUP
     const lidGroup = new THREE.Group();
     boxPivot.add(lidGroup);
 
-    const frontFaceMat = new THREE.MeshStandardMaterial({
+    const frontFaceMat = new THREE.MeshPhysicalMaterial({
       map: tFront,
       metalnessMap: tFrontMet,
       roughnessMap: tFrontRough,
-      metalness: 0.92,
-      roughness: 0.85,
+      metalness: 0.94,
+      roughness: 0.82,
+      clearcoat: 0.36,
+      clearcoatRoughness: 0.24,
+      bumpMap: linenBumpTex,
+      bumpScale: 0.003,
     });
-    const insideLidMat = new THREE.MeshStandardMaterial({
+    const insideLidMat = new THREE.MeshPhysicalMaterial({
       map: tInside,
       metalnessMap: tInsideMet,
       roughnessMap: tInsideRough,
-      metalness: 0.82,
-      roughness: 0.84,
+      metalness: 0.86,
+      roughness: 0.82,
+      clearcoat: 0.28,
+      clearcoatRoughness: 0.3,
     });
-    const spineFaceMat = new THREE.MeshStandardMaterial({
+    const spineFaceMat = new THREE.MeshPhysicalMaterial({
       map: tSpine,
       metalnessMap: tSpineMet,
       roughnessMap: tSpineRough,
-      metalness: 0.9,
-      roughness: 0.84,
+      metalness: 0.94,
+      roughness: 0.82,
+      clearcoat: 0.34,
+      clearcoatRoughness: 0.25,
     });
 
-    // Lid Top Slab (outer = Front Royal Sash, inner = "LOOK DEEPER." concentric gold swirls!)
     const lidFace = new THREE.Mesh(
       new THREE.BoxGeometry(LW, LH, WT),
       [mattePurpleMat, mattePurpleMat, mattePurpleMat, mattePurpleMat, frontFaceMat, insideLidMat]
@@ -705,7 +971,6 @@
     lidFace.receiveShadow = true;
     lidGroup.add(lidFace);
 
-    // Lid Left Wall = GOLD FOIL SPINE ("HYPNOGODDESS TAROT" + Blunts/Guns/Potions/Bags)
     const lidSpine = new THREE.Mesh(
       new THREE.BoxGeometry(WT, LH, LD - WT),
       [deepPurpleVelvetMat, spineFaceMat, mattePurpleMat, mattePurpleMat, mattePurpleMat, mattePurpleMat]
@@ -715,46 +980,61 @@
     lidSpine.receiveShadow = true;
     lidGroup.add(lidSpine);
 
-    // Lid Right, Top, Bottom walls (Matte Royal Purple with subtle gold hairline trim)
     addWallPair(lidGroup, WT, LH, LD - WT, LW / 2 - WT / 2, 0, -WT / 2, mattePurpleMat);
     addWallPair(lidGroup, LW - WT * 2, WT, LD - WT, 0, LH / 2 - WT / 2, -WT / 2, mattePurpleMat);
     addWallPair(lidGroup, LW - WT * 2, WT, LD - WT, 0, -LH / 2 + WT / 2, -WT / 2, mattePurpleMat);
 
-    // -------------------------------------------------------------------------
-    // 5. THREE REAL FLOATING SHOWCASE CARDS (Double-Sided: Real Artwork Front + Real 00_card_back.jpg Back!)
-    // Placed in world-aligned showcase arc cleanly ABOVE & IN FRONT of the tray (mathematically zero collisions!)
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // 6. THREE ROUNDED-CORNER FLOATING PREVIEW CARDS (EXACT BOX-BACK TEASER TRIO)
+    //    Click any fanned card to flip front <-> back in 3D!
+    // =========================================================================
     const fanGroup = new THREE.Group();
     rootAssembly.add(fanGroup);
-    const fanCards = [];
     const showcaseDefs = [
-      { tex: tCardSixGuns, openX: -2.45, openY: 3.45, openZ: 1.55, rotZ: 0.14, rotY: 0.24 },
-      { tex: tCardHypnotist, openX: 0.0, openY: 3.80, openZ: 1.85, rotZ: 0.0, rotY: 0.0 },
-      { tex: tCardKnightPotions, openX: 2.45, openY: 3.45, openZ: 1.55, rotZ: -0.14, rotY: -0.24 },
+      { tex: tCardSixGuns,       openX: -2.45, openY: 3.55, openZ: 1.55, rotZ: 0.13,  rotY: 0.24 },
+      { tex: tCardHypnotist,     openX:  0.00, openY: 3.88, openZ: 1.85, rotZ: 0.00,  rotY: 0.00 },
+      { tex: tCardKnightPotions, openX:  2.45, openY: 3.55, openZ: 1.55, rotZ: -0.13, rotY: -0.24 },
     ];
-    for (const def of showcaseDefs) {
-      const fMat = new THREE.MeshStandardMaterial({ map: def.tex, roughness: 0.36, metalness: 0.14 });
-      const bMat = new THREE.MeshStandardMaterial({ map: tCardBack, roughness: 0.38, metalness: 0.14 });
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.95, 3.37, 0.024),
-        [giltEdgeMat, giltEdgeMat, giltEdgeMat, giltEdgeMat, fMat, bMat]
-      );
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.visible = false;
-      fanGroup.add(mesh);
-      fanCards.push({ mesh, def });
-    }
+    const fanCards = showcaseDefs.map((def, idx) => {
+      const fMat = new THREE.MeshPhysicalMaterial({
+        map: def.tex,
+        roughness: 0.44,
+        metalness: 0.04,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.38,
+        bumpMap: linenBumpTex,
+        bumpScale: 0.0028,
+        sheen: 0.10,
+        sheenColor: new THREE.Color(0xffe7b3),
+        envMapIntensity: 0.52,
+      });
+      const bMat = new THREE.MeshPhysicalMaterial({
+        map: tCardBack,
+        roughness: 0.44,
+        metalness: 0.05,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.38,
+        bumpMap: linenBumpTex,
+        bumpScale: 0.0028,
+        envMapIntensity: 0.52,
+      });
+      const built = createRoundedCardGroup(1.98, 3.42, 0.095, 0.024, fMat, bMat, giltDeckEdgeMat);
+      built.group.visible = false;
+      built.frontMesh.userData.fanIdx = idx;
+      built.backMesh.userData.fanIdx = idx;
+      built.coreMesh.userData.fanIdx = idx;
+      fanGroup.add(built.group);
+      return { mesh: built.group, def, flipped: false, tFlip: 0 };
+    });
 
     // =========================================================================
-    // INTERACTIVE STATE & SMOOTH ANIMATION ENGINE
+    // 7. INTERACTIVE CONTROLS & CLICK-TO-FLIP RAYCASTING
     // =========================================================================
     const state = {
       lidOpen: false,
       cardsFanned: false,
       bookLifted: false,
       autoRotate: true,
-      // Interpolated 0..1 animation channels
       tLid: 0,
       tCards: 0,
       tBook: 0,
@@ -769,15 +1049,15 @@
     function syncButtons() {
       btnLid.textContent = state.lidOpen ? '📦 Close Rigid Box' : '📦 Open Box ("LOOK DEEPER.")';
       btnLid.classList.toggle('active', state.lidOpen);
-      btnCards.textContent = state.cardsFanned ? '🃏 Return Cards to Deck' : '🃏 Fan 3 Real Cards';
+      btnCards.textContent = state.cardsFanned ? '🃏 Return Preview Cards' : '🃏 Fan 3 Preview Cards';
       btnCards.classList.toggle('active', state.cardsFanned);
-      btnBook.textContent = state.bookLifted ? '📖 Return Guidebook' : '📖 Lift Real Guidebook';
+      btnBook.textContent = state.bookLifted ? '📖 Return Guidebook' : '📖 Lift Guidebook';
       btnBook.classList.toggle('active', state.bookLifted);
       btnSpin.textContent = state.autoRotate ? '⟳ Auto-Rotate: ON' : '⟳ Auto-Rotate: OFF';
       btnSpin.classList.toggle('active', state.autoRotate);
     }
 
-    function animateCameraTo(pos, target, durMs = 850) {
+    function animateCameraTo(pos, target, durMs = 820) {
       const sc = aspectScale();
       state.camAnim = {
         startPos: camera.position.clone(),
@@ -796,11 +1076,11 @@
     }
 
     const CAM_PRESETS = {
-      hero: { pos: [5.4, 4.5, 9.8], target: [0, 2.65, 0], open: false, cards: false, book: false },
-      front: { pos: [0.0, 2.85, 11.4], target: [0, 2.68, 0], open: false, cards: false, book: false },
-      back: { pos: [0.0, 2.85, -11.4], target: [0, 2.68, 0], open: false, cards: false, book: false },
-      spine: { pos: [-10.4, 2.85, 2.0], target: [0, 2.68, 0], open: false, cards: false, book: false },
-      open: { pos: [3.2, 6.4, 12.6], target: [0.4, 2.15, -0.4], open: true, cards: false, book: false },
+      hero:  { pos: [5.3, 4.35, 9.7],  target: [0, 2.68, 0], open: false, cards: false, book: false },
+      front: { pos: [0.0, 2.85, 11.2], target: [0, 2.68, 0], open: false, cards: false, book: false },
+      back:  { pos: [0.0, 2.85, -11.2],target: [0, 2.68, 0], open: false, cards: false, book: false },
+      spine: { pos: [-10.2, 2.85, 2.0],target: [0, 2.68, 0], open: false, cards: false, book: false },
+      open:  { pos: [3.1, 6.2, 12.4],  target: [0.35, 2.15, -0.35], open: true, cards: false, book: false },
     };
 
     document.querySelectorAll('.cam-chip[data-cam]').forEach((chip) => {
@@ -811,9 +1091,7 @@
         state.lidOpen = p.open;
         state.cardsFanned = p.cards;
         state.bookLifted = p.book;
-        if (chip.dataset.cam === 'back' || chip.dataset.cam === 'front' || chip.dataset.cam === 'spine' || chip.dataset.cam === 'open') {
-          state.autoRotate = false;
-        }
+        if (chip.dataset.cam !== 'hero') state.autoRotate = false;
         syncButtons();
         animateCameraTo(p.pos, p.target);
       });
@@ -825,11 +1103,11 @@
         state.cardsFanned = false;
         state.bookLifted = false;
         setActiveChip('hero');
-        animateCameraTo([5.4, 4.5, 9.8], [0, 2.65, 0]);
+        animateCameraTo([5.3, 4.35, 9.7], [0, 2.68, 0]);
       } else {
         state.autoRotate = false;
         setActiveChip('open');
-        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
+        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
       }
       syncButtons();
     });
@@ -839,10 +1117,11 @@
       if (state.cardsFanned) {
         state.lidOpen = true;
         state.autoRotate = false;
+        rootAssembly.rotation.y = 0;
         setActiveChip('open');
-        animateCameraTo([0.0, 6.0, 14.5], [0.2, 2.55, 0.2]);
+        animateCameraTo([0.0, 5.5, 14.2], [0.0, 2.75, 0.4]);
       } else if (state.lidOpen) {
-        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
+        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
       }
       syncButtons();
     });
@@ -852,10 +1131,11 @@
       if (state.bookLifted) {
         state.lidOpen = true;
         state.autoRotate = false;
+        rootAssembly.rotation.y = 0;
         setActiveChip('open');
-        animateCameraTo([4.6, 5.6, 12.8], [1.6, 2.1, -0.2]);
+        animateCameraTo([4.6, 5.5, 12.6], [1.6, 2.15, -0.2]);
       } else if (state.lidOpen) {
-        animateCameraTo([3.2, 6.4, 12.6], [0.4, 2.15, -0.4]);
+        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
       }
       syncButtons();
     });
@@ -865,7 +1145,6 @@
       syncButtons();
     });
 
-    // Stop auto-rotate the instant user grabs the 3D scene
     controls.addEventListener('start', () => {
       state.camAnim = null;
       if (state.autoRotate) {
@@ -874,7 +1153,35 @@
       }
     });
 
-    // Lightbox Modals for Presentation Sheet & QPMN 300 DPI Dieline
+    // Click any fanned preview card to flip front <-> back
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downPt = null;
+
+    function getFanHit(clientX, clientY) {
+      if (!state.cardsFanned) return -1;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(fanGroup.children, true);
+      return hits.length && hits[0].object.userData.fanIdx !== undefined ? hits[0].object.userData.fanIdx : -1;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => { downPt = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      wrap.classList.toggle('pointer', getFanHit(e.clientX, e.clientY) >= 0);
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!downPt) return;
+      const dist = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+      downPt = null;
+      if (dist > 6) return;
+      const hitIdx = getFanHit(e.clientX, e.clientY);
+      if (hitIdx >= 0) fanCards[hitIdx].flipped = !fanCards[hitIdx].flipped;
+    });
+
+    // Lightbox Modals
     const modalBackdrop = document.getElementById('modal-backdrop');
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
@@ -891,12 +1198,12 @@
 
     document.getElementById('btn-presentation').addEventListener('click', () => {
       openModal(
-        'DESIGN 2 — THE ROYAL SASH (FULL PACKAGING PRESENTATION WITH REAL CARDS & GUIDEBOOK)',
+        'DESIGN 2 — THE ROYAL SASH (FULL PACKAGING PRESENTATION)',
         `
-          <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg?v=20261228c" alt="HypnoGoddess Tarot Design 2 The Royal Sash Presentation" />
+          <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg${V}" alt="HypnoGoddess Tarot Royal Sash Presentation" />
           <div class="spec-grid">
-            <div class="spec-item"><strong>Back Cover Showcase (100% Real Cards)</strong><span>Six of Guns &bull; I The Hypnotist &bull; Knight of Potions (Zero HypnoGoddess card)</span></div>
-            <div class="spec-item"><strong>Open Base Tray Contents</strong><span>78-Card Deck (Top Card: X Vortex of Destiny) + Real 28-Page Instructional &amp; Guidance Book</span></div>
+            <div class="spec-item"><strong>Back Cover Showcase</strong><span>Six of Guns &bull; I The Hypnotist &bull; Knight of Potions</span></div>
+            <div class="spec-item"><strong>Open Base Tray Contents</strong><span>78-Card Deck + 28-Page Instructional &amp; Guidance Book</span></div>
             <div class="spec-item"><strong>Inside Lid Reveal</strong><span>Deep Royal Purple Concentric Hypnotic Swirls + Centered Antique Gold Foil "LOOK DEEPER."</span></div>
             <div class="spec-item"><strong>Finish &amp; Craft</strong><span>Two-Piece Rigid Lift-Off Box &bull; Soft-Touch Matte Lamination &bull; Antique Gold Hot Foil</span></div>
           </div>
@@ -908,7 +1215,7 @@
       openModal(
         'QPMN DYNAMIC RIGID LIFT-OFF BOX DIELINE — 2.75" × 4.75" (78 CARDS + GUIDEBOOK)',
         `
-          <img src="./assets/QPMN_Royal_Sash_Rigid_Box_Dieline_Preview.jpg?v=20261228c" alt="QPMN 300 DPI Rigid Box Dieline" />
+          <img src="./assets/QPMN_Royal_Sash_Rigid_Box_Dieline_Preview.jpg${V}" alt="QPMN 300 DPI Rigid Box Dieline" />
           <div class="spec-grid">
             <div class="spec-item"><strong>Outer Telescoping Lid</strong><span>3.30&Prime; &times; 5.30&Prime; &times; 1.50&Prime; (83.8 &times; 134.6 &times; 38.1 mm) + 0.125&Prime; Bleed</span></div>
             <div class="spec-item"><strong>Base Tray &amp; Gold Collar</strong><span>3.15&Prime; &times; 5.15&Prime; &times; 1.60&Prime; (80.0 &times; 130.8 &times; 40.6 mm) + Satin Gold Pull Ribbon</span></div>
@@ -919,16 +1226,17 @@
       );
     });
 
-    // Smooth easing helper
+    // =========================================================================
+    // 8. ANIMATION LOOP
+    // =========================================================================
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
     let lastTime = performance.now();
+
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      // Smoothly drive lid, book, and card-fan channels
       const speed = 2.4 * dt;
       state.tLid += ((state.lidOpen ? 1 : 0) - state.tLid) * Math.min(1, speed * 2.1);
       state.tCards += ((state.cardsFanned ? 1 : 0) - state.tCards) * Math.min(1, speed * 2.3);
@@ -938,14 +1246,10 @@
       const eCards = ease(THREE.MathUtils.clamp(state.tCards, 0, 1));
       const eBook = ease(THREE.MathUtils.clamp(state.tBook, 0, 1));
 
-      // When box opens, tilt cleanly from upright standing (0) to 100% flat on the pedestal (-PI/2)
-      // Base tray bottom is at local z = -BD/2 (-0.71) -> at y = +0.72 it rests flush ON y=0 (zero floor penetration!)
       boxPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI / 2, eLid);
       boxPivot.position.y = THREE.MathUtils.lerp(LH / 2 + 0.04, BD / 2 + 0.02, eLid);
       boxPivot.position.z = THREE.MathUtils.lerp(0, 0.95, eLid);
 
-      // Lid opens cleanly BEHIND the flat base tray (local +y = world -Z behind tray, local +z = world +Y up)
-      // World X angle = -PI/2 + (-1.92) = -3.49 rad (+160°) -> Inside Lid (-Z) faces straight at camera, upright!
       lidGroup.position.set(
         THREE.MathUtils.lerp(0, -0.35, eLid),
         THREE.MathUtils.lerp(0, 4.35, eLid),
@@ -957,9 +1261,7 @@
         THREE.MathUtils.lerp(0, -0.06, eLid)
       );
 
-      // Guidebook slides cleanly OUTSIDE to the right of the tray on the pedestal (zero tray wall clipping!)
-      // Tray right wall = +1.56; Guidebook centered at x = +3.55 -> left edge = +2.17 (0.61" clear gap!)
-      // When cards are fanned simultaneously, push book smoothly to +4.65 so cards NEVER touch book!
+      // Closed physical guidebook glides beside the tray & lifts cleanly on request (cover only, never opens interior pages)
       const bookSlideSide = Math.max(eLid, eBook);
       const bookTargetX = 3.55 + eCards * 1.15;
       const flatBookZ = -BD / 2 + bookD / 2 + 0.03;
@@ -974,31 +1276,41 @@
         THREE.MathUtils.lerp(0, -0.05 * bookSlideSide, bookSlideSide)
       );
 
-      // Three real showcase cards elevate & fan smoothly ABOVE and IN FRONT of the open tray (zero mesh collisions!)
-      for (const { mesh, def } of fanCards) {
-        mesh.visible = state.tCards > 0.015;
-        if (mesh.visible) {
-          const hover = Math.sin(now * 0.0018 + def.openX) * 0.055 * eCards;
-          mesh.position.set(
-            THREE.MathUtils.lerp(0, def.openX, eCards),
-            THREE.MathUtils.lerp(1.25, def.openY + hover, eCards),
-            THREE.MathUtils.lerp(0.95, def.openZ, eCards)
+      // Three rounded-corner preview cards fan cleanly above the open tray (click any card to flip!)
+      for (const item of fanCards) {
+        item.mesh.visible = state.tCards > 0.015;
+        if (item.mesh.visible) {
+          item.tFlip += ((item.flipped ? 1 : 0) - item.tFlip) * Math.min(1, speed * 3.2);
+          const flipRad = ease(THREE.MathUtils.clamp(item.tFlip, 0, 1)) * Math.PI;
+          const hover = Math.sin(now * 0.0018 + item.def.openX) * 0.05 * eCards;
+          item.mesh.position.set(
+            THREE.MathUtils.lerp(0, item.def.openX, eCards),
+            THREE.MathUtils.lerp(1.25, item.def.openY + hover, eCards),
+            THREE.MathUtils.lerp(0.95, item.def.openZ, eCards)
           );
-          mesh.rotation.set(
+          item.mesh.rotation.set(
             THREE.MathUtils.lerp(-Math.PI / 2, -0.08, eCards),
-            THREE.MathUtils.lerp(0, def.rotY, eCards),
-            THREE.MathUtils.lerp(0, def.rotZ, eCards)
+            THREE.MathUtils.lerp(0, item.def.rotY + flipRad, eCards),
+            THREE.MathUtils.lerp(0, item.def.rotZ, eCards)
           );
-          mesh.scale.setScalar(THREE.MathUtils.lerp(0.55, 1.0, eCards));
+          item.mesh.scale.setScalar(THREE.MathUtils.lerp(0.55, 1.0, eCards));
         }
       }
 
-      // Gentle luxury turntable
+      // Gentle ambient dust mote drift
+      const mp = moteGeo.attributes.position;
+      for (let i = 0; i < MOTE_COUNT; i++) {
+        let y = mp.getY(i) + dt * (0.06 + (moteSeed[i] % 5) * 0.012);
+        if (y > 8.6) y = 0.4;
+        mp.setY(i, y);
+      }
+      mp.needsUpdate = true;
+      motes.rotation.y += dt * 0.035;
+
       if (state.autoRotate) {
-        rootAssembly.rotation.y += 0.24 * dt;
+        rootAssembly.rotation.y += 0.22 * dt;
       }
 
-      // Smooth preset camera transitions
       if (state.camAnim) {
         const u = Math.min(1, (now - state.camAnim.t0) / state.camAnim.dur);
         const k = ease(u);
