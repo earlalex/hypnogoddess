@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
-  <title>HypnoGoddess® Tarot — Design 2: The Royal Sash (Interactive 3D Packaging Showcase)</title>
+  <title>HypnoGoddess® Tarot — Royal Sash 3D Studio, 3 Preview Fan, All 78 Cards &amp; 28-Page Guidebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -57,7 +57,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       pointer-events: none;
       z-index: 20;
     }
@@ -68,30 +68,30 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px 16px;
+      padding: 10px 15px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-      max-width: 460px;
+      max-width: 410px;
     }
     .kicker {
-      font-size: 9.5px;
+      font-size: 9.2px;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.21em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .brand-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(15px, 2vw, 21px);
+      font-size: clamp(14.5px, 1.9vw, 20px);
       font-weight: 600;
       letter-spacing: 0.06em;
       color: #fffaf0;
-      line-height: 1.18;
+      line-height: 1.16;
     }
     .brand-sub {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -101,7 +101,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 7px;
+      gap: 6px;
     }
     .pill-btn {
       appearance: none;
@@ -111,14 +111,14 @@
       -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-size: 11.8px;
+      font-size: 11.4px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 7.5px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 170ms ease;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
       white-space: nowrap;
@@ -147,13 +147,13 @@
       box-shadow: 0 0 18px rgba(201, 166, 100, 0.28);
     }
 
-    /* Bottom Dock Controls */
+    /* Bottom Dock Container */
     .hud-bottom {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(95vw, 940px);
+      width: min(96vw, 980px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -161,13 +161,22 @@
       z-index: 20;
       pointer-events: none;
     }
-    .dock-row {
+    .dock-panel {
       pointer-events: auto;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .dock-panel.visible { display: flex; }
+
+    .dock-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--bg-panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -175,22 +184,88 @@
       border-radius: 15px;
       padding: 7px 10px;
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.56);
+      max-width: 100%;
     }
-    .dock-divider {
-      width: 1px;
-      height: 20px;
-      background: rgba(206, 172, 106, 0.26);
-      margin: 0 2px;
+
+    /* Card Info Readout Strip */
+    .card-info-bar {
+      width: min(100%, 840px);
+      background: rgba(14, 9, 24, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
     }
+    .card-info-text { min-width: 0; flex: 1; }
+    .card-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .card-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #130c1a;
+      background: linear-gradient(135deg, #c9a664, #f2d79c);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-suit-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-hi);
+    }
+    .card-title-line {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fffbf2;
+      line-height: 1.2;
+    }
+    .card-title-trad {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--muted);
+      margin-left: 6px;
+      letter-spacing: 0;
+    }
+    .card-meaning-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14.5px;
+      line-height: 1.32;
+      color: #e4dcee;
+      margin-top: 2px;
+    }
+    .card-info-actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
     .cam-chip {
       appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.04);
       color: #e0d7ea;
       font-family: 'Inter', sans-serif;
-      font-size: 11.5px;
+      font-size: 11.4px;
       font-weight: 600;
-      padding: 6.5px 12px;
+      padding: 6.5px 11px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 150ms ease;
@@ -206,6 +281,54 @@
       border-color: var(--gold-hi);
       color: var(--gold-hi);
     }
+    .cam-chip.primary {
+      background: linear-gradient(135deg, #c69f56, #ecd194);
+      color: #140c1c;
+      border-color: #f7e1ad;
+      font-weight: 700;
+    }
+    .cam-chip.primary:hover {
+      filter: brightness(1.08);
+      color: #0e0814;
+    }
+    .cam-chip:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .dock-select {
+      background-color: rgba(22, 15, 36, 0.94);
+      color: #f5eedf;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 12px 6px 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 235px;
+    }
+    .dock-select:focus {
+      outline: none;
+      border-color: var(--gold-hi);
+    }
+    .dock-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(206, 172, 106, 0.26);
+      margin: 0 2px;
+    }
+    .spread-counter {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-hi);
+      padding: 0 8px;
+      min-width: 142px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
     .hint-bar {
       font-size: 11px;
       color: rgba(222, 213, 234, 0.78);
@@ -214,7 +337,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* Fullscreen Lightbox Modal (Presentation Sheet & QPMN 300 DPI Dieline) */
+    /* Fullscreen Lightbox Modal (Presentation Sheet, Dieline & 280 DPI Guidebook Proof Reader) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -230,7 +353,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-panel {
       width: min(96vw, 1180px);
-      max-height: 92vh;
+      max-height: 94vh;
       background: #100c19;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -247,6 +370,7 @@
       border-bottom: 1px solid var(--border);
       background: #0a0712;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .modal-head h2 {
       font-family: 'Cinzel', Georgia, serif;
@@ -265,9 +389,35 @@
     .modal-body img {
       max-width: 100%;
       height: auto;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid rgba(197, 164, 103, 0.25);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .proof-spread {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 3px;
+      background: #06040a;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+    }
+    .proof-spread img {
+      width: min(44vw, 440px);
+      height: auto;
+      border-radius: 3px;
+      border: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+    .proof-spread.single img { width: min(82vw, 460px); }
+    .proof-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .spec-grid {
       width: 100%;
@@ -322,54 +472,114 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .hud-top { flex-direction: column; align-items: stretch; top: 10px; left: 10px; right: 10px; }
-      .brand-card { padding: 9px 13px; }
+      .brand-card { padding: 9px 12px; }
       .brand-sub { display: none; }
       .top-actions { justify-content: flex-start; gap: 5px; }
-      .pill-btn { padding: 6.5px 10px; font-size: 11px; }
+      .pill-btn { padding: 6px 9.5px; font-size: 10.6px; }
       .hud-bottom { bottom: 10px; }
-      .cam-chip { padding: 6px 9px; font-size: 10.5px; }
+      .card-info-bar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 12px; }
+      .card-meaning-line { font-size: 13px; }
+      .cam-chip { padding: 5.5px 8.5px; font-size: 10.5px; }
+      .dock-select { max-width: 175px; font-size: 10.8px; }
+      .proof-spread { flex-direction: column; }
+      .proof-spread img { width: 84vw; }
     }
   </style>
 </head>
 <body>
   <div id="loader">
     <div class="spinner"></div>
-    <div style="font-family:'Cinzel',serif;letter-spacing:0.18em;font-size:13px;color:#f2d79c;">LOADING HYPNOGODDESS&reg; 3D PACKAGING</div>
+    <div style="font-family:'Cinzel',serif;letter-spacing:0.18em;font-size:13px;color:#f2d79c;">PREPARING HYPNOGODDESS&reg; 3D STUDIO</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#b8aec7;">Royal Sash Box &bull; 3 Preview Fan &bull; All 78 Cards &bull; 28-Page Guidebook</div>
   </div>
 
   <div id="canvas-wrap"></div>
 
   <header class="hud-top">
     <div class="brand-card">
-      <div class="kicker">DESIGN 2 &bull; THE ROYAL SASH &bull; QPMN TWO-PIECE RIGID BOX</div>
+      <div class="kicker">DESIGN 2 &bull; THE ROYAL SASH &bull; 3D COLLECTOR STUDIO</div>
       <div class="brand-title">HYPNOGODDESS&reg; TAROT</div>
-      <div class="brand-sub">78-Card Collector&rsquo;s Deck (2.75&Prime; &times; 4.75&Prime;) + 28-Page Guidebook &bull; Matte Royal Purple &amp; Antique Gold Foil</div>
+      <div class="brand-sub">78 Final Cards (2.75&Prime; &times; 4.75&Prime;) + 28-Page Guidebook &bull; Matte Purple &amp; Antique Gold Foil</div>
     </div>
     <div class="top-actions">
-      <button class="pill-btn gold" id="btn-toggle-lid" type="button">📦 Open Box ("LOOK DEEPER.")</button>
-      <button class="pill-btn" id="btn-toggle-cards" type="button">🃏 Fan 3 Preview Cards</button>
-      <button class="pill-btn" id="btn-toggle-book" type="button">📖 Lift Guidebook</button>
-      <button class="pill-btn" id="btn-presentation" type="button">📸 Presentation Sheet</button>
-      <button class="pill-btn" id="btn-dieline" type="button">📐 QPMN Dieline</button>
+      <button class="pill-btn gold" id="btn-toggle-lid" type="button">📦 Open Box</button>
+      <button class="pill-btn" id="btn-fan-preview" type="button">🃏 3 Preview Cards</button>
+      <button class="pill-btn" id="btn-browse-cards" type="button">🎴 All 78 Cards</button>
+      <button class="pill-btn" id="btn-read-book" type="button">📖 Flip Guidebook</button>
+      <button class="pill-btn" id="btn-presentation" type="button">📸 Presentation</button>
+      <button class="pill-btn" id="btn-dieline" type="button">📐 Dieline</button>
     </div>
   </header>
 
   <footer class="hud-bottom">
-    <div class="dock-row">
-      <button class="cam-chip active" data-cam="hero" type="button">Hero 3/4</button>
-      <button class="cam-chip" data-cam="front" type="button">Front Cover</button>
-      <button class="cam-chip" data-cam="back" type="button">Back Cover (3 Preview Cards)</button>
-      <button class="cam-chip" data-cam="spine" type="button">Gold-Foil Spine</button>
-      <button class="cam-chip" data-cam="open" type="button">Open Tray &amp; Inside Lid</button>
-      <div class="dock-divider"></div>
-      <button class="cam-chip" id="btn-spin" type="button">⟳ Auto-Rotate: ON</button>
+    <!-- MODE 1: PACKAGING STUDIO & 3 PREVIEW CARDS DOCK -->
+    <div class="dock-panel visible" id="dock-packaging">
+      <div class="dock-row">
+        <button class="cam-chip active" data-cam="hero" type="button">Hero 3/4</button>
+        <button class="cam-chip" data-cam="front" type="button">Front Cover</button>
+        <button class="cam-chip" data-cam="back" type="button">Back Cover</button>
+        <button class="cam-chip" data-cam="spine" type="button">Gold-Foil Spine</button>
+        <button class="cam-chip" data-cam="open" type="button">Open Tray &amp; Lid</button>
+        <div class="dock-divider"></div>
+        <button class="cam-chip" id="btn-spin" type="button">⟳ Auto-Rotate: ON</button>
+      </div>
+      <div class="hint-bar">Drag to orbit 360&deg; &bull; Use <strong>3 Preview Cards</strong> for the classic fan, <strong>All 78 Cards</strong> to browse the full deck, or <strong>Flip Guidebook</strong> to read all 28 pages</div>
     </div>
-    <div class="hint-bar">Drag to orbit 360&deg; &bull; Scroll or pinch to zoom &bull; Click any fanned preview card to flip front &harr; back</div>
+
+    <!-- MODE 2: ALL 78 CARDS 3D EXPLORER DOCK -->
+    <div class="dock-panel" id="dock-cards">
+      <div class="card-info-bar">
+        <div class="card-info-text">
+          <div class="card-meta-line">
+            <span class="card-badge" id="card-num-badge">CARD 1 / 78</span>
+            <span class="card-suit-tag" id="card-suit-tag">MAJOR ARCANA &bull; SPIRIT</span>
+          </div>
+          <div class="card-title-line">
+            <span id="card-title-text">0 &mdash; THE SUBCONSCIOUS</span>
+            <span class="card-title-trad" id="card-trad-text">(The Fool)</span>
+          </div>
+          <div class="card-meaning-line" id="card-meaning-text">Loading official guidebook meaning...</div>
+        </div>
+        <div class="card-info-actions">
+          <button class="cam-chip primary" id="btn-open-card-page" type="button">📖 Read p.7</button>
+          <button class="cam-chip" id="btn-flip-card" type="button">↻ Flip Back</button>
+        </div>
+      </div>
+      <div class="dock-row">
+        <button class="cam-chip active" data-suit="all" type="button">All 78</button>
+        <button class="cam-chip" data-suit="major" type="button">Major 22</button>
+        <button class="cam-chip" data-suit="blunts" type="button">Blunts 14</button>
+        <button class="cam-chip" data-suit="potions" type="button">Potions 14</button>
+        <button class="cam-chip" data-suit="guns" type="button">Guns 14</button>
+        <button class="cam-chip" data-suit="bags" type="button">Bags 14</button>
+        <div class="dock-divider"></div>
+        <button class="cam-chip" id="btn-card-prev" type="button">◀ Prev</button>
+        <select class="dock-select" id="select-card" aria-label="Jump to any of the 78 cards"></select>
+        <button class="cam-chip" id="btn-card-next" type="button">Next ▶</button>
+        <button class="cam-chip" id="btn-card-auto" type="button">▶ Auto-Cycle</button>
+      </div>
+      <div class="hint-bar">Click left/right 3D cards or press <strong>&larr;/&rarr;</strong> to cycle all 78 cards &bull; Click center card or press <strong>Space</strong> to flip front &harr; back</div>
+    </div>
+
+    <!-- MODE 3: INTERACTIVE 28-PAGE PRINTED GUIDEBOOK FLIPBOOK DOCK -->
+    <div class="dock-panel" id="dock-book">
+      <div class="dock-row">
+        <button class="cam-chip" id="btn-book-prev" type="button">◀ Prev Page</button>
+        <span class="spread-counter" id="book-spread-label">Front Cover</span>
+        <button class="cam-chip primary" id="btn-book-next" type="button">Next Page ▶</button>
+        <div class="dock-divider"></div>
+        <select class="dock-select" id="select-chapter" aria-label="Jump to guidebook chapter"></select>
+        <button class="cam-chip" id="btn-book-zoom" type="button">🔍 Zoom Closer</button>
+        <button class="cam-chip" id="btn-book-proof" type="button">📄 280 DPI Proof View</button>
+        <button class="cam-chip" id="btn-book-close" type="button">✕ Close Book</button>
+      </div>
+      <div class="hint-bar">Click right/left pages directly in 3D or press <strong>&larr;/&rarr;</strong> to flip printed pages &bull; Exact 2.75&Prime; &times; 4.75&Prime; 28-page print edition (with Dedication &amp; Quotes)</div>
+    </div>
   </footer>
 
-  <!-- Modal for Presentation Sheet & Dieline -->
+  <!-- Fullscreen Modal for Presentation Sheet, QPMN Dieline & 280 DPI Book Proof Reader -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-head">
@@ -394,7 +604,8 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    const V = '?v=20261229e';
+    const VERSION = '20261229f';
+    const V = '?v=' + VERSION;
 
     // =========================================================================
     // 1. RENDERER, SCENE & CUSTOM LUXURY STUDIO SOFTBOX HDRI ENVIRONMENT
@@ -415,7 +626,6 @@
     function buildLuxuryStudioEnvironment() {
       const envScene = new THREE.Scene();
       envScene.background = new THREE.Color(0x0e0819);
-
       const addSoftbox = (w, h, color, intensity, pos, lookAt = [0, 0, 0]) => {
         const mat = new THREE.MeshBasicMaterial({
           color: new THREE.Color(color).multiplyScalar(intensity),
@@ -426,14 +636,12 @@
         mesh.lookAt(...lookAt);
         envScene.add(mesh);
       };
-
       addSoftbox(14, 14, 0xfff3d8, 2.4, [0, 12, 1]);
       addSoftbox(4.5, 13, 0xffffff, 2.8, [9, 4, 8]);
       addSoftbox(5, 9, 0xffe0a3, 1.5, [-8, 3, 7]);
       addSoftbox(7, 12, 0xa864ff, 2.3, [-10, 5, -7]);
       addSoftbox(6, 11, 0xffd07a, 2.0, [9, 6, -8]);
       addSoftbox(16, 16, 0x3b2256, 0.9, [0, -8, 0]);
-
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
       const rt = pmrem.fromScene(envScene, 0.032);
@@ -451,7 +659,7 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
-    controls.minDistance = 4.0;
+    controls.minDistance = 3.2;
     controls.maxDistance = 24.0;
     controls.maxPolarAngle = Math.PI * 0.85;
     controls.target.set(0, 2.68, 0);
@@ -669,47 +877,63 @@
     scene.add(motes);
 
     // =========================================================================
-    // 4. PACKAGING & 3-CARD PREVIEW TEXTURES ONLY (ZERO FULL-DECK OR INTERIOR BOOK PAGES)
+    // 4. TEXTURE LOADER & LAZY CACHE
     // =========================================================================
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const manager = new THREE.LoadingManager(() => {
       const el = document.getElementById('loader');
       if (el) el.classList.add('hidden');
     });
-    const texLoader = new THREE.TextureLoader(manager);
-    function loadTex(url, isColor = true) {
-      const t = texLoader.load(url);
+    const coreLoader = new THREE.TextureLoader(manager);
+    const lazyLoader = new THREE.TextureLoader();
+    const texCache = new Map();
+
+    function loadCoreTex(url, isColor = true) {
+      const t = coreLoader.load(url);
       t.anisotropy = Math.min(16, maxAniso);
       t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       return t;
     }
 
-    const tFront = loadTex('./assets/front_panel.jpg' + V);
-    const tFrontMet = loadTex('./assets/front_metalness.jpg' + V, false);
-    const tFrontRough = loadTex('./assets/front_roughness.jpg' + V, false);
+    function getCachedTex(url) {
+      if (texCache.has(url)) return texCache.get(url);
+      const t = lazyLoader.load(url);
+      t.anisotropy = Math.min(16, maxAniso);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.generateMipmaps = true;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      texCache.set(url, t);
+      return t;
+    }
 
-    const tBack = loadTex('./assets/back_panel.jpg' + V);
-    const tBackMet = loadTex('./assets/back_metalness.jpg' + V, false);
-    const tBackRough = loadTex('./assets/back_roughness.jpg' + V, false);
+    const tFront = loadCoreTex('./assets/front_panel.jpg' + V);
+    const tFrontMet = loadCoreTex('./assets/front_metalness.jpg' + V, false);
+    const tFrontRough = loadCoreTex('./assets/front_roughness.jpg' + V, false);
 
-    const tSpine = loadTex('./assets/spine_panel.jpg' + V);
-    const tSpineMet = loadTex('./assets/spine_metalness.jpg' + V, false);
-    const tSpineRough = loadTex('./assets/spine_roughness.jpg' + V, false);
+    const tBack = loadCoreTex('./assets/back_panel.jpg' + V);
+    const tBackMet = loadCoreTex('./assets/back_metalness.jpg' + V, false);
+    const tBackRough = loadCoreTex('./assets/back_roughness.jpg' + V, false);
 
-    const tInside = loadTex('./assets/inside_lid_panel.jpg' + V);
-    const tInsideMet = loadTex('./assets/inside_lid_metalness.jpg' + V, false);
-    const tInsideRough = loadTex('./assets/inside_lid_roughness.jpg' + V, false);
+    const tSpine = loadCoreTex('./assets/spine_panel.jpg' + V);
+    const tSpineMet = loadCoreTex('./assets/spine_metalness.jpg' + V, false);
+    const tSpineRough = loadCoreTex('./assets/spine_roughness.jpg' + V, false);
+
+    const tInside = loadCoreTex('./assets/inside_lid_panel.jpg' + V);
+    const tInsideMet = loadCoreTex('./assets/inside_lid_metalness.jpg' + V, false);
+    const tInsideRough = loadCoreTex('./assets/inside_lid_roughness.jpg' + V, false);
     for (const tex of [tInside, tInsideMet, tInsideRough]) {
       tex.center.set(0.5, 0.5);
       tex.rotation = Math.PI;
     }
 
-    const tBookCover = loadTex('./assets/guidebook_cover.jpg' + V);
-    const tCardVortex = loadTex('./assets/card_x_vortex_of_destiny.jpg' + V);
-    const tCardSixGuns = loadTex('./assets/card_six_of_guns.jpg' + V);
-    const tCardHypnotist = loadTex('./assets/card_i_the_hypnotist.jpg' + V);
-    const tCardKnightPotions = loadTex('./assets/card_knight_of_potions.jpg' + V);
-    const tCardBack = loadTex('./assets/card_back_real.jpg' + V);
+    const tBookCover = loadCoreTex('./assets/guidebook_cover.jpg' + V);
+    const tBookBackCover = loadCoreTex('./assets/book_pages/back_cover.jpg' + V);
+    const tCardVortex = loadCoreTex('./assets/card_x_vortex_of_destiny.jpg' + V);
+    const tCardSixGuns = loadCoreTex('./assets/card_six_of_guns.jpg' + V);
+    const tCardHypnotist = loadCoreTex('./assets/card_i_the_hypnotist.jpg' + V);
+    const tCardKnightPotions = loadCoreTex('./assets/card_knight_of_potions.jpg' + V);
+    const tCardBack = loadCoreTex('./assets/card_back_real.jpg' + V);
 
     // Physically Based Luxury Materials
     const mattePurpleMat = new THREE.MeshPhysicalMaterial({
@@ -752,7 +976,6 @@
       metalness: 0.02,
     });
 
-    // Rounded-Corner Luxury Tarot Card Geometry Helper
     function createRoundedCardGroup(w, h, radius, thickness, frontMat, backMat, edgeMat) {
       const group = new THREE.Group();
       const shape = new THREE.Shape();
@@ -804,6 +1027,21 @@
       return { group, frontMesh, backMesh, coreMesh };
     }
 
+    function makeCardMat(tex, isBack = false) {
+      return new THREE.MeshPhysicalMaterial({
+        map: tex,
+        roughness: 0.44,
+        metalness: isBack ? 0.05 : 0.04,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.38,
+        bumpMap: linenBumpTex,
+        bumpScale: 0.0028,
+        sheen: isBack ? 0.06 : 0.10,
+        sheenColor: new THREE.Color(0xffe7b3),
+        envMapIntensity: 0.52,
+      });
+    }
+
     // =========================================================================
     // 5. MASTER PACKAGING ASSEMBLY (EXACT QPMN PROPORTIONS — 1 unit = 1 inch)
     // =========================================================================
@@ -817,7 +1055,6 @@
     boxPivot.position.set(0, 2.70, 0);
     rootAssembly.add(boxPivot);
 
-    // 5A. BASE TRAY
     const baseGroup = new THREE.Group();
     boxPivot.add(baseGroup);
 
@@ -873,7 +1110,7 @@
     ribbon.castShadow = true;
     baseGroup.add(ribbon);
 
-    // 5B. 78-CARD DECK STACK INSIDE TRAY (Top Card: X Vortex of Destiny)
+    // 78-Card Deck Stack Inside Tray
     const deckGroup = new THREE.Group();
     const deckW = 2.75, deckH = 4.75, deckD = 0.92;
     const topCardMat = new THREE.MeshPhysicalMaterial({
@@ -902,33 +1139,34 @@
     deckGroup.position.set(0, 0, -BD / 2 + WT + deckD / 2 + 0.02);
     baseGroup.add(deckGroup);
 
-    // 5C. CLOSED PHYSICAL GUIDEBOOK (Cover Only — Interior Pages Kept Private Offline)
-    const bookGroup = new THREE.Group();
-    const bookW = 2.75, bookH = 4.75, bookD = 0.22;
-    const bookCoverMat = new THREE.MeshPhysicalMaterial({
+    // Tray Guidebook (glides beside tray when box opens; hides when 3D Flipbook is active)
+    const trayBookGroup = new THREE.Group();
+    const bookW = 2.75, bookH = 4.75, bookD = 0.20;
+    const trayBookCoverMat = new THREE.MeshPhysicalMaterial({
       map: tBookCover,
       roughness: 0.72,
       metalness: 0.02,
       clearcoat: 0.14,
       envMapIntensity: 0.36,
     });
-    const bookBackMat = new THREE.MeshStandardMaterial({
-      color: 0xf7f2e7,
-      roughness: 0.80,
+    const trayBookBackMat = new THREE.MeshPhysicalMaterial({
+      map: tBookBackCover,
+      roughness: 0.74,
       metalness: 0.02,
+      envMapIntensity: 0.36,
     });
-    const bookMesh = new THREE.Mesh(
+    const trayBookMesh = new THREE.Mesh(
       new THREE.BoxGeometry(bookW, bookH, bookD),
-      [creamPagesEdgeMat, brushedGoldMat, creamPagesEdgeMat, creamPagesEdgeMat, bookCoverMat, bookBackMat]
+      [creamPagesEdgeMat, brushedGoldMat, creamPagesEdgeMat, creamPagesEdgeMat, trayBookCoverMat, trayBookBackMat]
     );
-    bookMesh.castShadow = true;
-    bookMesh.receiveShadow = true;
-    bookGroup.add(bookMesh);
+    trayBookMesh.castShadow = true;
+    trayBookMesh.receiveShadow = true;
+    trayBookGroup.add(trayBookMesh);
     const bookRestZ = -BD / 2 + WT + deckD + bookD / 2 + 0.05;
-    bookGroup.position.set(0, 0, bookRestZ);
-    baseGroup.add(bookGroup);
+    trayBookGroup.position.set(0, 0, bookRestZ);
+    baseGroup.add(trayBookGroup);
 
-    // 5D. TELESCOPING LIFT-OFF LID GROUP
+    // Telescoping Lid
     const lidGroup = new THREE.Group();
     boxPivot.add(lidGroup);
 
@@ -985,40 +1223,17 @@
     addWallPair(lidGroup, LW - WT * 2, WT, LD - WT, 0, -LH / 2 + WT / 2, -WT / 2, mattePurpleMat);
 
     // =========================================================================
-    // 6. THREE ROUNDED-CORNER FLOATING PREVIEW CARDS (EXACT BOX-BACK TEASER TRIO)
-    //    Click any fanned card to flip front <-> back in 3D!
+    // 6. CLASSIC 3-CARD FAN PREVIEW GROUP (SIX OF GUNS, I HYPNOTIST, KNIGHT OF POTIONS)
     // =========================================================================
     const fanGroup = new THREE.Group();
     rootAssembly.add(fanGroup);
-    const showcaseDefs = [
+    const fanDefs = [
       { tex: tCardSixGuns,       openX: -2.45, openY: 3.55, openZ: 1.55, rotZ: 0.13,  rotY: 0.24 },
       { tex: tCardHypnotist,     openX:  0.00, openY: 3.88, openZ: 1.85, rotZ: 0.00,  rotY: 0.00 },
       { tex: tCardKnightPotions, openX:  2.45, openY: 3.55, openZ: 1.55, rotZ: -0.13, rotY: -0.24 },
     ];
-    const fanCards = showcaseDefs.map((def, idx) => {
-      const fMat = new THREE.MeshPhysicalMaterial({
-        map: def.tex,
-        roughness: 0.44,
-        metalness: 0.04,
-        clearcoat: 0.16,
-        clearcoatRoughness: 0.38,
-        bumpMap: linenBumpTex,
-        bumpScale: 0.0028,
-        sheen: 0.10,
-        sheenColor: new THREE.Color(0xffe7b3),
-        envMapIntensity: 0.52,
-      });
-      const bMat = new THREE.MeshPhysicalMaterial({
-        map: tCardBack,
-        roughness: 0.44,
-        metalness: 0.05,
-        clearcoat: 0.16,
-        clearcoatRoughness: 0.38,
-        bumpMap: linenBumpTex,
-        bumpScale: 0.0028,
-        envMapIntensity: 0.52,
-      });
-      const built = createRoundedCardGroup(1.98, 3.42, 0.095, 0.024, fMat, bMat, giltDeckEdgeMat);
+    const fanCards = fanDefs.map((def, idx) => {
+      const built = createRoundedCardGroup(1.98, 3.42, 0.095, 0.024, makeCardMat(def.tex), makeCardMat(tCardBack, true), giltDeckEdgeMat);
       built.group.visible = false;
       built.frontMesh.userData.fanIdx = idx;
       built.backMesh.userData.fanIdx = idx;
@@ -1028,33 +1243,429 @@
     });
 
     // =========================================================================
-    // 7. INTERACTIVE CONTROLS & CLICK-TO-FLIP RAYCASTING
+    // 7. ALL-78-CARD INTERACTIVE 3D CAROUSEL STAGE
     // =========================================================================
+    const carouselGroup = new THREE.Group();
+    carouselGroup.visible = false;
+    scene.add(carouselGroup);
+
+    const carouselSlots = [
+      { id: 'prev', x: -3.05, y: 3.92, z: 2.25, rotY: 0.36, rotZ: 0.05, scale: 0.70 },
+      { id: 'curr', x: 0.00,  y: 4.10, z: 3.15, rotY: 0.00, rotZ: 0.00, scale: 0.88 },
+      { id: 'next', x: 3.05,  y: 3.92, z: 2.25, rotY: -0.36, rotZ: -0.05, scale: 0.70 },
+    ].map((slot) => {
+      const fMat = makeCardMat(tCardVortex);
+      const bMat = makeCardMat(tCardBack, true);
+      const built = createRoundedCardGroup(2.55, 4.41, 0.12, 0.028, fMat, bMat, giltDeckEdgeMat);
+      built.group.userData.cardSlot = slot.id;
+      built.frontMesh.userData.cardSlot = slot.id;
+      built.backMesh.userData.cardSlot = slot.id;
+      built.coreMesh.userData.cardSlot = slot.id;
+      carouselGroup.add(built.group);
+      return { ...slot, ...built, fMat, bMat };
+    });
+
+    // =========================================================================
+    // 8. REAL 28-PAGE PRINTED 3D INTERACTIVE FLIPBOOK ENGINE
+    // =========================================================================
+    const flipbookGroup = new THREE.Group();
+    flipbookGroup.position.set(0, 3.68, 3.15);
+    flipbookGroup.rotation.x = -0.14;
+    flipbookGroup.visible = false;
+    scene.add(flipbookGroup);
+
+    const PAGE_W = 2.75;
+    const PAGE_H = 4.75;
+    const PAGE_SEG_X = 28;
+    const MAX_STACK_D = 0.22;
+
+    function buildCurvedPageGeometry(side) {
+      const geo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, PAGE_SEG_X, 1);
+      const pos = geo.attributes.position;
+      const colors = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i);
+        const u = (px + PAGE_W / 2) / PAGE_W;
+        const xFromSpine = side === 'right' ? u * PAGE_W : -(1 - u) * PAGE_W;
+        const t = side === 'right' ? u : (1 - u);
+        const archZ = Math.sin(t * Math.PI * 0.85) * 0.145 - (1 - Math.pow(t, 0.45)) * 0.04;
+        pos.setX(i, xFromSpine);
+        pos.setZ(i, archZ);
+        const gutter = Math.min(1, 0.72 + 0.28 * Math.pow(t, 0.36));
+        colors[i * 3] = gutter;
+        colors[i * 3 + 1] = gutter * 0.995;
+        colors[i * 3 + 2] = gutter * 0.985;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function makeBookPageMaterial(initialTex) {
+      return new THREE.MeshStandardMaterial({
+        map: initialTex,
+        roughness: 0.88,
+        metalness: 0.0,
+        vertexColors: true,
+        envMapIntensity: 0.22,
+      });
+    }
+
+    const leftPageMat = makeBookPageMaterial(tBookCover);
+    const rightPageMat = makeBookPageMaterial(tBookCover);
+    const closedCoverMat = new THREE.MeshStandardMaterial({ map: tBookCover, roughness: 0.76, metalness: 0.02, envMapIntensity: 0.32 });
+    const closedBackMat = new THREE.MeshStandardMaterial({ map: tBookBackCover, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.32 });
+
+    const openSpreadGroup = new THREE.Group();
+    flipbookGroup.add(openSpreadGroup);
+
+    const leftPageMesh = new THREE.Mesh(buildCurvedPageGeometry('left'), leftPageMat);
+    leftPageMesh.position.z = 0.01;
+    leftPageMesh.userData.bookAction = 'prev';
+    leftPageMesh.receiveShadow = true;
+    openSpreadGroup.add(leftPageMesh);
+
+    const rightPageMesh = new THREE.Mesh(buildCurvedPageGeometry('right'), rightPageMat);
+    rightPageMesh.position.z = 0.01;
+    rightPageMesh.userData.bookAction = 'next';
+    rightPageMesh.receiveShadow = true;
+    openSpreadGroup.add(rightPageMesh);
+
+    const leftBlockMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(PAGE_W + 0.03, PAGE_H + 0.04, 1),
+      [creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, closedCoverMat]
+    );
+    leftBlockMesh.position.set(-PAGE_W / 2 - 0.01, 0, -0.06);
+    leftBlockMesh.castShadow = true;
+    openSpreadGroup.add(leftBlockMesh);
+
+    const rightBlockMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(PAGE_W + 0.03, PAGE_H + 0.04, 1),
+      [creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, creamPagesEdgeMat, closedBackMat]
+    );
+    rightBlockMesh.position.set(PAGE_W / 2 + 0.01, 0, -0.06);
+    rightBlockMesh.castShadow = true;
+    openSpreadGroup.add(rightBlockMesh);
+
+    const spineBridge = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, PAGE_H + 0.06, 18, 1, false, Math.PI * 0.5, Math.PI),
+      new THREE.MeshStandardMaterial({ color: 0xefe7d5, roughness: 0.84, metalness: 0.04 })
+    );
+    spineBridge.position.set(0, 0, -0.07);
+    openSpreadGroup.add(spineBridge);
+
+    // Animated 3D Curling Page-Turn Leaf
+    const turnLeafGroup = new THREE.Group();
+    turnLeafGroup.visible = false;
+    openSpreadGroup.add(turnLeafGroup);
+
+    function createTurnLeafGeo(isBack) {
+      const g = new THREE.PlaneGeometry(PAGE_W, PAGE_H, PAGE_SEG_X, 1);
+      const pos = g.attributes.position;
+      const uv = g.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const px = pos.getX(i);
+        const u = (px + PAGE_W / 2) / PAGE_W;
+        pos.setX(i, u * PAGE_W);
+        if (isBack) uv.setX(i, 1 - u);
+      }
+      g.computeVertexNormals();
+      return g;
+    }
+
+    const turnFrontGeo = createTurnLeafGeo(false);
+    const turnBackGeo = createTurnLeafGeo(true);
+    const turnFrontMat = new THREE.MeshStandardMaterial({ map: tBookCover, roughness: 0.86, metalness: 0.0, side: THREE.FrontSide, envMapIntensity: 0.22 });
+    const turnBackMat = new THREE.MeshStandardMaterial({ map: tBookCover, roughness: 0.86, metalness: 0.0, side: THREE.BackSide, envMapIntensity: 0.22 });
+    turnLeafGroup.add(new THREE.Mesh(turnFrontGeo, turnFrontMat), new THREE.Mesh(turnBackGeo, turnBackMat));
+
+    function updateTurningLeafGeometry(progress) {
+      const angle = progress * Math.PI;
+      const curlAmp = Math.sin(progress * Math.PI) * 0.42;
+      for (const geo of [turnFrontGeo, turnBackGeo]) {
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const col = i % (PAGE_SEG_X + 1);
+          const t = col / PAGE_SEG_X;
+          const localAngle = angle - curlAmp * Math.sin(t * Math.PI * 0.9) * (0.4 + 0.6 * t);
+          const r = t * PAGE_W;
+          const x = Math.cos(localAngle) * r;
+          const archRest = Math.sin(t * Math.PI * 0.85) * 0.145;
+          const z = Math.sin(localAngle) * r + archRest * Math.abs(Math.cos(angle)) + 0.028;
+          pos.setX(i, x);
+          pos.setZ(i, z);
+        }
+        pos.needsUpdate = true;
+        geo.computeVertexNormals();
+      }
+    }
+
+    const closedBookGroup = new THREE.Group();
+    flipbookGroup.add(closedBookGroup);
+    const closedBookMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(PAGE_W, PAGE_H, MAX_STACK_D),
+      [creamPagesEdgeMat, brushedGoldMat, creamPagesEdgeMat, creamPagesEdgeMat, closedCoverMat, closedBackMat]
+    );
+    closedBookMesh.castShadow = true;
+    closedBookMesh.receiveShadow = true;
+    closedBookMesh.userData.bookAction = 'closedClick';
+    closedBookGroup.add(closedBookMesh);
+
+    // =========================================================================
+    // 9. APP STATE & CONTROLLERS
+    // =========================================================================
+    let manifestData = null;
+    let filteredCards = [];
+    let currentSuitFilter = 'all';
+    let currentCardPos = 0;
+    let cardFlipped = false;
+    let cardAutoCycle = false;
+    let cardAutoTimer = 0;
+    let cardSwapPulse = 0;
+
+    const TOTAL_SPREADS = 16;
+    let currentSpread = 2; // Opens straight to Page 2 (Dedication) & Page 3 (Contents)!
+    let bookZoomed = false;
+    let pageTurnAnim = null;
+
     const state = {
+      mode: 'packaging', // 'packaging' | 'fan' | 'cards' | 'book'
       lidOpen: false,
-      cardsFanned: false,
-      bookLifted: false,
       autoRotate: true,
       tLid: 0,
+      tFan: 0,
       tCards: 0,
       tBook: 0,
+      tFlipCard: 0,
       camAnim: null,
     };
 
     const btnLid = document.getElementById('btn-toggle-lid');
-    const btnCards = document.getElementById('btn-toggle-cards');
-    const btnBook = document.getElementById('btn-toggle-book');
+    const btnFanPreview = document.getElementById('btn-fan-preview');
+    const btnBrowseCards = document.getElementById('btn-browse-cards');
+    const btnReadBook = document.getElementById('btn-read-book');
     const btnSpin = document.getElementById('btn-spin');
+    const dockPackaging = document.getElementById('dock-packaging');
+    const dockCards = document.getElementById('dock-cards');
+    const dockBook = document.getElementById('dock-book');
 
-    function syncButtons() {
-      btnLid.textContent = state.lidOpen ? '📦 Close Rigid Box' : '📦 Open Box ("LOOK DEEPER.")';
-      btnLid.classList.toggle('active', state.lidOpen);
-      btnCards.textContent = state.cardsFanned ? '🃏 Return Preview Cards' : '🃏 Fan 3 Preview Cards';
-      btnCards.classList.toggle('active', state.cardsFanned);
-      btnBook.textContent = state.bookLifted ? '📖 Return Guidebook' : '📖 Lift Guidebook';
-      btnBook.classList.toggle('active', state.bookLifted);
+    const cardNumBadge = document.getElementById('card-num-badge');
+    const cardSuitTag = document.getElementById('card-suit-tag');
+    const cardTitleText = document.getElementById('card-title-text');
+    const cardTradText = document.getElementById('card-trad-text');
+    const cardMeaningText = document.getElementById('card-meaning-text');
+    const selectCard = document.getElementById('select-card');
+    const btnOpenCardPage = document.getElementById('btn-open-card-page');
+    const btnFlipCard = document.getElementById('btn-flip-card');
+    const btnCardAuto = document.getElementById('btn-card-auto');
+
+    const bookSpreadLabel = document.getElementById('book-spread-label');
+    const selectChapter = document.getElementById('select-chapter');
+    const btnBookPrev = document.getElementById('btn-book-prev');
+    const btnBookNext = document.getElementById('btn-book-next');
+    const btnBookZoom = document.getElementById('btn-book-zoom');
+
+    function getSpreadFiles(spreadIdx) {
+      if (spreadIdx <= 0) return { mode: 'closed-front', front: './assets/guidebook_cover.jpg' + V };
+      if (spreadIdx >= TOTAL_SPREADS) return { mode: 'closed-back', front: './assets/book_pages/back_cover.jpg' + V };
+      const leftNum = (spreadIdx - 1) * 2;
+      const rightNum = leftNum + 1;
+      const pad = (n) => String(n).padStart(2, '0');
+      const leftUrl = leftNum === 0 ? './assets/book_pages/inside_front.jpg' + V : `./assets/book_pages/page_${pad(leftNum)}.jpg` + V;
+      const rightUrl = rightNum > 28 ? './assets/book_pages/inside_back.jpg' + V : `./assets/book_pages/page_${pad(rightNum)}.jpg` + V;
+      return { mode: 'open', leftUrl, rightUrl, leftNum, rightNum };
+    }
+
+    function getSpreadLabel(spreadIdx) {
+      if (spreadIdx <= 0) return 'Front Cover';
+      if (spreadIdx >= TOTAL_SPREADS) return 'Back Cover';
+      if (spreadIdx === 1) return 'Title Page (p.1)';
+      if (spreadIdx === 2) return 'Dedication & Contents (p.2–3)';
+      if (spreadIdx === 15) return 'Page 28 & Colophon';
+      const l = (spreadIdx - 1) * 2;
+      return `Pages ${l}–${l + 1} of 28`;
+    }
+
+    function preloadSpread(spreadIdx) {
+      if (spreadIdx < 0 || spreadIdx > TOTAL_SPREADS) return;
+      const info = getSpreadFiles(spreadIdx);
+      if (info.mode === 'open') { getCachedTex(info.leftUrl); getCachedTex(info.rightUrl); }
+      else getCachedTex(info.front);
+    }
+
+    function applySpreadTextures(spreadIdx) {
+      const info = getSpreadFiles(spreadIdx);
+      if (info.mode === 'open') {
+        closedBookGroup.visible = false;
+        openSpreadGroup.visible = true;
+        leftPageMat.map = getCachedTex(info.leftUrl);
+        rightPageMat.map = getCachedTex(info.rightUrl);
+        leftPageMat.needsUpdate = rightPageMat.needsUpdate = true;
+        const frac = THREE.MathUtils.clamp((spreadIdx - 1) / 14, 0, 1);
+        const lDepth = Math.max(0.025, frac * MAX_STACK_D);
+        const rDepth = Math.max(0.025, (1 - frac) * MAX_STACK_D);
+        leftBlockMesh.scale.z = lDepth;
+        leftBlockMesh.position.z = -lDepth / 2 - 0.015;
+        rightBlockMesh.scale.z = rDepth;
+        rightBlockMesh.position.z = -rDepth / 2 - 0.015;
+      } else {
+        openSpreadGroup.visible = false;
+        closedBookGroup.visible = true;
+        closedBookMesh.rotation.y = info.mode === 'closed-back' ? Math.PI : 0;
+      }
+
+      bookSpreadLabel.textContent = getSpreadLabel(spreadIdx);
+      btnBookPrev.disabled = spreadIdx <= 0;
+      btnBookNext.disabled = spreadIdx >= TOTAL_SPREADS;
+
+      if (manifestData && manifestData.bookChapters) {
+        let matched = 0;
+        for (const ch of manifestData.bookChapters) {
+          if (ch.spread <= spreadIdx) matched = ch.spread;
+        }
+        selectChapter.value = String(matched);
+      }
+      preloadSpread(spreadIdx - 1);
+      preloadSpread(spreadIdx + 1);
+      preloadSpread(spreadIdx + 2);
+    }
+
+    function goToSpread(targetSpread, animateTurn = true) {
+      targetSpread = THREE.MathUtils.clamp(targetSpread, 0, TOTAL_SPREADS);
+      if (targetSpread === currentSpread && !pageTurnAnim) {
+        applySpreadTextures(currentSpread);
+        return;
+      }
+      const bothOpen = currentSpread >= 1 && currentSpread <= 15 && targetSpread >= 1 && targetSpread <= 15;
+      if (animateTurn && bothOpen && Math.abs(targetSpread - currentSpread) === 1) {
+        const dir = targetSpread > currentSpread ? 1 : -1;
+        const fromInfo = getSpreadFiles(currentSpread);
+        const toInfo = getSpreadFiles(targetSpread);
+        if (dir === 1) {
+          leftPageMat.map = getCachedTex(fromInfo.leftUrl);
+          rightPageMat.map = getCachedTex(toInfo.rightUrl);
+          turnFrontMat.map = getCachedTex(fromInfo.rightUrl);
+          turnBackMat.map = getCachedTex(toInfo.leftUrl);
+        } else {
+          leftPageMat.map = getCachedTex(toInfo.leftUrl);
+          rightPageMat.map = getCachedTex(fromInfo.rightUrl);
+          turnFrontMat.map = getCachedTex(toInfo.rightUrl);
+          turnBackMat.map = getCachedTex(fromInfo.leftUrl);
+        }
+        leftPageMat.needsUpdate = rightPageMat.needsUpdate = true;
+        turnFrontMat.needsUpdate = turnBackMat.needsUpdate = true;
+        openSpreadGroup.visible = true;
+        closedBookGroup.visible = false;
+        turnLeafGroup.visible = true;
+        pageTurnAnim = { dir, toSpread: targetSpread, t0: performance.now(), dur: 560 };
+        currentSpread = targetSpread;
+        bookSpreadLabel.textContent = getSpreadLabel(targetSpread);
+        btnBookPrev.disabled = targetSpread <= 0;
+        btnBookNext.disabled = targetSpread >= TOTAL_SPREADS;
+        preloadSpread(targetSpread + dir);
+      } else {
+        pageTurnAnim = null;
+        turnLeafGroup.visible = false;
+        currentSpread = targetSpread;
+        applySpreadTextures(currentSpread);
+      }
+    }
+
+    function updateBookCamera() {
+      if (bookZoomed) animateCameraTo([0.0, 3.85, 9.75], [0.0, 3.62, 3.15], 650);
+      else animateCameraTo([0.0, 4.05, 13.75], [0.0, 3.58, 3.15], 780);
+    }
+
+    // 78-Card Deck Explorer Helpers
+    function rebuildCardDropdown() {
+      selectCard.innerHTML = '';
+      filteredCards.forEach((c, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `#${c.index} · ${c.title}`;
+        selectCard.appendChild(opt);
+      });
+    }
+
+    function applyCardFilter(suitKey) {
+      if (!manifestData) return;
+      currentSuitFilter = suitKey;
+      filteredCards = suitKey === 'all'
+        ? manifestData.cards.slice()
+        : manifestData.cards.filter((c) => c.suit === suitKey);
+      currentCardPos = 0;
+      cardFlipped = false;
+      document.querySelectorAll('[data-suit]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.suit === suitKey);
+      });
+      rebuildCardDropdown();
+      refreshCarouselCards();
+    }
+
+    function refreshCarouselCards() {
+      if (!filteredCards.length) return;
+      const n = filteredCards.length;
+      const curr = filteredCards[(currentCardPos % n + n) % n];
+      const prev = filteredCards[((currentCardPos - 1) % n + n) % n];
+      const next = filteredCards[((currentCardPos + 1) % n + n) % n];
+
+      const mapList = [prev, curr, next];
+      carouselSlots.forEach((slot, i) => {
+        slot.fMat.map = getCachedTex('./assets/cards/' + mapList[i].file + V);
+        slot.fMat.needsUpdate = true;
+      });
+      topCardMat.map = getCachedTex('./assets/cards/' + curr.file + V);
+      topCardMat.needsUpdate = true;
+
+      for (const offset of [-2, 2, 3]) {
+        const c = filteredCards[((currentCardPos + offset) % n + n) % n];
+        getCachedTex('./assets/cards/' + c.file + V);
+      }
+
+      cardNumBadge.textContent = `CARD ${curr.index} / 78`;
+      cardSuitTag.textContent = `${curr.suitLabel.toUpperCase()} · ${curr.element.toUpperCase()}`;
+      const prefix = curr.suit === 'major' && curr.numeral !== '' ? `${curr.numeral} — ` : '';
+      cardTitleText.textContent = `${prefix}${curr.title}`;
+      cardTradText.textContent = curr.traditionalTitle ? `(${curr.traditionalTitle})` : '';
+      cardMeaningText.textContent = curr.meaning || '';
+      btnOpenCardPage.textContent = `📖 Read p.${curr.bookPage || 7}`;
+      selectCard.value = String((currentCardPos % n + n) % n);
+      btnFlipCard.textContent = cardFlipped ? '↻ Show Front' : '↻ Flip Back';
+      btnFlipCard.classList.toggle('active', cardFlipped);
+    }
+
+    function stepCard(delta) {
+      if (!filteredCards.length) return;
+      const n = filteredCards.length;
+      currentCardPos = ((currentCardPos + delta) % n + n) % n;
+      cardFlipped = false;
+      cardSwapPulse = 1.0;
+      refreshCarouselCards();
+    }
+
+    function syncUI() {
+      btnLid.textContent = state.lidOpen ? '📦 Close Box' : '📦 Open Box';
+      btnLid.classList.toggle('active', state.lidOpen && state.mode === 'packaging');
+      btnFanPreview.classList.toggle('active', state.mode === 'fan');
+      btnBrowseCards.classList.toggle('active', state.mode === 'cards');
+      btnReadBook.classList.toggle('active', state.mode === 'book');
       btnSpin.textContent = state.autoRotate ? '⟳ Auto-Rotate: ON' : '⟳ Auto-Rotate: OFF';
       btnSpin.classList.toggle('active', state.autoRotate);
+
+      dockPackaging.classList.toggle('visible', state.mode === 'packaging' || state.mode === 'fan');
+      dockCards.classList.toggle('visible', state.mode === 'cards');
+      dockBook.classList.toggle('visible', state.mode === 'book');
+
+      btnCardAuto.textContent = cardAutoCycle ? '⏸ Pause Cycle' : '▶ Auto-Cycle';
+      btnCardAuto.classList.toggle('active', cardAutoCycle);
+      btnBookZoom.textContent = bookZoomed ? '🔍 Fit Spread' : '🔍 Zoom Closer';
+      btnBookZoom.classList.toggle('active', bookZoomed);
+    }
+
+    function setActiveChip(name) {
+      document.querySelectorAll('.cam-chip[data-cam]').forEach((c) => {
+        c.classList.toggle('active', c.dataset.cam === name);
+      });
     }
 
     function animateCameraTo(pos, target, durMs = 820) {
@@ -1069,117 +1680,135 @@
       };
     }
 
-    function setActiveChip(name) {
-      document.querySelectorAll('.cam-chip[data-cam]').forEach((c) => {
-        c.classList.toggle('active', c.dataset.cam === name);
-      });
+    function enterPackagingMode(openBox, camPresetKey) {
+      state.mode = 'packaging';
+      state.lidOpen = openBox;
+      cardAutoCycle = false;
+      bookZoomed = false;
+      topCardMat.map = tCardVortex;
+      topCardMat.needsUpdate = true;
+      if (camPresetKey && CAM_PRESETS[camPresetKey]) {
+        setActiveChip(camPresetKey);
+        const p = CAM_PRESETS[camPresetKey];
+        if (camPresetKey !== 'hero') state.autoRotate = false;
+        animateCameraTo(p.pos, p.target);
+      }
+      syncUI();
+    }
+
+    function enterFanMode() {
+      state.mode = 'fan';
+      state.lidOpen = true;
+      state.autoRotate = false;
+      cardAutoCycle = false;
+      bookZoomed = false;
+      rootAssembly.rotation.y = 0;
+      topCardMat.map = tCardVortex;
+      topCardMat.needsUpdate = true;
+      setActiveChip('open');
+      animateCameraTo([0.0, 5.4, 14.2], [0.0, 2.75, 0.4], 820);
+      syncUI();
+    }
+
+    function enterCardsMode() {
+      state.mode = 'cards';
+      state.lidOpen = true;
+      state.autoRotate = false;
+      bookZoomed = false;
+      rootAssembly.rotation.y = 0;
+      refreshCarouselCards();
+      animateCameraTo([0.0, 3.85, 13.6], [0.0, 3.30, 2.75], 820);
+      syncUI();
+    }
+
+    function enterBookMode(targetSpread = null) {
+      state.mode = 'book';
+      state.lidOpen = true;
+      state.autoRotate = false;
+      cardAutoCycle = false;
+      rootAssembly.rotation.y = 0;
+      if (targetSpread !== null) goToSpread(targetSpread, false);
+      else applySpreadTextures(currentSpread);
+      updateBookCamera();
+      syncUI();
     }
 
     const CAM_PRESETS = {
-      hero:  { pos: [5.3, 4.35, 9.7],  target: [0, 2.68, 0], open: false, cards: false, book: false },
-      front: { pos: [0.0, 2.85, 11.2], target: [0, 2.68, 0], open: false, cards: false, book: false },
-      back:  { pos: [0.0, 2.85, -11.2],target: [0, 2.68, 0], open: false, cards: false, book: false },
-      spine: { pos: [-10.2, 2.85, 2.0],target: [0, 2.68, 0], open: false, cards: false, book: false },
-      open:  { pos: [3.1, 6.2, 12.4],  target: [0.35, 2.15, -0.35], open: true, cards: false, book: false },
+      hero:  { pos: [5.3, 4.35, 9.7],  target: [0, 2.68, 0], open: false },
+      front: { pos: [0.0, 2.85, 11.2], target: [0, 2.68, 0], open: false },
+      back:  { pos: [0.0, 2.85, -11.2],target: [0, 2.68, 0], open: false },
+      spine: { pos: [-10.2, 2.85, 2.0],target: [0, 2.68, 0], open: false },
+      open:  { pos: [3.1, 6.2, 12.4],  target: [0.35, 2.15, -0.35], open: true },
     };
 
     document.querySelectorAll('.cam-chip[data-cam]').forEach((chip) => {
       chip.addEventListener('click', () => {
-        setActiveChip(chip.dataset.cam);
         const p = CAM_PRESETS[chip.dataset.cam];
-        if (!p) return;
-        state.lidOpen = p.open;
-        state.cardsFanned = p.cards;
-        state.bookLifted = p.book;
-        if (chip.dataset.cam !== 'hero') state.autoRotate = false;
-        syncButtons();
-        animateCameraTo(p.pos, p.target);
+        if (p) enterPackagingMode(p.open, chip.dataset.cam);
       });
     });
 
     btnLid.addEventListener('click', () => {
-      state.lidOpen = !state.lidOpen;
-      if (!state.lidOpen) {
-        state.cardsFanned = false;
-        state.bookLifted = false;
-        setActiveChip('hero');
-        animateCameraTo([5.3, 4.35, 9.7], [0, 2.68, 0]);
-      } else {
-        state.autoRotate = false;
-        setActiveChip('open');
-        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
-      }
-      syncButtons();
+      if (state.mode !== 'packaging' || state.lidOpen) enterPackagingMode(false, 'hero');
+      else enterPackagingMode(true, 'open');
     });
 
-    btnCards.addEventListener('click', () => {
-      state.cardsFanned = !state.cardsFanned;
-      if (state.cardsFanned) {
-        state.lidOpen = true;
-        state.autoRotate = false;
-        rootAssembly.rotation.y = 0;
-        setActiveChip('open');
-        animateCameraTo([0.0, 5.5, 14.2], [0.0, 2.75, 0.4]);
-      } else if (state.lidOpen) {
-        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
-      }
-      syncButtons();
+    btnFanPreview.addEventListener('click', () => {
+      if (state.mode === 'fan') enterPackagingMode(true, 'open');
+      else enterFanMode();
     });
 
-    btnBook.addEventListener('click', () => {
-      state.bookLifted = !state.bookLifted;
-      if (state.bookLifted) {
-        state.lidOpen = true;
-        state.autoRotate = false;
-        rootAssembly.rotation.y = 0;
-        setActiveChip('open');
-        animateCameraTo([4.6, 5.5, 12.6], [1.6, 2.15, -0.2]);
-      } else if (state.lidOpen) {
-        animateCameraTo([3.1, 6.2, 12.4], [0.35, 2.15, -0.35]);
-      }
-      syncButtons();
+    btnBrowseCards.addEventListener('click', () => {
+      if (state.mode === 'cards') enterPackagingMode(true, 'open');
+      else enterCardsMode();
+    });
+
+    btnReadBook.addEventListener('click', () => {
+      if (state.mode === 'book') enterPackagingMode(true, 'open');
+      else enterBookMode(currentSpread);
     });
 
     btnSpin.addEventListener('click', () => {
       state.autoRotate = !state.autoRotate;
-      syncButtons();
+      syncUI();
     });
 
-    controls.addEventListener('start', () => {
-      state.camAnim = null;
-      if (state.autoRotate) {
-        state.autoRotate = false;
-        syncButtons();
-      }
+    document.querySelectorAll('[data-suit]').forEach((btn) => {
+      btn.addEventListener('click', () => applyCardFilter(btn.dataset.suit));
+    });
+    document.getElementById('btn-card-prev').addEventListener('click', () => stepCard(-1));
+    document.getElementById('btn-card-next').addEventListener('click', () => stepCard(1));
+    selectCard.addEventListener('change', (e) => {
+      currentCardPos = Number(e.target.value) || 0;
+      cardFlipped = false;
+      cardSwapPulse = 1.0;
+      refreshCarouselCards();
+    });
+    btnFlipCard.addEventListener('click', () => {
+      cardFlipped = !cardFlipped;
+      btnFlipCard.textContent = cardFlipped ? '↻ Show Front' : '↻ Flip Back';
+      btnFlipCard.classList.toggle('active', cardFlipped);
+    });
+    btnCardAuto.addEventListener('click', () => {
+      cardAutoCycle = !cardAutoCycle;
+      cardAutoTimer = 0;
+      syncUI();
+    });
+    btnOpenCardPage.addEventListener('click', () => {
+      const curr = filteredCards[currentCardPos];
+      if (!curr) return;
+      enterBookMode(Math.floor((curr.bookPage || 7) / 2) + 1);
     });
 
-    // Click any fanned preview card to flip front <-> back
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2();
-    let downPt = null;
-
-    function getFanHit(clientX, clientY) {
-      if (!state.cardsFanned) return -1;
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(fanGroup.children, true);
-      return hits.length && hits[0].object.userData.fanIdx !== undefined ? hits[0].object.userData.fanIdx : -1;
-    }
-
-    renderer.domElement.addEventListener('pointerdown', (e) => { downPt = { x: e.clientX, y: e.clientY }; });
-    renderer.domElement.addEventListener('pointermove', (e) => {
-      wrap.classList.toggle('pointer', getFanHit(e.clientX, e.clientY) >= 0);
+    btnBookPrev.addEventListener('click', () => goToSpread(currentSpread - 1, true));
+    btnBookNext.addEventListener('click', () => goToSpread(currentSpread + 1, true));
+    selectChapter.addEventListener('change', (e) => goToSpread(Number(e.target.value) || 0, false));
+    btnBookZoom.addEventListener('click', () => {
+      bookZoomed = !bookZoomed;
+      updateBookCamera();
+      syncUI();
     });
-    renderer.domElement.addEventListener('pointerup', (e) => {
-      if (!downPt) return;
-      const dist = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
-      downPt = null;
-      if (dist > 6) return;
-      const hitIdx = getFanHit(e.clientX, e.clientY);
-      if (hitIdx >= 0) fanCards[hitIdx].flipped = !fanCards[hitIdx].flipped;
-    });
+    document.getElementById('btn-book-close').addEventListener('click', () => enterPackagingMode(true, 'open'));
 
     // Lightbox Modals
     const modalBackdrop = document.getElementById('modal-backdrop');
@@ -1196,6 +1825,33 @@
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
     });
 
+    function openBookProofModal(spreadIdx) {
+      const info = getSpreadFiles(spreadIdx);
+      const imgsHtml = info.mode === 'open'
+        ? `<div class="proof-spread"><img src="${info.leftUrl}" alt="Left Page" /><img src="${info.rightUrl}" alt="Right Page" /></div>`
+        : `<div class="proof-spread single"><img src="${info.front}" alt="Cover" /></div>`;
+      openModal(
+        `PRINTED GUIDEBOOK PROOF READER (2.75" × 4.75" QPMN SAFE-MARGIN VERIFIED) — ${getSpreadLabel(spreadIdx).toUpperCase()}`,
+        `
+          ${imgsHtml}
+          <div class="proof-nav">
+            <button class="cam-chip" id="proof-prev" ${spreadIdx <= 0 ? 'disabled' : ''}>◀ Previous Spread</button>
+            <span class="spread-counter">${getSpreadLabel(spreadIdx)}</span>
+            <button class="cam-chip primary" id="proof-next" ${spreadIdx >= TOTAL_SPREADS ? 'disabled' : ''}>Next Spread ▶</button>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-item"><strong>Trim &amp; Print Guidelines</strong><span>Exact 2.75&Prime; &times; 4.75&Prime; tuck-box booklet &bull; 0.24&Prime; L/R &amp; 0.28&Prime; Top safe margins across all 28 pages</span></div>
+            <div class="spec-item"><strong>Complete Final Edition</strong><span>Igbo Nsibidi Dedication (p.2) + Isis &amp; Randolph Epigraphs (p.4) + All 78 Keys + Spiral Spread + 26 Alchemical Glyphs</span></div>
+          </div>
+        `
+      );
+      const pPrev = document.getElementById('proof-prev');
+      const pNext = document.getElementById('proof-next');
+      if (pPrev) pPrev.addEventListener('click', () => { goToSpread(spreadIdx - 1, false); openBookProofModal(currentSpread); });
+      if (pNext) pNext.addEventListener('click', () => { goToSpread(spreadIdx + 1, false); openBookProofModal(currentSpread); });
+    }
+    document.getElementById('btn-book-proof').addEventListener('click', () => openBookProofModal(currentSpread));
+
     document.getElementById('btn-presentation').addEventListener('click', () => {
       openModal(
         'DESIGN 2 — THE ROYAL SASH (FULL PACKAGING PRESENTATION)',
@@ -1203,8 +1859,8 @@
           <img src="./assets/HypnoGoddess_Royal_Sash_Presentation_REAL_CARDS.jpg${V}" alt="HypnoGoddess Tarot Royal Sash Presentation" />
           <div class="spec-grid">
             <div class="spec-item"><strong>Back Cover Showcase</strong><span>Six of Guns &bull; I The Hypnotist &bull; Knight of Potions</span></div>
-            <div class="spec-item"><strong>Open Base Tray Contents</strong><span>78-Card Deck + 28-Page Instructional &amp; Guidance Book</span></div>
-            <div class="spec-item"><strong>Inside Lid Reveal</strong><span>Deep Royal Purple Concentric Hypnotic Swirls + Centered Antique Gold Foil "LOOK DEEPER."</span></div>
+            <div class="spec-item"><strong>Open Base Tray Contents</strong><span>All 78 Final Tarot Cards + Real 28-Page Instructional &amp; Guidance Book</span></div>
+            <div class="spec-item"><strong>Inside Lid Reveal</strong><span>Deep Royal Purple Concentric Hypnotic Swirls + Antique Gold Foil "LOOK DEEPER."</span></div>
             <div class="spec-item"><strong>Finish &amp; Craft</strong><span>Two-Piece Rigid Lift-Off Box &bull; Soft-Touch Matte Lamination &bull; Antique Gold Hot Foil</span></div>
           </div>
         `
@@ -1227,7 +1883,108 @@
     });
 
     // =========================================================================
-    // 8. ANIMATION LOOP
+    // 10. DIRECT 3D RAYCASTING (FAN FLIP, 78-CARD CLICK & BOOK PAGE TURN)
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downPt = null;
+
+    function getHit(clientX, clientY) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      if (state.mode === 'fan') {
+        const hits = raycaster.intersectObjects(fanGroup.children, true);
+        if (hits.length && hits[0].object.userData.fanIdx !== undefined) return { type: 'fan', idx: hits[0].object.userData.fanIdx };
+      } else if (state.mode === 'cards' && carouselGroup.visible) {
+        const hits = raycaster.intersectObjects(carouselGroup.children, true);
+        if (hits.length) return { type: 'card', slot: hits[0].object.userData.cardSlot };
+      } else if (state.mode === 'book' && flipbookGroup.visible) {
+        const targets = closedBookGroup.visible ? [closedBookMesh] : [leftPageMesh, rightPageMesh];
+        const hits = raycaster.intersectObjects(targets, false);
+        if (hits.length) return { type: 'book', action: hits[0].object.userData.bookAction };
+      }
+      return null;
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => { downPt = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (state.mode === 'packaging') { wrap.classList.remove('pointer'); return; }
+      wrap.classList.toggle('pointer', Boolean(getHit(e.clientX, e.clientY)));
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!downPt) return;
+      const dist = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+      downPt = null;
+      if (dist > 6) return;
+      const hit = getHit(e.clientX, e.clientY);
+      if (!hit) return;
+      if (hit.type === 'fan') {
+        fanCards[hit.idx].flipped = !fanCards[hit.idx].flipped;
+      } else if (hit.type === 'card') {
+        if (hit.slot === 'prev') stepCard(-1);
+        else if (hit.slot === 'next') stepCard(1);
+        else if (hit.slot === 'curr') {
+          cardFlipped = !cardFlipped;
+          btnFlipCard.textContent = cardFlipped ? '↻ Show Front' : '↻ Flip Back';
+          btnFlipCard.classList.toggle('active', cardFlipped);
+        }
+      } else if (hit.type === 'book') {
+        if (hit.action === 'next') goToSpread(currentSpread + 1, true);
+        else if (hit.action === 'prev') goToSpread(currentSpread - 1, true);
+        else if (hit.action === 'closedClick') goToSpread(currentSpread === 0 ? 1 : 15, false);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (modalBackdrop.classList.contains('open')) {
+        if (e.key === 'Escape') modalBackdrop.classList.remove('open');
+        return;
+      }
+      if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+      if (state.mode === 'cards') {
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepCard(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepCard(-1); }
+        else if (e.key === ' ') {
+          e.preventDefault();
+          cardFlipped = !cardFlipped;
+          btnFlipCard.textContent = cardFlipped ? '↻ Show Front' : '↻ Flip Back';
+          btnFlipCard.classList.toggle('active', cardFlipped);
+        } else if (e.key === 'Escape') enterPackagingMode(true, 'open');
+      } else if (state.mode === 'book') {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goToSpread(currentSpread + 1, true); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSpread(currentSpread - 1, true); }
+        else if (e.key === 'Escape') enterPackagingMode(true, 'open');
+      }
+    });
+
+    controls.addEventListener('start', () => {
+      state.camAnim = null;
+      if (state.autoRotate) { state.autoRotate = false; syncUI(); }
+    });
+
+    // =========================================================================
+    // 11. FETCH CARDS MANIFEST (ALL 78 FINAL LOCKED CARDS + UPDATED 28-PAGE CHAPTERS)
+    // =========================================================================
+    fetch('./assets/cards_manifest.json' + V)
+      .then((r) => r.json())
+      .then((data) => {
+        manifestData = data;
+        selectChapter.innerHTML = '';
+        (data.bookChapters || []).forEach((ch) => {
+          const opt = document.createElement('option');
+          opt.value = String(ch.spread);
+          opt.textContent = ch.label;
+          selectChapter.appendChild(opt);
+        });
+        applyCardFilter('all');
+        applySpreadTextures(currentSpread);
+      })
+      .catch((err) => console.error('Failed to load cards_manifest.json:', err));
+
+    // =========================================================================
+    // 12. MASTER ANIMATION LOOP
     // =========================================================================
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let lastTime = performance.now();
@@ -1237,18 +1994,23 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const speed = 2.4 * dt;
-      state.tLid += ((state.lidOpen ? 1 : 0) - state.tLid) * Math.min(1, speed * 2.1);
-      state.tCards += ((state.cardsFanned ? 1 : 0) - state.tCards) * Math.min(1, speed * 2.3);
-      state.tBook += ((state.bookLifted ? 1 : 0) - state.tBook) * Math.min(1, speed * 2.3);
+      const speed = 2.6 * dt;
+      state.tLid   += ((state.lidOpen ? 1 : 0) - state.tLid) * Math.min(1, speed * 2.1);
+      state.tFan   += ((state.mode === 'fan' ? 1 : 0) - state.tFan) * Math.min(1, speed * 2.4);
+      state.tCards += ((state.mode === 'cards' ? 1 : 0) - state.tCards) * Math.min(1, speed * 2.5);
+      state.tBook  += ((state.mode === 'book' ? 1 : 0) - state.tBook) * Math.min(1, speed * 2.5);
+      state.tFlipCard += ((cardFlipped ? 1 : 0) - state.tFlipCard) * Math.min(1, speed * 3.2);
+      cardSwapPulse = Math.max(0, cardSwapPulse - dt * 4.2);
 
       const eLid = ease(THREE.MathUtils.clamp(state.tLid, 0, 1));
+      const eFan = ease(THREE.MathUtils.clamp(state.tFan, 0, 1));
       const eCards = ease(THREE.MathUtils.clamp(state.tCards, 0, 1));
       const eBook = ease(THREE.MathUtils.clamp(state.tBook, 0, 1));
+      const eFocusBg = Math.max(eCards, eBook);
 
       boxPivot.rotation.x = THREE.MathUtils.lerp(0, -Math.PI / 2, eLid);
       boxPivot.position.y = THREE.MathUtils.lerp(LH / 2 + 0.04, BD / 2 + 0.02, eLid);
-      boxPivot.position.z = THREE.MathUtils.lerp(0, 0.95, eLid);
+      boxPivot.position.z = THREE.MathUtils.lerp(0, 0.95 - eFocusBg * 1.95, eLid);
 
       lidGroup.position.set(
         THREE.MathUtils.lerp(0, -0.35, eLid),
@@ -1261,43 +2023,82 @@
         THREE.MathUtils.lerp(0, -0.06, eLid)
       );
 
-      // Closed physical guidebook glides beside the tray & lifts cleanly on request (cover only, never opens interior pages)
-      const bookSlideSide = Math.max(eLid, eBook);
-      const bookTargetX = 3.55 + eCards * 1.15;
+      trayBookGroup.visible = state.tBook < 0.25;
       const flatBookZ = -BD / 2 + bookD / 2 + 0.03;
-      bookGroup.position.set(
-        THREE.MathUtils.lerp(0, bookTargetX, bookSlideSide),
-        THREE.MathUtils.lerp(0, -0.15 * eBook, bookSlideSide),
-        THREE.MathUtils.lerp(bookRestZ, THREE.MathUtils.lerp(flatBookZ, flatBookZ + 1.85, eBook), bookSlideSide)
+      trayBookGroup.position.set(
+        THREE.MathUtils.lerp(0, 3.65 + eFan * 0.95, eLid),
+        0,
+        THREE.MathUtils.lerp(bookRestZ, flatBookZ, eLid)
       );
-      bookGroup.rotation.set(
-        THREE.MathUtils.lerp(0, 1.18 * eBook, bookSlideSide),
-        THREE.MathUtils.lerp(0, -0.18 * eBook, bookSlideSide),
-        THREE.MathUtils.lerp(0, -0.05 * bookSlideSide, bookSlideSide)
-      );
+      trayBookGroup.rotation.set(0, 0, THREE.MathUtils.lerp(0, -0.05, eLid));
 
-      // Three rounded-corner preview cards fan cleanly above the open tray (click any card to flip!)
+      // Classic 3-Card Preview Fan
       for (const item of fanCards) {
-        item.mesh.visible = state.tCards > 0.015;
+        item.mesh.visible = state.tFan > 0.015;
         if (item.mesh.visible) {
           item.tFlip += ((item.flipped ? 1 : 0) - item.tFlip) * Math.min(1, speed * 3.2);
           const flipRad = ease(THREE.MathUtils.clamp(item.tFlip, 0, 1)) * Math.PI;
-          const hover = Math.sin(now * 0.0018 + item.def.openX) * 0.05 * eCards;
+          const hover = Math.sin(now * 0.0018 + item.def.openX) * 0.05 * eFan;
           item.mesh.position.set(
-            THREE.MathUtils.lerp(0, item.def.openX, eCards),
-            THREE.MathUtils.lerp(1.25, item.def.openY + hover, eCards),
-            THREE.MathUtils.lerp(0.95, item.def.openZ, eCards)
+            THREE.MathUtils.lerp(0, item.def.openX, eFan),
+            THREE.MathUtils.lerp(1.25, item.def.openY + hover, eFan),
+            THREE.MathUtils.lerp(0.95, item.def.openZ, eFan)
           );
           item.mesh.rotation.set(
-            THREE.MathUtils.lerp(-Math.PI / 2, -0.08, eCards),
-            THREE.MathUtils.lerp(0, item.def.rotY + flipRad, eCards),
-            THREE.MathUtils.lerp(0, item.def.rotZ, eCards)
+            THREE.MathUtils.lerp(-Math.PI / 2, -0.08, eFan),
+            THREE.MathUtils.lerp(0, item.def.rotY + flipRad, eFan),
+            THREE.MathUtils.lerp(0, item.def.rotZ, eFan)
           );
-          item.mesh.scale.setScalar(THREE.MathUtils.lerp(0.55, 1.0, eCards));
+          item.mesh.scale.setScalar(THREE.MathUtils.lerp(0.55, 1.0, eFan));
         }
       }
 
-      // Gentle ambient dust mote drift
+      // All-78-Card 3D Carousel
+      carouselGroup.visible = state.tCards > 0.015;
+      if (carouselGroup.visible) {
+        if (cardAutoCycle) {
+          cardAutoTimer += dt;
+          if (cardAutoTimer >= 2.8) { cardAutoTimer = 0; stepCard(1); }
+        }
+        const pulseScale = 1 + Math.sin(cardSwapPulse * Math.PI) * 0.045;
+        carouselSlots.forEach((slot, idx) => {
+          const hover = Math.sin(now * 0.0017 + idx * 1.4) * 0.05 * eCards;
+          const isCenter = slot.id === 'curr';
+          slot.group.position.set(
+            THREE.MathUtils.lerp(0, slot.x, eCards),
+            THREE.MathUtils.lerp(1.2, slot.y + hover, eCards),
+            THREE.MathUtils.lerp(0.4, slot.z, eCards)
+          );
+          const flipAngle = isCenter ? ease(THREE.MathUtils.clamp(state.tFlipCard, 0, 1)) * Math.PI : 0;
+          slot.group.rotation.set(
+            THREE.MathUtils.lerp(-Math.PI / 2, -0.06, eCards),
+            THREE.MathUtils.lerp(0, slot.rotY + flipAngle, eCards),
+            THREE.MathUtils.lerp(0, slot.rotZ, eCards)
+          );
+          slot.group.scale.setScalar(THREE.MathUtils.lerp(0.42, slot.scale * (isCenter ? pulseScale : 1), eCards));
+        });
+      }
+
+      // Interactive 28-Page Printed Guidebook Flipbook
+      flipbookGroup.visible = state.tBook > 0.015;
+      motes.visible = state.tBook < 0.35;
+      if (flipbookGroup.visible) {
+        const hoverB = Math.sin(now * 0.0013) * 0.02 * eBook;
+        flipbookGroup.position.set(0, THREE.MathUtils.lerp(1.2, 3.68 + hoverB, eBook), THREE.MathUtils.lerp(0.8, 3.15, eBook));
+        flipbookGroup.scale.setScalar(THREE.MathUtils.lerp(0.45, 0.88, eBook));
+        if (pageTurnAnim) {
+          const rawU = Math.min(1, (now - pageTurnAnim.t0) / pageTurnAnim.dur);
+          const easedU = ease(rawU);
+          updateTurningLeafGeometry(pageTurnAnim.dir === 1 ? easedU : (1 - easedU));
+          if (rawU >= 1) {
+            const doneSpread = pageTurnAnim.toSpread;
+            pageTurnAnim = null;
+            turnLeafGroup.visible = false;
+            applySpreadTextures(doneSpread);
+          }
+        }
+      }
+
       const mp = moteGeo.attributes.position;
       for (let i = 0; i < MOTE_COUNT; i++) {
         let y = mp.getY(i) + dt * (0.06 + (moteSeed[i] % 5) * 0.012);
@@ -1307,7 +2108,7 @@
       mp.needsUpdate = true;
       motes.rotation.y += dt * 0.035;
 
-      if (state.autoRotate) {
+      if (state.autoRotate && state.mode === 'packaging') {
         rootAssembly.rotation.y += 0.22 * dt;
       }
 
@@ -1323,7 +2124,7 @@
       renderer.render(scene, camera);
     }
 
-    syncButtons();
+    syncUI();
     requestAnimationFrame(animate);
 
     window.addEventListener('resize', () => {
