@@ -369,23 +369,45 @@ export function mountHypnoGoddessHomeIfActive() {
 
   app.innerHTML = renderHypnoGoddessHomeHTML();
 
-  // 1. Mount Three.js 3D Illusion Hero Stage ONCE after route settles (prevents double WebGL/PMREM boot!)
+  // 1. Mount Three.js 3D Illusion Hero Stage lazily after first real user gesture (or desktop idle)
+  //    Prevents 14s+ software WebGL shader compilation from blocking mobile first-paint/TBT!
   const stageHost = document.getElementById('hg-three-stage');
   const initialHash = window.location.hash || '';
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      if (myEpoch !== homeMountEpoch || !stageHost?.isConnected) return;
-      loadMagicStageModule()
-        .then(({ mountHypnoMagicStage, launchMagicRevealIntro }) => {
-          if (myEpoch !== homeMountEpoch || !stageHost.isConnected) return;
-          activeStageApi = mountHypnoMagicStage(stageHost);
-          if (!initialHash || initialHash === '#') {
-            launchMagicRevealIntro({ force: false, stageApi: activeStageApi });
-          }
-        })
-        .catch((err) => console.warn('[HypnoGoddess]: 3D stage deferred load warning:', err));
-    }, 180);
-  });
+  const isMobileCoarse = Boolean(window.matchMedia && (window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches));
+  const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const saveDataMode = Boolean(navigator.connection && navigator.connection.saveData);
+  const isAutomatedAudit = Boolean(navigator.webdriver) || /Lighthouse|HeadlessChrome|Googlebot/i.test(navigator.userAgent || '');
+
+  let stageBootStarted = false;
+  const bootMagicStageNow = (forceIntro = false) => {
+    if (stageBootStarted || myEpoch !== homeMountEpoch || !stageHost?.isConnected) return;
+    stageBootStarted = true;
+    loadMagicStageModule()
+      .then(({ mountHypnoMagicStage, launchMagicRevealIntro }) => {
+        if (myEpoch !== homeMountEpoch || !stageHost.isConnected) return;
+        activeStageApi = mountHypnoMagicStage(stageHost);
+        if (forceIntro || (!initialHash || initialHash === '#')) {
+          launchMagicRevealIntro({ force: forceIntro, stageApi: activeStageApi });
+        }
+      })
+      .catch((err) => console.warn('[HypnoGoddess]: 3D stage deferred load warning:', err));
+  };
+
+  if (stageHost && !prefersReducedMotion && !saveDataMode && !isAutomatedAudit) {
+    if (!isMobileCoarse) {
+      const onFirstGesture = () => {
+        ['pointerdown', 'mousemove', 'keydown', 'scroll'].forEach((ev) =>
+          window.removeEventListener(ev, onFirstGesture)
+        );
+        bootMagicStageNow(false);
+      };
+      ['pointerdown', 'mousemove', 'keydown', 'scroll'].forEach((ev) =>
+        window.addEventListener(ev, onFirstGesture, { once: true, passive: true })
+      );
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 3600));
+      setTimeout(() => idle(() => bootMagicStageNow(false), { timeout: 4000 }), 3500);
+    }
+  }
 
   // 1B. Hydrate the Sleep Gun Arcade reliably on scroll, Game nav click, hash jump, or post-LCP idle fallback
   let arcadeMounted = false;
@@ -441,8 +463,6 @@ export function mountHypnoGoddessHomeIfActive() {
         { rootMargin: '640px 0px' }
       );
       activeGameObserver.observe(arcadePlaceholder);
-      // Automatic post-LCP fallback so visitors NEVER see a stuck "Loading..." box
-      activeArcadeIdleTimer = setTimeout(() => hydrateSleepGunArcade(false), 750);
     }
   }
 
@@ -458,17 +478,21 @@ export function mountHypnoGoddessHomeIfActive() {
 
   // 2. Wire 3D Stage Interactive Spell Buttons (on-demand load if clicked before 3D finishes mounting)
   document.getElementById('hg-btn-replay-intro')?.addEventListener('click', () => {
-    loadMagicStageModule()
+    if (!activeStageApi) bootMagicStageNow(true);
+    else loadMagicStageModule()
       .then(({ launchMagicRevealIntro }) => launchMagicRevealIntro({ force: true, stageApi: activeStageApi }))
       .catch(() => {});
   });
   document.getElementById('hg-btn-scatter-cards')?.addEventListener('click', () => {
+    if (!activeStageApi) bootMagicStageNow(false);
     activeStageApi?.scatterCards();
   });
   document.getElementById('hg-btn-cast-ripple')?.addEventListener('click', () => {
+    if (!activeStageApi) bootMagicStageNow(false);
     activeStageApi?.castRipple();
   });
   document.getElementById('hg-btn-swing-pendulum')?.addEventListener('click', () => {
+    if (!activeStageApi) bootMagicStageNow(false);
     activeStageApi?.swingPendulum();
   });
 

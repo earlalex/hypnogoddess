@@ -130,19 +130,20 @@ export function renderHypnoGoddessHomeHTML() {
               <div class="hg-medallion-frame">
                 <img
                   id="hg-hero-active-photo"
-                  src="./assets/images/ig/ueni-54.jpg"
+                  src="./assets/images/ig/ueni-54.webp"
                   alt="HypnoGoddess — Dr. Pam live stage headliner portrait"
                   width="640"
                   height="800"
                   fetchpriority="high"
+                  decoding="async"
                 />
               </div>
 
               <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
-                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.jpg" data-alt="Dr. Pam World Tour 2027 official portrait">👑 World Tour</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.jpg" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
-                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.jpg" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
+                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.webp" data-alt="HypnoGoddess live stage glamour portrait">🎤 The Headliner</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.webp" data-alt="Dr. Pam World Tour 2027 official portrait">👑 World Tour</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.webp" data-alt="HypnoGoddess holding silver pocket watch">🕰️ The Pendulum</button>
+                <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.webp" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 The Illusion</button>
               </div>
 
               <div class="hg-hero-statbar">
