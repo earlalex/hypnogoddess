@@ -137,6 +137,26 @@ export function renderDrPamClinicalHomeHTML() {
       <section class="dp-hero" id="clinical-hero">
         <div class="dp-container">
           <div class="dp-hero-grid">
+            <div class="dp-hero-visual">
+              <figure class="dp-portrait-card">
+                <img
+                  src="./assets/images/dr-pamela-vaden-clinical.jpg"
+                  alt="Dr. Pam — Doctor of Naturopathic Medicine and Clinical Hypnotherapist in white clinical coat"
+                  width="963"
+                  height="1200"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <figcaption class="dp-portrait-caption">
+                  <div>
+                    <strong>Dr. Pam</strong>
+                    <span>Doctor of Naturopathic Medicine &middot; Clinical Hypnotherapist &middot; NET Practitioner</span>
+                  </div>
+                  <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="dp-mini-book">Book &#8599;</a>
+                </figcaption>
+              </figure>
+            </div>
+
             <div class="dp-hero-copy">
               <p class="dp-eyebrow">NATUROPATHIC MEDICINE &middot; HARVARD RESEARCH TRAINING &middot; CLINICAL HYPNOTHERAPY &middot; NET</p>
               <h1 class="dp-hero-title">
@@ -182,26 +202,6 @@ export function renderDrPamClinicalHomeHTML() {
                   <span>In-office &amp; secure video sessions</span>
                 </div>
               </div>
-            </div>
-
-            <div class="dp-hero-visual">
-              <figure class="dp-portrait-card">
-                <img
-                  src="./assets/images/dr-pamela-vaden-clinical.jpg"
-                  alt="Dr. Pam — Doctor of Naturopathic Medicine and Clinical Hypnotherapist in white clinical coat"
-                  width="963"
-                  height="1200"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-                <figcaption class="dp-portrait-caption">
-                  <div>
-                    <strong>Dr. Pam</strong>
-                    <span>Doctor of Naturopathic Medicine &middot; Clinical Hypnotherapist &middot; NET Practitioner</span>
-                  </div>
-                  <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="dp-mini-book">Book &#8599;</a>
-                </figcaption>
-              </figure>
             </div>
           </div>
         </div>

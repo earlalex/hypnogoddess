@@ -307,7 +307,7 @@
     styleEl.id = 'site-boot-loader-style';
     styleEl.textContent = `
       html.site-booting, html.site-transitioning { background: #07040F !important; overflow: hidden !important; }
-      html.hg-clinical-mode.site-booting, html.hg-clinical-mode.site-transitioning { background: #F7F9FB !important; }
+      html.hg-clinical-mode.site-booting, html.hg-clinical-mode.site-transitioning { background: #0D061B !important; }
       html.site-booting > body { opacity: 0 !important; pointer-events: none !important; }
       html.site-transitioning #app { opacity: 0 !important; transition: none !important; }
       #site-boot-loader {
@@ -321,20 +321,20 @@
         transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
       }
       html.hg-clinical-mode #site-boot-loader {
-        background: linear-gradient(180deg, #FFFFFF 0%, #F2F6F9 100%);
-        color: #102436;
+        background: radial-gradient(circle at 50% 38%, #281048 0%, #140826 55%, #0D061B 100%);
+        color: #FAF6FF;
       }
       #site-boot-loader .sbl-clinical-badge {
         width: 72px; height: 72px; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        background: #166664; color: #FFFFFF;
+        background: linear-gradient(135deg, #F3A8CF 0%, #FAE096 100%); color: #160926;
         font-family: 'Cormorant Garamond', Georgia, serif;
-        font-size: 1.65rem; font-weight: 700; letter-spacing: 0.06em;
-        box-shadow: 0 12px 30px rgba(22, 102, 100, 0.22);
+        font-size: 1.65rem; font-weight: 800; letter-spacing: 0.06em;
+        box-shadow: 0 12px 32px rgba(232, 121, 184, 0.34);
       }
-      html.hg-clinical-mode #site-boot-loader .sbl-tagline { color: #3B5166; font-style: normal; font-size: 1.05rem; font-weight: 600; }
-      html.hg-clinical-mode #site-boot-loader .sbl-track { background: rgba(16, 36, 54, 0.12); }
-      html.hg-clinical-mode #site-boot-loader .sbl-bar { background: linear-gradient(90deg, transparent, #166664, #3B8B87, transparent); }
+      html.hg-clinical-mode #site-boot-loader .sbl-tagline { color: #FAE096; font-style: normal; font-size: 1.05rem; font-weight: 600; }
+      html.hg-clinical-mode #site-boot-loader .sbl-track { background: rgba(246, 242, 255, 0.14); }
+      html.hg-clinical-mode #site-boot-loader .sbl-bar { background: linear-gradient(90deg, transparent, #F3A8CF, #FAE096, transparent); }
       #site-boot-loader.is-instant { transition: none !important; }
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
       #site-boot-loader .sbl-logo {

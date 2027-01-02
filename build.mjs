@@ -43,7 +43,7 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 
 const HEAD_INJECT_HTML = `
   <meta name="description" content="Dr. Pam — Clinical hypnotherapy, naturopathic mind-body care, and Neuro-Emotional Technique (NET) in Phoenix &amp; virtually worldwide, plus the HypnoGoddess® entertainment &amp; 2027 World Tour portal." />
-  <meta name="theme-color" content="#F7F9FB" />
+  <meta name="theme-color" content="#130826" />
   <link rel="canonical" href="https://hypnogoddess.pages.dev/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png" />

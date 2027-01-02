@@ -1925,11 +1925,11 @@ html[data-foundation-theme="hypnogoddess"] .hg-three-canvas {
 .hg-clinical-return-bar {
   position: relative;
   z-index: 7;
-  background: rgba(11, 27, 38, 0.94);
-  border-bottom: 1px solid rgba(110, 212, 204, 0.28);
+  background: rgba(24, 10, 42, 0.96);
+  border-bottom: 1px solid rgba(232, 121, 184, 0.34);
   padding: 0.5rem 1rem;
   font-size: 0.82rem;
-  color: #dce9ef;
+  color: #efe5fb;
 }
 
 .hg-clinical-return-inner {
@@ -1946,17 +1946,17 @@ html[data-foundation-theme="hypnogoddess"] .hg-three-canvas {
   gap: 0.35rem;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(22, 102, 100, 0.28);
-  border: 1px solid rgba(110, 212, 204, 0.52);
-  color: #9bf0e8 !important;
+  background: rgba(232, 121, 184, 0.16);
+  border: 1px solid rgba(243, 168, 207, 0.55);
+  color: #fad3e8 !important;
   font-weight: 700;
   text-decoration: none;
   transition: background 0.18s ease, color 0.18s ease;
 }
 
 .hg-clinical-return-link:hover {
-  background: #166664;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #c98e25, #fae096);
+  color: #120822 !important;
 }
 
 .hg-grid-2-compact {
@@ -2064,92 +2064,102 @@ html[data-foundation-theme="hypnogoddess"] .hg-three-canvas {
 
 /* =========================================================================
  * DR. PAM CLINICAL PRACTICE MODE (Default Landing Page /)
- * Calm, trustworthy, bright medical-wellness aesthetic — zero neon/occult vibe
+ * Warm, inviting, refined sanctuary in Royal Purple × Soft Rose-Pink × Satin Gold
+ * Cohesive with HypnoGoddess® brand colors while maintaining calm clinical dignity
  * ========================================================================= */
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode {
-  --theme-color-primary: #166664;
-  --theme-color-primary-hover: #0f4f4d;
-  --theme-color-surface: #ffffff;
-  --theme-color-surface-alt: #eef4f6;
-  --theme-color-background: #f7f9fb;
-  --theme-color-text-primary: #102436;
-  --theme-color-text-secondary: #365066;
-  --theme-color-border: rgba(16, 36, 54, 0.12);
-  --theme-color-accent: #166664;
+  --theme-color-primary: #e8be60;
+  --theme-color-primary-hover: #fae096;
+  --theme-color-surface: #140928;
+  --theme-color-surface-alt: #1d0e38;
+  --theme-color-background: #0d061b;
+  --theme-color-text-primary: #faf6ff;
+  --theme-color-text-secondary: #dfd5f2;
+  --theme-color-border: rgba(232, 190, 96, 0.26);
+  --theme-color-accent: #e879b8;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode body {
-  background-color: #f7f9fb !important;
-  background-image: none !important;
-  color: #102436 !important;
+  background-color: #0d061b !important;
+  background-image:
+    radial-gradient(ellipse 85% 45% at 18% 0%, rgba(232, 121, 184, 0.14), transparent 62%),
+    radial-gradient(ellipse 75% 45% at 85% 10%, rgba(138, 66, 232, 0.2), transparent 62%) !important;
+  color: #faf6ff !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode header.site-header,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #main-header {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(16, 36, 54, 0.1) !important;
-  color: #102436 !important;
-  box-shadow: 0 4px 18px rgba(16, 36, 54, 0.05) !important;
+  background: rgba(16, 7, 32, 0.94) !important;
+  border-bottom: 1px solid rgba(232, 190, 96, 0.28) !important;
+  color: #faf6ff !important;
+  box-shadow: 0 8px 26px rgba(6, 2, 14, 0.45) !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #utility-header {
-  background: #eef4f6 !important;
-  border-bottom: 1px solid rgba(16, 36, 54, 0.09) !important;
-  color: #365066 !important;
+  background: #1a0c33 !important;
+  border-bottom: 1px solid rgba(232, 121, 184, 0.2) !important;
+  color: #dfd5f2 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #utility-header select,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #nav-lang-selector,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #mobile-nav-lang-selector {
-  background-color: #ffffff !important;
-  color: #102436 !important;
-  border: 1px solid rgba(16, 36, 54, 0.18) !important;
+  background-color: #211040 !important;
+  color: #faf6ff !important;
+  border: 1px solid rgba(232, 190, 96, 0.34) !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #nav-auth-btn,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #mobile-nav-auth-btn {
-  background: #e6f2f1 !important;
-  color: #166664 !important;
-  border: 1px solid rgba(22, 102, 100, 0.22) !important;
+  background: rgba(232, 121, 184, 0.18) !important;
+  color: #fce2f0 !important;
+  border: 1px solid rgba(243, 168, 207, 0.45) !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #nav-menu {
-  background: #ffffff !important;
+  background: transparent !important;
+}
+
+@media (max-width: 1024px) {
+  html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #nav-menu {
+    background: #15092b !important;
+  }
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode .hamburger-btn {
-  color: #102436 !important;
+  color: #fae096 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header a,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header button {
-  color: #1c354b !important;
+  color: #f3ecff !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header .dp-nav-monogram {
-  color: #ffffff !important;
+  color: #160926 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a:hover,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a.active {
-  color: #166664 !important;
-  text-shadow: none !important;
+  color: #fae096 !important;
+  text-shadow: 0 0 12px rgba(232, 190, 96, 0.36) !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a[href*='experience=hypnogoddess'] {
-  background: #f3effb;
-  border: 1px solid rgba(107, 40, 224, 0.24);
-  color: #4f209c !important;
+  background: linear-gradient(135deg, rgba(232, 121, 184, 0.22), rgba(162, 89, 255, 0.24));
+  border: 1px solid rgba(243, 168, 207, 0.55);
+  color: #fce2f0 !important;
   border-radius: 999px;
-  padding: 5px 12px !important;
+  padding: 5px 13px !important;
   font-weight: 700;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a[href*='experience=hypnogoddess']:hover {
-  background: #4f209c;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, #c98e25, #fae096);
+  border-color: #fae096;
+  color: #140824 !important;
 }
 
 .dp-nav-monogram {
@@ -2159,12 +2169,13 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #166664;
-  color: #ffffff;
+  background: linear-gradient(135deg, #f3a8cf 0%, #fae096 100%);
+  color: #160926;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
+  box-shadow: 0 0 16px rgba(232, 121, 184, 0.38);
   flex-shrink: 0;
 }
 
@@ -2179,47 +2190,48 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-header nav a
 .dp-nav-brand-text strong {
   font-size: 0.98rem;
   font-weight: 800;
-  color: #102436;
+  color: #ffffff;
 }
 
 .dp-nav-brand-text small {
   font-size: 0.68rem;
   font-weight: 600;
-  color: #4d677c;
+  color: #f3b5d7;
   letter-spacing: 0.04em;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode footer.site-footer {
-  background: #102436 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: #c9d7e3 !important;
+  background: linear-gradient(180deg, #130826 0%, #090312 100%) !important;
+  border-top: 1px solid rgba(232, 190, 96, 0.28) !important;
+  color: #d6c8eb !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer h3,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer h4,
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer strong {
-  color: #ffffff !important;
+  color: #fae096 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer a {
-  color: #b8ccd9 !important;
+  color: #d6c8eb !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer a:hover {
-  color: #8ee5dc !important;
+  color: #f5b2d9 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer input {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(232, 190, 96, 0.34) !important;
   color: #ffffff !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #global-footer button[type='submit'] {
-  background: #166664 !important;
-  color: #ffffff !important;
-  border: 1px solid #1e8481 !important;
+  background: linear-gradient(135deg, #c98e25, #fae096) !important;
+  color: #140824 !important;
+  border: 1px solid #fae096 !important;
+  font-weight: 800 !important;
 }
 
 html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-footer-logo-crest,
@@ -2228,7 +2240,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-clinical-home {
-  color: #102436;
+  color: #faf6ff;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
@@ -2238,11 +2250,11 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-portal-bar {
-  background: #eef4f6;
-  border-bottom: 1px solid rgba(16, 36, 54, 0.09);
-  padding: 0.58rem 0;
+  background: linear-gradient(90deg, #1b0c35 0%, #2a1247 50%, #1b0c35 100%);
+  border-bottom: 1px solid rgba(232, 121, 184, 0.28);
+  padding: 0.6rem 0;
   font-size: 0.82rem;
-  color: #365066;
+  color: #ebdffc;
 }
 
 .dp-portal-bar-inner {
@@ -2264,41 +2276,46 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #1d8a68;
-  box-shadow: 0 0 0 4px rgba(29, 138, 104, 0.16);
+  background: #f3a8cf;
+  box-shadow: 0 0 0 4px rgba(243, 168, 207, 0.22);
   flex-shrink: 0;
 }
 
 .dp-portal-switch-link {
-  color: #3b4f66 !important;
+  color: #f3e8ff !important;
   text-decoration: none;
   font-size: 0.8rem;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 54, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 190, 96, 0.42);
   transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .dp-portal-switch-link strong {
-  color: #4f209c;
+  color: #fae096;
 }
 
 .dp-portal-switch-link:hover {
-  border-color: #4f209c;
-  background: #f5f0ff;
+  border-color: #fae096;
+  background: rgba(232, 190, 96, 0.16);
 }
 
 .dp-hero {
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8fa 100%);
+  background:
+    radial-gradient(ellipse 68% 60% at 15% 24%, rgba(232, 121, 184, 0.18), transparent 62%),
+    radial-gradient(ellipse 62% 55% at 86% 18%, rgba(145, 72, 236, 0.22), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 55% 92%, rgba(232, 190, 96, 0.1), transparent 60%),
+    linear-gradient(180deg, #130826 0%, #0d061b 100%);
   padding: clamp(2.8rem, 5.5vw, 4.75rem) 0;
-  border-bottom: 1px solid rgba(16, 36, 54, 0.08);
+  border-bottom: 1px solid rgba(232, 190, 96, 0.22);
 }
 
+/* Portrait cleanly on the LEFT, inviting clinical copy & CTAs on the RIGHT */
 .dp-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(2rem, 4.2vw, 3.6rem);
   align-items: center;
 }
 
@@ -2306,9 +2323,9 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0 0 0.65rem;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #166664;
+  color: #fae096;
 }
 
 .dp-hero-title {
@@ -2317,12 +2334,15 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   font-size: clamp(2.25rem, 4.4vw, 3.55rem);
   font-weight: 700;
   line-height: 1.1;
-  color: #102436;
+  color: #ffffff;
   letter-spacing: -0.01em;
 }
 
 .dp-title-accent {
-  color: #166664;
+  background: linear-gradient(125deg, #f7b5d9 0%, #fae096 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-style: italic;
 }
 
@@ -2330,8 +2350,12 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0 0 1.35rem;
   font-size: 1.03rem;
   line-height: 1.72;
-  color: #3a5166;
+  color: #e4dbf5;
   max-width: 58ch;
+}
+
+.dp-hero-lead strong {
+  color: #ffffff;
 }
 
 .dp-rate-notice {
@@ -2339,19 +2363,23 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.78rem 1rem;
+  padding: 0.8rem 1.05rem;
   margin-bottom: 1.45rem;
   border-radius: 12px;
-  background: #edf7f6;
-  border: 1px solid rgba(22, 102, 100, 0.24);
+  background: linear-gradient(135deg, rgba(232, 121, 184, 0.14), rgba(232, 190, 96, 0.1));
+  border: 1px solid rgba(243, 168, 207, 0.36);
   font-size: 0.88rem;
-  color: #13393e;
+  color: #f8effd;
+}
+
+.dp-rate-notice strong {
+  color: #fae096;
 }
 
 .dp-rate-badge {
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background: #166664;
+  background: linear-gradient(135deg, #c75394, #ec8ac2);
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -2371,22 +2399,21 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   justify-content: center;
   gap: 0.45rem;
   padding: 13px 24px;
-  border-radius: 10px;
-  background: #166664;
-  color: #ffffff !important;
-  font-weight: 700;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c98e25 0%, #fae096 52%, #d9a032 100%);
+  color: #140824 !important;
+  font-weight: 800;
   font-size: 0.94rem;
   text-decoration: none;
-  border: 1px solid #166664;
-  box-shadow: 0 10px 24px rgba(22, 102, 100, 0.22);
-  transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+  border: 1px solid #fae096;
+  box-shadow: 0 10px 28px rgba(232, 190, 96, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .dp-btn-primary:hover {
-  background: #0f4f4d;
-  border-color: #0f4f4d;
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(15, 79, 77, 0.26);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(232, 190, 96, 0.45);
+  filter: brightness(1.04);
 }
 
 .dp-btn-secondary {
@@ -2395,19 +2422,20 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   justify-content: center;
   gap: 0.4rem;
   padding: 13px 20px;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #102436 !important;
+  border-radius: 999px;
+  background: rgba(232, 121, 184, 0.14);
+  color: #fce8f4 !important;
   font-weight: 700;
   font-size: 0.92rem;
   text-decoration: none;
-  border: 1px solid rgba(16, 36, 54, 0.22);
-  transition: border-color 0.18s ease, background 0.18s ease;
+  border: 1px solid rgba(243, 168, 207, 0.5);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .dp-btn-secondary:hover {
-  border-color: #166664;
-  background: #f0f8f7;
+  border-color: #f7b5d9;
+  background: rgba(232, 121, 184, 0.28);
+  color: #ffffff !important;
 }
 
 .dp-btn-quiet {
@@ -2415,9 +2443,9 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   align-items: center;
   justify-content: center;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 999px;
   background: transparent;
-  color: #166664 !important;
+  color: #fae096 !important;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
@@ -2425,7 +2453,8 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-btn-quiet:hover {
-  background: rgba(22, 102, 100, 0.08);
+  background: rgba(232, 190, 96, 0.12);
+  border-color: rgba(232, 190, 96, 0.34);
 }
 
 .dp-btn-sm {
@@ -2439,30 +2468,32 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   gap: 0.9rem;
   margin-top: 1.85rem;
   padding-top: 1.45rem;
-  border-top: 1px solid rgba(16, 36, 54, 0.1);
+  border-top: 1px solid rgba(232, 190, 96, 0.22);
 }
 
 .dp-trust-item strong {
   display: block;
   font-size: 0.88rem;
   font-weight: 800;
-  color: #102436;
+  color: #fae096;
 }
 
 .dp-trust-item span {
   display: block;
   font-size: 0.78rem;
-  color: #51687c;
+  color: #d6c8eb;
   margin-top: 2px;
 }
 
 .dp-portrait-card {
   margin: 0;
-  background: #ffffff;
-  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(35, 16, 66, 0.95), rgba(18, 8, 36, 0.98));
+  border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(16, 36, 54, 0.1);
-  box-shadow: 0 22px 54px rgba(16, 36, 54, 0.12);
+  border: 1px solid rgba(232, 190, 96, 0.48);
+  box-shadow:
+    0 24px 58px rgba(4, 1, 12, 0.65),
+    0 0 36px rgba(232, 121, 184, 0.16);
 }
 
 .dp-portrait-card img {
@@ -2474,33 +2505,34 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-portrait-caption {
-  padding: 1rem 1.2rem;
+  padding: 1.05rem 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  background: #ffffff;
+  background: rgba(20, 9, 40, 0.96);
+  border-top: 1px solid rgba(232, 190, 96, 0.24);
 }
 
 .dp-portrait-caption strong {
   display: block;
-  font-size: 1rem;
-  color: #102436;
+  font-size: 1.02rem;
+  color: #ffffff;
 }
 
 .dp-portrait-caption span {
   display: block;
   font-size: 0.78rem;
-  color: #4c6478;
+  color: #e2c9e8;
   margin-top: 2px;
 }
 
 .dp-mini-book {
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: #edf7f6;
-  border: 1px solid rgba(22, 102, 100, 0.28);
-  color: #166664 !important;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c98e25, #fae096);
+  border: 1px solid #fae096;
+  color: #140824 !important;
   font-weight: 800;
   font-size: 0.8rem;
   text-decoration: none;
@@ -2508,19 +2540,20 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-mini-book:hover {
-  background: #166664;
-  color: #ffffff !important;
+  filter: brightness(1.06);
 }
 
 .dp-section {
   padding: clamp(3rem, 5.5vw, 4.5rem) 0;
-  background: #ffffff;
+  background: #0d061b;
 }
 
 .dp-section-tint {
-  background: #f3f7f9;
-  border-top: 1px solid rgba(16, 36, 54, 0.06);
-  border-bottom: 1px solid rgba(16, 36, 54, 0.06);
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(232, 121, 184, 0.09), transparent 62%),
+    linear-gradient(180deg, #160a2d 0%, #120825 100%);
+  border-top: 1px solid rgba(232, 190, 96, 0.16);
+  border-bottom: 1px solid rgba(232, 190, 96, 0.16);
 }
 
 .dp-section-head {
@@ -2543,14 +2576,14 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   font-size: clamp(1.85rem, 3.2vw, 2.55rem);
   font-weight: 700;
   line-height: 1.15;
-  color: #102436;
+  color: #ffffff;
 }
 
 .dp-subcopy {
   margin: 0;
   font-size: 0.98rem;
   line-height: 1.68;
-  color: #425a70;
+  color: #dcd1ef;
 }
 
 .dp-grid-3 {
@@ -2566,21 +2599,28 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-info-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 54, 0.09);
-  border-radius: 14px;
-  padding: 1.35rem;
-  box-shadow: 0 6px 20px rgba(16, 36, 54, 0.04);
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.88), rgba(18, 8, 36, 0.95));
+  border: 1px solid rgba(232, 121, 184, 0.24);
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 12px 28px rgba(5, 2, 12, 0.42);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.dp-info-card:hover {
+  border-color: rgba(232, 190, 96, 0.55);
+  transform: translateY(-2px);
 }
 
 .dp-info-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #edf7f6;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(232, 121, 184, 0.22), rgba(232, 190, 96, 0.18));
+  border: 1px solid rgba(243, 168, 207, 0.32);
   font-size: 1.2rem;
   margin-bottom: 0.85rem;
 }
@@ -2589,7 +2629,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0 0 0.45rem;
   font-size: 1.06rem;
   font-weight: 700;
-  color: #102436;
+  color: #ffffff;
   line-height: 1.3;
 }
 
@@ -2597,23 +2637,27 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0;
   font-size: 0.91rem;
   line-height: 1.65;
-  color: #425a70;
+  color: #d9ceec;
+}
+
+.dp-card-desc strong {
+  color: #ffffff;
 }
 
 .dp-session-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 54, 0.11);
-  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.92), rgba(18, 8, 36, 0.97));
+  border: 1px solid rgba(232, 190, 96, 0.32);
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 28px rgba(16, 36, 54, 0.06);
+  box-shadow: 0 16px 38px rgba(5, 2, 12, 0.52);
 }
 
 .dp-session-media {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #e6eef2;
+  background: #1a0c33;
   overflow: hidden;
 }
 
@@ -2629,13 +2673,14 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #166664;
+  background: rgba(20, 8, 38, 0.9);
+  border: 1px solid rgba(243, 168, 207, 0.55);
+  color: #f9d1e8;
   font-size: 0.72rem;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(16, 36, 54, 0.12);
+  box-shadow: 0 4px 14px rgba(5, 2, 12, 0.45);
 }
 
 .dp-session-body {
@@ -2661,25 +2706,25 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 .dp-price-old {
   display: block;
   font-size: 0.78rem;
-  color: #7d92a5;
+  color: #b49fc9;
 }
 
 .dp-price-now {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #166664;
+  color: #fae096;
 }
 
 .dp-price-unit {
   font-size: 0.78rem;
-  color: #546c80;
+  color: #d6c6ea;
 }
 
 .dp-sale-pill {
   margin: -2px 0 0;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #1d7a5b;
+  color: #f5a9d3;
 }
 
 .dp-session-actions {
@@ -2699,18 +2744,21 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-step-card {
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 54, 0.09);
-  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.88), rgba(18, 8, 36, 0.95));
+  border: 1px solid rgba(232, 190, 96, 0.24);
+  border-radius: 16px;
   padding: 1.4rem;
 }
 
 .dp-step-num {
   display: inline-block;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   font-weight: 700;
-  color: #166664;
+  background: linear-gradient(135deg, #f3a8cf, #fae096);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-bottom: 0.35rem;
 }
 
@@ -2719,11 +2767,11 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 2rem;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid rgba(16, 36, 54, 0.1);
-  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(38, 17, 70, 0.92), rgba(18, 8, 36, 0.97));
+  border: 1px solid rgba(232, 190, 96, 0.34);
+  border-radius: 20px;
   padding: clamp(1.35rem, 3vw, 2.2rem);
-  box-shadow: 0 12px 32px rgba(16, 36, 54, 0.06);
+  box-shadow: 0 18px 44px rgba(5, 2, 12, 0.52);
 }
 
 .dp-bio-photos {
@@ -2740,6 +2788,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 .dp-bio-photos-single .dp-bio-img-main {
   aspect-ratio: 4 / 3;
   object-position: center 30%;
+  border: 1px solid rgba(232, 190, 96, 0.3);
 }
 
 .dp-bio-img-main,
@@ -2749,7 +2798,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   min-height: 240px;
   object-fit: cover;
   object-position: center top;
-  border-radius: 12px;
+  border-radius: 14px;
   display: block;
 }
 
@@ -2769,9 +2818,10 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 .dp-quote-card {
   margin: 0;
   padding: 1.35rem;
-  border-radius: 14px;
-  background: #f7fafb;
-  border: 1px solid rgba(16, 36, 54, 0.09);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.88), rgba(18, 8, 36, 0.96));
+  border: 1px solid rgba(232, 121, 184, 0.28);
+  border-left: 3px solid #e8be60;
 }
 
 .dp-quote-head {
@@ -2787,6 +2837,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
+  border: 1px solid rgba(232, 190, 96, 0.5);
 }
 
 .dp-quote-initials {
@@ -2796,21 +2847,21 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #166664;
-  color: #ffffff;
+  background: linear-gradient(135deg, #c75394, #e8be60);
+  color: #140824;
   font-weight: 800;
   font-size: 0.9rem;
 }
 
 .dp-quote-head strong {
   display: block;
-  color: #102436;
+  color: #ffffff;
   font-size: 0.95rem;
 }
 
 .dp-quote-head span {
   display: block;
-  color: #166664;
+  color: #f5b2d9;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -2819,7 +2870,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0;
   font-size: 0.93rem;
   line-height: 1.65;
-  color: #354c61;
+  color: #ebe3fa;
   font-style: italic;
 }
 
@@ -2830,16 +2881,16 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-faq-item {
-  background: #f7fafb;
-  border: 1px solid rgba(16, 36, 54, 0.1);
-  border-radius: 12px;
-  padding: 0.95rem 1.15rem;
+  background: linear-gradient(160deg, rgba(35, 16, 66, 0.86), rgba(18, 8, 36, 0.95));
+  border: 1px solid rgba(232, 190, 96, 0.26);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
 }
 
 .dp-faq-item summary {
   font-weight: 700;
   font-size: 0.95rem;
-  color: #102436;
+  color: #fae096;
   cursor: pointer;
   line-height: 1.4;
 }
@@ -2848,7 +2899,7 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   margin: 0.7rem 0 0;
   font-size: 0.9rem;
   line-height: 1.66;
-  color: #425a70;
+  color: #dfd5f2;
 }
 
 .dp-closing-cta {
@@ -2857,15 +2908,15 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   align-items: center;
   justify-content: space-between;
   gap: 1.35rem;
-  background: #ffffff;
-  border: 1px solid rgba(22, 102, 100, 0.22);
-  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(44, 18, 78, 0.92), rgba(20, 9, 40, 0.97));
+  border: 1px solid rgba(243, 168, 207, 0.42);
+  border-radius: 20px;
   padding: clamp(1.5rem, 3vw, 2.3rem);
-  box-shadow: 0 12px 32px rgba(16, 36, 54, 0.06);
+  box-shadow: 0 18px 44px rgba(5, 2, 12, 0.5);
 }
 
 .dp-inline-link {
-  color: #166664 !important;
+  color: #fae096 !important;
   font-weight: 700;
   text-decoration: underline;
 }
@@ -2873,16 +2924,19 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 .dp-entertainment-gateway {
   margin-top: 1.75rem;
   padding: clamp(1.4rem, 3vw, 2.1rem);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #120826 0%, #241046 58%, #100620 100%);
-  border: 1px solid rgba(232, 190, 96, 0.45);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 14% 25%, rgba(232, 121, 184, 0.2), transparent 48%),
+    radial-gradient(circle at 88% 75%, rgba(162, 89, 255, 0.24), transparent 50%),
+    linear-gradient(135deg, #0d051a 0%, #241046 58%, #100620 100%);
+  border: 1px solid rgba(232, 190, 96, 0.55);
   color: #f6f2ff;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  box-shadow: 0 18px 44px rgba(11, 5, 23, 0.22);
+  box-shadow: 0 20px 48px rgba(4, 1, 12, 0.58);
 }
 
 .dp-gateway-copy {
@@ -3119,8 +3173,8 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .epk-track-clinical {
-  background: rgba(16, 48, 52, 0.62);
-  border-color: rgba(110, 212, 204, 0.38);
+  background: rgba(56, 18, 52, 0.65);
+  border-color: rgba(243, 168, 207, 0.45);
 }
 
 .epk-track-pill strong {
