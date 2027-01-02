@@ -2302,6 +2302,8 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-hero {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(ellipse 68% 60% at 15% 24%, rgba(232, 121, 184, 0.18), transparent 62%),
     radial-gradient(ellipse 62% 55% at 86% 18%, rgba(145, 72, 236, 0.22), transparent 62%),
@@ -2309,6 +2311,41 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
     linear-gradient(180deg, #130826 0%, #0d061b 100%);
   padding: clamp(2.8rem, 5.5vw, 4.75rem) 0;
   border-bottom: 1px solid rgba(232, 190, 96, 0.22);
+}
+
+.dp-hero > .dp-container {
+  position: relative;
+  z-index: 2;
+}
+
+.dp-hero-ornament {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(560px, 56vw);
+  height: auto;
+  opacity: 0.085;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 28px rgba(232, 190, 96, 0.25));
+}
+
+.dp-spec-head-flex {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dp-botanical-accent {
+  width: 148px;
+  height: auto;
+  flex-shrink: 0;
+  opacity: 0.92;
+  filter: drop-shadow(0 12px 24px rgba(5, 2, 12, 0.55));
 }
 
 /* Portrait cleanly on the LEFT, inviting clinical copy & CTAs on the RIGHT */
@@ -2763,8 +2800,10 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 }
 
 .dp-bio-panel {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: 2rem;
   align-items: center;
   background: linear-gradient(155deg, rgba(38, 17, 70, 0.92), rgba(18, 8, 36, 0.97));
@@ -2772,6 +2811,184 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
   border-radius: 20px;
   padding: clamp(1.35rem, 3vw, 2.2rem);
   box-shadow: 0 18px 44px rgba(5, 2, 12, 0.52);
+}
+
+.dp-bio-panel > *:not(.dp-filigree) {
+  position: relative;
+  z-index: 2;
+}
+
+.dp-filigree,
+.hg-filigree {
+  position: absolute;
+  width: 118px;
+  height: auto;
+  opacity: 0.2;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.dp-filigree-tl,
+.hg-filigree-tl {
+  top: 6px;
+  left: 6px;
+}
+
+.dp-filigree-br,
+.hg-filigree-br {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.dp-bio-photos-trio {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-rows: 196px 196px;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.dp-bio-tile {
+  margin: 0;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #140826;
+  border: 1px solid rgba(232, 190, 96, 0.36);
+  box-shadow: 0 12px 28px rgba(4, 1, 12, 0.45);
+}
+
+.dp-bio-tile-lead {
+  grid-row: 1 / span 2;
+}
+
+.dp-bio-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+}
+
+.dp-bio-tile-lead img {
+  object-position: 44% 18%;
+}
+
+.dp-bio-tile figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.35rem 0.78rem 0.62rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 5, 24, 0.94) 68%);
+  font-size: 0.73rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fae096;
+}
+
+/* Layered Satin-Gold Depth Overlays for HypnoGoddess® Portal, EPK & About Milestones */
+.hg-depth-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hg-depth-card > *:not(.hg-depth-rosette):not(.hg-depth-eye):not(.hg-filigree) {
+  position: relative;
+  z-index: 2;
+}
+
+.hg-depth-rosette {
+  position: absolute;
+  left: -110px;
+  top: -110px;
+  width: 390px;
+  height: auto;
+  opacity: 0.095;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.hg-depth-rosette-vip {
+  left: auto;
+  right: -95px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  opacity: 0.1;
+}
+
+.hg-depth-eye {
+  position: absolute;
+  right: -32px;
+  bottom: -24px;
+  width: 240px;
+  height: auto;
+  opacity: 0.09;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.epk-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.epk-hero > .epk-container {
+  position: relative;
+  z-index: 2;
+}
+
+.epk-hero-rosette {
+  position: absolute;
+  right: -130px;
+  top: -85px;
+  width: 480px;
+  height: auto;
+  opacity: 0.075;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.about-milestone-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.65rem;
+}
+
+.about-milestone-photo {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #120924;
+  border: 1px solid rgba(232, 190, 96, 0.38);
+  box-shadow: 0 16px 38px rgba(4, 1, 12, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-milestone-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.about-milestone-photo figcaption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fae096;
+  background: rgba(14, 7, 29, 0.94);
+  border-top: 1px solid rgba(232, 190, 96, 0.2);
 }
 
 .dp-bio-photos {
@@ -3002,8 +3219,33 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
     gap: 0.65rem;
   }
 
-  .dp-bio-photos {
+  .dp-bio-photos,
+  .dp-bio-photos-trio {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .dp-bio-tile-lead {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+  }
+
+  .dp-bio-tile-lead img {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .dp-spec-head-flex {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dp-botanical-accent {
+    width: 112px;
+  }
+
+  .about-milestone-gallery {
+    grid-template-columns: 1fr;
   }
 
   .dp-session-top {

@@ -59,7 +59,7 @@ const CLINICAL_SESSION_OVERRIDES = {
   'hypnotherapy-session-therapy': {
     label: 'Clinical Hypnotherapy (1 Hour)',
     tag: 'Most Requested · Clinical Care',
-    image: './assets/images/ig/ueni-46.jpg',
+    image: './assets/images/clinical/naturopathic-stethoscope-herbs.jpg',
     desc: 'Confidential 1-on-1 clinical session integrating naturopathic mind-body science, neuroplasticity, and Neuro-Emotional Technique (NET) for anxiety, sleep, smoking cessation, weight management, pain relief, or habit recovery.'
   },
   'hypnotherapy-session-demonstration': {
@@ -71,13 +71,13 @@ const CLINICAL_SESSION_OVERRIDES = {
   'hypnotherapy-session-novelty': {
     label: 'Guided Therapeutic Relaxation Session (1 Hour)',
     tag: 'Stress Relief & Decompression',
-    image: './assets/images/services/hypnotherapy-therapy.jpg',
+    image: './assets/images/clinical/integrative-zen-candle.jpg',
     desc: 'A peaceful, structured 60-minute guided relaxation and restorative visualization session designed for deep nervous-system rest, mental reset, and stress decompression.'
   },
   'hypnotherapy-session-biospiritual': {
     label: 'Integrative Deep Reflection Session (1 Hour)',
     tag: 'Optional Holistic Session',
-    image: './assets/images/services/hypnotherapy-biospiritual.jpg',
+    image: './assets/images/clinical/crystal-pendulum-stones.webp',
     desc: 'An optional deeper mind-body and reflective regression session tailored respectfully to each client’s personal goals, comfort level, and worldview.'
   }
 };
@@ -135,6 +135,7 @@ export function renderDrPamClinicalHomeHTML() {
            1. CLINICAL PRACTICE HERO (Booking-First, Calm, Medically Grounded)
            ================================================================= -->
       <section class="dp-hero" id="clinical-hero">
+        <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="dp-hero-ornament" decoding="async" />
         <div class="dp-container">
           <div class="dp-hero-grid">
             <div class="dp-hero-visual">
@@ -212,12 +213,22 @@ export function renderDrPamClinicalHomeHTML() {
            ================================================================= -->
       <section class="dp-section dp-section-tint" id="clinical-focus">
         <div class="dp-container">
-          <div class="dp-section-head">
-            <p class="dp-eyebrow">CLINICAL SPECIALTIES</p>
-            <h2 class="dp-heading">How Clinical Hypnotherapy Supports Your Health</h2>
-            <p class="dp-subcopy">
-              Every session is structured around practical, measurable progress &mdash; pairing calm nervous-system regulation with targeted subconscious habit reprogramming.
-            </p>
+          <div class="dp-spec-head-flex">
+            <div class="dp-section-head" style="margin-bottom:0;">
+              <p class="dp-eyebrow">CLINICAL SPECIALTIES</p>
+              <h2 class="dp-heading">How Clinical Hypnotherapy Supports Your Health</h2>
+              <p class="dp-subcopy">
+                Every session is structured around practical, measurable progress &mdash; pairing calm nervous-system regulation with targeted subconscious habit reprogramming.
+              </p>
+            </div>
+            <img
+              src="./assets/images/accents/naturopathic-botanical-emblem.png"
+              alt="Holistic naturopathic botanical wellness emblem"
+              class="dp-botanical-accent"
+              width="170"
+              height="119"
+              loading="lazy"
+            />
           </div>
 
           <div class="dp-grid-3">
@@ -323,9 +334,21 @@ export function renderDrPamClinicalHomeHTML() {
 
           <!-- Dr. Pam Clinical Credentials -->
           <div class="dp-bio-panel">
-            <div class="dp-bio-photos">
-              <img src="./assets/images/press/dr-pam-cream-editorial.jpg" alt="Dr. Pam warm editorial portrait" class="dp-bio-img-main" loading="lazy" />
-              <img src="./assets/images/ig/ueni-49.jpg" alt="Dr. Pam presenting on mind-body neuroscience at a clinical conference" class="dp-bio-img-sub" loading="lazy" />
+            <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="dp-filigree dp-filigree-tl" loading="lazy" />
+            <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="dp-filigree dp-filigree-br" loading="lazy" />
+            <div class="dp-bio-photos dp-bio-photos-trio">
+              <figure class="dp-bio-tile dp-bio-tile-lead">
+                <img src="./assets/images/press/dr-pam-white-coat-ceremony.jpg" alt="Dr. Pam at her Southwest College of Naturopathic Medicine White Coat Ceremony" loading="lazy" />
+                <figcaption>White Coat Ceremony &middot; SCNM</figcaption>
+              </figure>
+              <figure class="dp-bio-tile">
+                <img src="./assets/images/press/dr-pam-graduation-portrait.jpg" alt="Dr. Pam in doctoral graduation regalia and emerald medical hood" loading="lazy" />
+                <figcaption>Doctoral Graduation</figcaption>
+              </figure>
+              <figure class="dp-bio-tile">
+                <img src="./assets/images/press/dr-pam-cream-editorial.jpg" alt="Dr. Pam warm editorial portrait" loading="lazy" />
+                <figcaption>Integrative Practitioner</figcaption>
+              </figure>
             </div>
             <div class="dp-bio-text">
               <p class="dp-eyebrow">MEET YOUR PRACTITIONER</p>

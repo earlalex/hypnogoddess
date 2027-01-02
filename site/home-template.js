@@ -203,7 +203,11 @@ export function renderHypnoGoddessHomeHTML() {
            ================================================================= -->
       <section class="hg-section" id="illusion-lab">
         <div class="hg-container">
-          <div class="hg-illusion-lab">
+          <div class="hg-illusion-lab hg-depth-card">
+            <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="hg-depth-rosette" loading="lazy" />
+            <img src="./assets/images/accents/hypnotic-eye-gold.png" alt="" aria-hidden="true" class="hg-depth-eye" loading="lazy" />
+            <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="hg-filigree hg-filigree-tl" loading="lazy" />
+            <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="hg-filigree hg-filigree-br" loading="lazy" />
             <div style="text-align:center;max-width:700px;margin:0 auto;">
               <p class="hg-eyebrow" style="justify-content:center;">✦ INTERACTIVE SUBCONSCIOUS EXPERIMENT</p>
               <h2 class="hg-heading">Choose One Card &amp; <span class="hg-script-accent">Reveal Your Trance Archetype</span></h2>
@@ -620,7 +624,8 @@ export function renderHypnoGoddessHomeHTML() {
           </div>
 
           <!-- Single Unified VIP & Follow Banner (Replaces 3 stacked social/CTA blocks!) -->
-          <div class="hg-vip-banner" id="vip-updates" style="margin-top:2rem;">
+          <div class="hg-vip-banner hg-depth-card" id="vip-updates" style="margin-top:2rem;">
+            <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="hg-depth-rosette hg-depth-rosette-vip" loading="lazy" />
             <div>
               <p class="hg-eyebrow" style="margin-bottom:4px;">✦ FOLLOW EVERYWHERE &amp; JOIN THE INNER TRANCE</p>
               <h3 style="margin:0 0 6px;font-family:'Cinzel',Georgia,serif;font-size:clamp(1.2rem,2.2vw,1.65rem);color:#FFFFFF;">

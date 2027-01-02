@@ -72,7 +72,21 @@ const EPK_PRESS_PHOTOS = [
     filename: 'DrPam-Warm-Editorial-Portrait.jpg',
     title: 'Dr. Pam — Warm Editorial Portrait',
     usage: 'Podcasts · Press Features · Profiles',
-    dims: '1170 × 1130 px'
+    dims: '837 × 1130 px'
+  },
+  {
+    src: './assets/images/press/dr-pam-white-coat-ceremony.jpg',
+    filename: 'DrPam-SCNM-White-Coat-Ceremony.jpg',
+    title: 'Dr. Pam — SCNM White Coat Ceremony',
+    usage: 'Medical Press · University Keynotes',
+    dims: '2016 × 1512 px'
+  },
+  {
+    src: './assets/images/press/dr-pam-graduation-portrait.jpg',
+    filename: 'DrPam-Doctorate-Graduation-Portrait.jpg',
+    title: 'Dr. Pam — Doctoral Graduation Portrait',
+    usage: 'Academic Features · Keynote Bios',
+    dims: '828 × 828 px'
   },
   {
     src: './assets/images/press/hypnogoddess-pink-suit-hd.jpg',
@@ -170,6 +184,7 @@ export function renderEpkHTML() {
            1. EXECUTIVE EPK HERO & FAST-FACT SHEET
            ================================================================= -->
       <section class="epk-hero">
+        <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="epk-hero-rosette epk-no-print" decoding="async" />
         <div class="epk-container">
           <div class="epk-hero-grid">
             <div>
