@@ -70,8 +70,9 @@ function buildYouTubeVideoRecord(v) {
 export async function initSiteOverlay() {
   // 0. Ensure transparent WebP logo appears cleanly in global footer + clean page titles
   const enhanceChrome = () => {
+    const isClinical = document.documentElement.classList.contains('hg-clinical-mode');
     const footerBrand = document.querySelector('#global-footer h3, #global-footer .footer-brand');
-    if (footerBrand && !document.getElementById('hg-footer-logo-crest')) {
+    if (footerBrand && !isClinical && !document.getElementById('hg-footer-logo-crest')) {
       const img = document.createElement('img');
       img.id = 'hg-footer-logo-crest';
       img.src = './assets/images/hypnogoddess-logo.webp';

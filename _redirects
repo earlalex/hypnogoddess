@@ -1,4 +1,8 @@
 # Legacy hypnogoddess.org / UENI route redirects -> Foundation SPA routes
+/hypnogoddess /?experience=hypnogoddess 301
+/entertainment /?experience=hypnogoddess 301
+/stage /?experience=hypnogoddess 301
+/clinical / 301
 /about-us /about 301
 /about-us/* /about 301
 /bio /about 301

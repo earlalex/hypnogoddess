@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v9';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v10';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -73,14 +73,13 @@
         siteName: 'HypnoGoddess'
       },
       navigation: [
-        { label: 'Home', url: '/', target: '_self', requiredRole: 'public' },
-        { label: '🎮 Game', url: '/#sleep-gun-arcade', target: '_self', requiredRole: 'public' },
-        { label: 'Shop & Sessions', url: '/shop', target: '_self', requiredRole: 'public' },
-        { label: '2027 Tour', url: '/events', target: '_self', requiredRole: 'public' },
-        { label: 'Videos', url: '/videos', target: '_self', requiredRole: 'public' },
-        { label: 'Gallery', url: '/gallery', target: '_self', requiredRole: 'public' },
+        { label: 'Clinical Practice', url: '/', target: '_self', requiredRole: 'public' },
+        { label: 'Sessions & Store', url: '/shop', target: '_self', requiredRole: 'public' },
         { label: 'Dr. Pam', url: '/about', target: '_self', requiredRole: 'public' },
-        { label: 'Book / Contact', url: '/contact', target: '_self', requiredRole: 'public' }
+        { label: 'Videos', url: '/videos', target: '_self', requiredRole: 'public' },
+        { label: '2027 Tour', url: '/events', target: '_self', requiredRole: 'public' },
+        { label: 'Book / Contact', url: '/contact', target: '_self', requiredRole: 'public' },
+        { label: '✨ HypnoGoddess®', url: '/?experience=hypnogoddess', target: '_self', requiredRole: 'public' }
       ],
       chatbot: {
         enabled: true,
@@ -235,8 +234,19 @@
     document.documentElement.setAttribute('data-foundation-theme', 'hypnogoddess');
 
     const cleanPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
-    if (cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html') {
+    const expParam = (params.get('experience') || params.get('mode') || '').toLowerCase();
+    const isHomeRoute = cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html';
+    const wantsEntertainment =
+      expParam === 'hypnogoddess' ||
+      expParam === 'entertainment' ||
+      expParam === 'stage' ||
+      (window.location.hash || '') === '#sleep-gun-arcade';
+    const isClinicalLanding = isHomeRoute && !wantsEntertainment;
+    if (isHomeRoute) {
       document.documentElement.classList.add('hg-route-home');
+    }
+    if (isClinicalLanding) {
+      document.documentElement.classList.add('hg-clinical-mode');
     }
 
     const existingThemeRaw = localStorage.getItem('foundation_theme_config');
@@ -287,10 +297,12 @@
     document.documentElement.classList.add('site-booting');
     document.documentElement.setAttribute('aria-busy', 'true');
 
+    const isClinicalBoot = document.documentElement.classList.contains('hg-clinical-mode');
     const styleEl = document.createElement('style');
     styleEl.id = 'site-boot-loader-style';
     styleEl.textContent = `
       html.site-booting, html.site-transitioning { background: #07040F !important; overflow: hidden !important; }
+      html.hg-clinical-mode.site-booting, html.hg-clinical-mode.site-transitioning { background: #F7F9FB !important; }
       html.site-booting > body { opacity: 0 !important; pointer-events: none !important; }
       html.site-transitioning #app { opacity: 0 !important; transition: none !important; }
       #site-boot-loader {
@@ -303,6 +315,21 @@
         text-align: center; opacity: 1; visibility: visible;
         transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s ease;
       }
+      html.hg-clinical-mode #site-boot-loader {
+        background: linear-gradient(180deg, #FFFFFF 0%, #F2F6F9 100%);
+        color: #102436;
+      }
+      #site-boot-loader .sbl-clinical-badge {
+        width: 72px; height: 72px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: #166664; color: #FFFFFF;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.65rem; font-weight: 700; letter-spacing: 0.06em;
+        box-shadow: 0 12px 30px rgba(22, 102, 100, 0.22);
+      }
+      html.hg-clinical-mode #site-boot-loader .sbl-tagline { color: #3B5166; font-style: normal; font-size: 1.05rem; font-weight: 600; }
+      html.hg-clinical-mode #site-boot-loader .sbl-track { background: rgba(16, 36, 54, 0.12); }
+      html.hg-clinical-mode #site-boot-loader .sbl-bar { background: linear-gradient(90deg, transparent, #166664, #3B8B87, transparent); }
       #site-boot-loader.is-instant { transition: none !important; }
       #site-boot-loader.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
       #site-boot-loader .sbl-logo {
@@ -340,8 +367,14 @@
     loader.id = 'site-boot-loader';
     loader.setAttribute('role', 'status');
     loader.setAttribute('aria-live', 'polite');
-    loader.setAttribute('aria-label', 'Loading HypnoGoddess');
-    loader.innerHTML = `
+    loader.setAttribute('aria-label', isClinicalBoot ? 'Loading Dr. Pam Clinical Practice' : 'Loading HypnoGoddess');
+    loader.innerHTML = isClinicalBoot
+      ? `
+      <div class="sbl-clinical-badge" aria-hidden="true">DP</div>
+      <p class="sbl-tagline">Dr. Pam &middot; Clinical Hypnotherapy &amp; Mind-Body Care</p>
+      <div class="sbl-track" aria-hidden="true"><div class="sbl-bar"></div></div>
+    `
+      : `
       <img class="sbl-logo" src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess" decoding="async" fetchpriority="high" />
       <p class="sbl-tagline">Shift Your Mind... Change Your Reality</p>
       <div class="sbl-track" aria-hidden="true"><div class="sbl-bar"></div></div>

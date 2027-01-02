@@ -11,6 +11,7 @@
 import { themePresets } from '../core/theme.js';
 import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL, HYPNOGODDESS_CONTACT } from './data.js';
 import { renderHypnoGoddessHomeHTML } from './home-template.js';
+import { renderDrPamClinicalHomeHTML } from './clinical-home-template.js';
 
 let magicStageModPromise = null;
 function loadMagicStageModule() {
@@ -97,7 +98,7 @@ function initCursorStardust() {
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (!sparklesEnabled) return;
+      if (!sparklesEnabled || document.documentElement.classList.contains('hg-clinical-mode')) return;
       const now = performance.now();
       if (now - lastSpawn < 110) return;
       lastSpawn = now;
@@ -328,10 +329,57 @@ const ARCHETYPE_MESSAGES = {
     'The Magnetic Icon — You light up around storytelling, presence, and live energy. Try a 1-hour Novelty Pocket-Watch Experience ($105 Holiday Sale — 65% off reg. $300 through 1/31/2027) or catch a 2027 World Tour stop!'
 };
 
+function syncClinicalHeaderChrome(isClinical) {
+  const header = document.getElementById('global-header');
+  if (header) {
+    const brandAnchor =
+      header.querySelector('#main-header .nav-container > a') ||
+      header.querySelector('.brand, .logo, a[href="/"], a[href="/home"]') ||
+      header.querySelector('a');
+    if (brandAnchor) {
+      if (!brandAnchor.dataset.hgOriginalHtml) {
+        brandAnchor.dataset.hgOriginalHtml = brandAnchor.innerHTML;
+      }
+      if (isClinical) {
+        brandAnchor.innerHTML = `<span class="dp-nav-monogram" aria-hidden="true">DP</span><span class="dp-nav-brand-text"><strong>Dr. Pam</strong><small>Clinical Hypnotherapy</small></span>`;
+      } else if (brandAnchor.dataset.hgOriginalHtml) {
+        brandAnchor.innerHTML = brandAnchor.dataset.hgOriginalHtml;
+      }
+    }
+    const utilBrand = header.querySelector('#utility-header .utility-left > span:first-child');
+    if (utilBrand) {
+      if (!utilBrand.dataset.hgOriginalText) {
+        utilBrand.dataset.hgOriginalText = utilBrand.textContent || 'HypnoGoddess';
+      }
+      utilBrand.textContent = isClinical ? 'Dr. Pam · Clinical Practice' : utilBrand.dataset.hgOriginalText;
+    }
+  }
+  const loader = document.getElementById('site-boot-loader');
+  if (loader) {
+    loader.innerHTML = isClinical
+      ? `<div class="sbl-clinical-badge" aria-hidden="true">DP</div><p class="sbl-tagline">Dr. Pam &middot; Clinical Hypnotherapy &amp; Mind-Body Care</p><div class="sbl-track" aria-hidden="true"><div class="sbl-bar"></div></div>`
+      : `<img class="sbl-logo" src="./assets/images/hypnogoddess-logo.webp" alt="HypnoGoddess" decoding="async" /><p class="sbl-tagline">Shift Your Mind... Change Your Reality</p><div class="sbl-track" aria-hidden="true"><div class="sbl-bar"></div></div>`;
+  }
+  const fxBtn = document.getElementById('hg-fx-toggle');
+  if (fxBtn) fxBtn.style.display = isClinical ? 'none' : '';
+}
+
 export function mountHypnoGoddessHomeIfActive() {
   const cleanPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  const qs = new URLSearchParams(window.location.search || '');
+  const expParam = (qs.get('experience') || qs.get('mode') || '').toLowerCase();
   const isHome = cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html';
+  const wantsEntertainment =
+    expParam === 'hypnogoddess' ||
+    expParam === 'entertainment' ||
+    expParam === 'stage' ||
+    (window.location.hash || '') === '#sleep-gun-arcade';
+  const isClinicalHome = isHome && !wantsEntertainment;
+  const isEntertainmentHome = isHome && wantsEntertainment;
+
   document.documentElement.classList.toggle('hg-route-home', isHome);
+  document.documentElement.classList.toggle('hg-clinical-mode', isClinicalHome);
+  syncClinicalHeaderChrome(isClinicalHome);
   const myEpoch = ++homeMountEpoch;
 
   if (activeGameObserver) {
@@ -347,7 +395,7 @@ export function mountHypnoGoddessHomeIfActive() {
     activeArcadeHashListener = null;
   }
 
-  if (!isHome) {
+  if (!isEntertainmentHome) {
     if (activeStageApi) {
       activeStageApi.destroy();
       activeStageApi = null;
@@ -356,11 +404,30 @@ export function mountHypnoGoddessHomeIfActive() {
       activeGameApi.destroy();
       activeGameApi = null;
     }
+  }
+
+  if (!isHome) {
     return;
   }
 
   const app = document.getElementById('app');
   if (!app) return;
+
+  if (isClinicalHome) {
+    app.innerHTML = renderDrPamClinicalHomeHTML();
+    document.title = 'Dr. Pam — Clinical Hypnotherapy & Integrative Mind-Body Care';
+    if (window.location.hash && window.location.hash.length > 1) {
+      const targetId = decodeURIComponent(window.location.hash.slice(1));
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          const headerHeight = document.getElementById('global-header')?.getBoundingClientRect?.().height || 76;
+          window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight - 12), behavior: 'smooth' });
+        }
+      });
+    }
+    return;
+  }
 
   if (activeGameApi) {
     activeGameApi.destroy();
@@ -368,6 +435,7 @@ export function mountHypnoGoddessHomeIfActive() {
   }
 
   app.innerHTML = renderHypnoGoddessHomeHTML();
+  document.title = 'HypnoGoddess® — Dr. Pam | Stage Hypnosis, Comedy & 2027 World Tour';
 
   // 1. Mount Three.js 3D Illusion Hero Stage lazily after first real user gesture (or desktop idle)
   //    Prevents 14s+ software WebGL shader compilation from blocking mobile first-paint/TBT!

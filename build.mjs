@@ -42,8 +42,8 @@ if (!IS_CI && fs.existsSync(path.join(localCore, 'scripts', 'assemble-site.mjs')
 }
 
 const HEAD_INJECT_HTML = `
-  <meta name="description" content="HypnoGoddess® (Dr. Pam) — Clinical hypnotherapy, international comedy &amp; stage hypnosis, 2027 World Tour, keynote speaking, and official HypnoGoddess merch." />
-  <meta name="theme-color" content="#0B0616" />
+  <meta name="description" content="Dr. Pam — Clinical hypnotherapy, naturopathic mind-body care, and Neuro-Emotional Technique (NET) in Phoenix &amp; virtually worldwide, plus the HypnoGoddess® entertainment &amp; 2027 World Tour portal." />
+  <meta name="theme-color" content="#F7F9FB" />
   <link rel="canonical" href="https://hypnogoddess.pages.dev/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32x32.png" />
@@ -60,8 +60,8 @@ const HEAD_INJECT_HTML = `
   <meta name="twitter:title" content="HypnoGoddess® — Dr. Pam" />
   <meta name="twitter:description" content="Hypnosis • Comedy • Science • Transformation. Clinical hypnotherapy, 2027 Global Tour, keynote speaking &amp; official merch." />
   <meta name="twitter:image" content="https://hypnogoddess.pages.dev/assets/images/hypnogoddess-og-card.jpg" />
-  <link rel="preload" as="image" href="./assets/images/hypnogoddess-logo.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="./assets/images/ig/ueni-54.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/dr-pamela-vaden-clinical.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/images/hypnogoddess-logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -179,7 +179,7 @@ try {
     foundationRef: FOUNDATION_REF,
     localFoundationPath: corePath,
     siteName: 'hypnogoddess',
-    htmlTitle: 'HypnoGoddess® — Dr. Pam | Hypnosis & Comedy',
+    htmlTitle: 'Dr. Pam — Clinical Hypnotherapy & Mind-Body Care | HypnoGoddess®',
     headInjectHtml: HEAD_INJECT_HTML,
     seoFallbackHtml: SEO_FALLBACK_HTML
   });
