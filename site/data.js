@@ -608,7 +608,13 @@ export const HYPNOGODDESS_VIDEOS = [
  */
 const FEATURED_IG_AND_MAGIC_PHOTOS = [
   ['./assets/images/world-tour-2027-flyer.webp', 'World Tour 2027 Official Master Flyer', 'Tour & Travel', 'One Mic. Every Continent. All Energy. No Limits — 45+ stops across Asia, South America, Africa, Australia, Texas & Europe.'],
-  ['./assets/images/ig/ueni-54.jpg', 'Stage Glamour Spotlight', 'Stage & Comedy', 'Dr. Pam backstage before taking the live comedy & hypnosis stage.'],
+  ['./assets/images/press/hypnogoddess-pink-suit-hd.jpg', 'Stage Glamour Spotlight (HD)', 'Stage & Comedy', 'Dr. Pam backstage before taking the live comedy & hypnosis stage.'],
+  ['./assets/images/press/dr-pam-studio-white-closeup.jpg', 'Official Studio Close-Up Portrait', 'Instagram Highlights', 'Signature high-resolution editorial studio portrait of Dr. Pam (HypnoGoddess®).'],
+  ['./assets/images/press/dr-pam-studio-white-full.jpg', 'Official Studio Full-Length Portrait', 'Instagram Highlights', 'Full-length studio headliner portrait of HypnoGoddess®.'],
+  ['./assets/images/press/dr-pam-cream-editorial.jpg', 'Dr. Pam — Warm Editorial Portrait', 'Clinical Practice', 'Warm off-stage portrait of Dr. Pam for clinical, keynote, and podcast features.'],
+  ['./assets/images/press/hypnogoddess-pocketwatch-clean.jpg', 'Classic Silver Pocket-Watch Studio Portrait', 'Instagram Highlights', 'Clean studio pocket-watch hypnosis portrait of HypnoGoddess®.'],
+  ['./assets/images/press/hypnogoddess-stage-volunteer-hd.jpg', 'Live Comedy Club Volunteer Induction (HD)', 'Stage & Comedy', 'Unscripted live comedy club stage hypnosis demonstration.'],
+  ['./assets/images/press/hypnogoddess-wordmark-banner.jpg', 'Official HypnoGoddess® Silhouette Wordmark', 'Tour & Travel', 'Official glowing purple and pink HypnoGoddess® silhouette wordmark banner.'],
   ['./assets/images/ig/ueni-60.jpg', 'Hypnotic Spiral Illusion Portrait', 'Instagram Highlights', 'Optical illusion spiral portrait with silver pocket watch — step inside the trance.'],
   ['./assets/images/ig/ueni-52.jpg', 'Watch The Pendulum — Classic Induction', 'Instagram Highlights', 'Signature HypnoGoddess pocket-watch portrait — Shift Your Mind, Change Your Reality.'],
   ['./assets/images/ig/ig-post-07.jpg', 'Editorial Studio Portrait — Dr. Pam', 'Instagram Highlights', 'Off-stage editorial portrait from @hypnogoddessisis.'],

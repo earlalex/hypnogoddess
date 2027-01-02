@@ -65,28 +65,49 @@ const EPK_PRESS_PHOTOS = [
     filename: 'DrPam-Clinical-WhiteCoat-Portrait.jpg',
     title: 'Dr. Pam — Clinical White-Coat Portrait',
     usage: 'Medical · Keynotes · Podcasts',
-    dims: '963 × 1200 px'
+    dims: '1170 × 1458 px'
   },
   {
-    src: './assets/images/ig/ueni-54.jpg',
-    filename: 'HypnoGoddess-Stage-Headliner-Portrait.jpg',
-    title: 'HypnoGoddess® — Stage Headliner',
+    src: './assets/images/press/dr-pam-cream-editorial.jpg',
+    filename: 'DrPam-Warm-Editorial-Portrait.jpg',
+    title: 'Dr. Pam — Warm Editorial Portrait',
+    usage: 'Podcasts · Press Features · Profiles',
+    dims: '1170 × 1130 px'
+  },
+  {
+    src: './assets/images/press/hypnogoddess-pink-suit-hd.jpg',
+    filename: 'HypnoGoddess-Stage-Headliner-HD.jpg',
+    title: 'HypnoGoddess® — Stage Headliner (HD)',
     usage: 'Comedy Clubs · Flyers · Posters',
-    dims: '540 × 960 px'
+    dims: '1170 × 2080 px'
   },
   {
-    src: './assets/images/ig/ueni-38.jpg',
-    filename: 'HypnoGoddess-WorldTour2027-Portrait.jpg',
-    title: 'World Tour 2027 Official Portrait',
-    usage: 'Tour Press · Magazine Features',
-    dims: '992 × 1200 px'
+    src: './assets/images/press/dr-pam-studio-white-closeup.jpg',
+    filename: 'HypnoGoddess-Studio-Portrait-CloseUp.jpg',
+    title: 'Official Studio Portrait (Close-Up)',
+    usage: 'Magazine · Press Releases · Marquees',
+    dims: '1170 × 1415 px'
   },
   {
-    src: './assets/images/ig/ueni-52.jpg',
-    filename: 'HypnoGoddess-Pendulum-Classic.jpg',
-    title: 'Classic Pocket-Watch Portrait',
+    src: './assets/images/press/dr-pam-studio-white-full.jpg',
+    filename: 'HypnoGoddess-Studio-Portrait-Full.jpg',
+    title: 'Official Studio Portrait (Full Length)',
+    usage: 'Posters · Tour Billboards · Promo',
+    dims: '1170 × 1409 px'
+  },
+  {
+    src: './assets/images/press/hypnogoddess-pocketwatch-clean.jpg',
+    filename: 'HypnoGoddess-PocketWatch-Studio.jpg',
+    title: 'Classic Pocket-Watch Studio Shot',
     usage: 'Stage Hypnosis · Editorial',
-    dims: '992 × 1200 px'
+    dims: '1148 × 1354 px'
+  },
+  {
+    src: './assets/images/press/hypnogoddess-stage-volunteer-hd.jpg',
+    filename: 'HypnoGoddess-Live-Stage-Induction-HD.jpg',
+    title: 'Live Stage Hypnosis Induction (HD)',
+    usage: 'Action Stage Shot · Promoters',
+    dims: '1536 × 2048 px'
   },
   {
     src: './assets/images/ig/ueni-49.jpg',
@@ -96,11 +117,18 @@ const EPK_PRESS_PHOTOS = [
     dims: '904 × 1200 px'
   },
   {
-    src: './assets/images/ig/ueni-42.jpg',
-    filename: 'HypnoGoddess-HouseOfComedy-Live.jpg',
-    title: 'Rick Bronson’s House of Comedy Live',
-    usage: 'Action Stage Shot · Promoters',
-    dims: '1200 × 678 px'
+    src: './assets/images/press/hypnogoddess-wordmark-banner.jpg',
+    filename: 'HypnoGoddess-Official-Wordmark-Banner.jpg',
+    title: 'Official HypnoGoddess® Wordmark Banner',
+    usage: 'Web Banners · Stage Screens · Sponsors',
+    dims: '1715 × 1152 px'
+  },
+  {
+    src: './assets/images/hypnogoddess-logo.webp',
+    filename: 'HypnoGoddess-Official-Logo-Transparent.webp',
+    title: 'Official Transparent Brand Crest',
+    usage: 'Flyer Overlay · Sponsors · Press',
+    dims: '512 × 512 px (Transparent)'
   },
   {
     src: './assets/images/world-tour-2027-flyer.jpg',
@@ -110,11 +138,11 @@ const EPK_PRESS_PHOTOS = [
     dims: '898 × 1200 px'
   },
   {
-    src: './assets/images/hypnogoddess-logo.webp',
-    filename: 'HypnoGoddess-Official-Logo-Transparent.webp',
-    title: 'Official Transparent Brand Crest',
-    usage: 'Flyer Overlay · Sponsors · Press',
-    dims: '512 × 512 px (PNG/WebP)'
+    src: './assets/images/press/hypnogoddess-social-banner.png',
+    filename: 'HypnoGoddess-Dual-Identity-Social-Banner.png',
+    title: 'Dual-Identity Wide Social Banner',
+    usage: 'X / Eventbrite / Press Headers',
+    dims: '1500 × 500 px'
   }
 ];
 
@@ -182,11 +210,11 @@ export function renderEpkHTML() {
 
             <div class="epk-hero-portraits">
               <figure class="epk-portrait-tile">
-                <img src="./assets/images/dr-pamela-vaden-clinical.jpg" alt="Dr. Pam clinical keynote portrait" width="963" height="1200" fetchpriority="high" />
+                <img src="./assets/images/dr-pamela-vaden-clinical.jpg" alt="Dr. Pam clinical keynote portrait" width="1170" height="1458" fetchpriority="high" />
                 <figcaption>Dr. Pam &middot; Clinical &amp; Keynote</figcaption>
               </figure>
               <figure class="epk-portrait-tile">
-                <img src="./assets/images/ig/ueni-54.jpg" alt="HypnoGoddess stage headliner portrait" width="540" height="960" fetchpriority="high" />
+                <img src="./assets/images/press/hypnogoddess-pink-suit-hd.jpg" alt="HypnoGoddess stage headliner portrait" width="1170" height="2080" fetchpriority="high" />
                 <figcaption>HypnoGoddess&reg; &middot; Live Stage</figcaption>
               </figure>
             </div>

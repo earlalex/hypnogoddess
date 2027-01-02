@@ -323,8 +323,9 @@ export function renderDrPamClinicalHomeHTML() {
 
           <!-- Dr. Pam Clinical Credentials -->
           <div class="dp-bio-panel">
-            <div class="dp-bio-photos dp-bio-photos-single">
-              <img src="./assets/images/ig/ueni-49.jpg" alt="Dr. Pam presenting on mind-body neuroscience at a clinical conference" class="dp-bio-img-main" loading="lazy" />
+            <div class="dp-bio-photos">
+              <img src="./assets/images/press/dr-pam-cream-editorial.jpg" alt="Dr. Pam warm editorial portrait" class="dp-bio-img-main" loading="lazy" />
+              <img src="./assets/images/ig/ueni-49.jpg" alt="Dr. Pam presenting on mind-body neuroscience at a clinical conference" class="dp-bio-img-sub" loading="lazy" />
             </div>
             <div class="dp-bio-text">
               <p class="dp-eyebrow">MEET YOUR PRACTITIONER</p>

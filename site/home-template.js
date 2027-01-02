@@ -33,14 +33,14 @@ function esc(str) {
 
 // 8 completely unique live stage, comedy & street hypnosis photos (zero overlap with Hero, Stage Cards, or Voices)
 const UNIQUE_STAGE_MOSAIC = [
-  { src: './assets/images/gallery/pic-1.jpg', title: 'Live Stand-Up Comedy Club Mic' },
+  { src: './assets/images/press/dr-pam-studio-white-closeup.jpg', title: 'HypnoGoddess® Official Studio Portrait' },
+  { src: './assets/images/press/hypnogoddess-stage-volunteer-hd.jpg', title: 'Live Onstage Volunteer Induction' },
   { src: './assets/images/gallery/pic-2.jpg', title: 'House of Comedy — Stage Volunteers' },
   { src: './assets/images/gallery/pic-4.jpg', title: 'Unscripted Street Hypnosis Row' },
+  { src: './assets/images/press/hypnogoddess-pocketwatch-clean.jpg', title: 'Classic Silver Pocket-Watch Session' },
   { src: './assets/images/gallery/pic-5.jpg', title: 'Intimate Club Comedy & Trance Set' },
-  { src: './assets/images/gallery/pic-10.jpg', title: 'Live Onstage Audience Induction' },
-  { src: './assets/images/gallery/pic-11.jpg', title: 'Deep Trance Under Stage Lights' },
   { src: './assets/images/gallery/pic-16.jpg', title: 'Stir Crazy Comedy Club Headliner' },
-  { src: './assets/images/gallery/pic-19.jpg', title: 'Stand-Up Spotlight Performance' }
+  { src: './assets/images/press/dr-pam-studio-white-full.jpg', title: 'Headliner Editorial Portrait' }
 ];
 
 // Unique portrait images for the 3 voices strip (zero overlap with Hero or Mosaic)
@@ -163,17 +163,17 @@ export function renderHypnoGoddessHomeHTML() {
               <div class="hg-medallion-frame">
                 <img
                   id="hg-hero-active-photo"
-                  src="./assets/images/ig/ueni-54.webp"
+                  src="./assets/images/press/hypnogoddess-pink-suit-hd.jpg"
                   alt="HypnoGoddess — Dr. Pam live stage headliner portrait"
-                  width="640"
-                  height="800"
+                  width="1170"
+                  height="2080"
                   fetchpriority="high"
                   decoding="async"
                 />
               </div>
 
               <div class="hg-portrait-switcher" role="group" aria-label="Switch HypnoGoddess stage persona">
-                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/ig/ueni-54.webp" data-alt="HypnoGoddess live stage glamour portrait">🎤 Headliner</button>
+                <button type="button" class="hg-portrait-chip active" data-photo="./assets/images/press/hypnogoddess-pink-suit-hd.jpg" data-alt="HypnoGoddess live stage glamour portrait">🎤 Headliner</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-38.webp" data-alt="Dr. Pam World Tour 2027 official portrait">👑 World Tour</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-52.webp" data-alt="HypnoGoddess holding silver pocket watch">🕰️ Pendulum</button>
                 <button type="button" class="hg-portrait-chip" data-photo="./assets/images/ig/ueni-60.webp" data-alt="HypnoGoddess optical spiral illusion portrait">🌀 Illusion</button>
