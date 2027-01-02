@@ -12,6 +12,7 @@ import { themePresets } from '../core/theme.js';
 import { HYPNOGODDESS_ARTICLES, BOOKING_CALENDAR_URL, HYPNOGODDESS_CONTACT } from './data.js';
 import { renderHypnoGoddessHomeHTML } from './home-template.js';
 import { renderDrPamClinicalHomeHTML } from './clinical-home-template.js';
+import { renderEpkHTML, EPK_BIOS } from './epk-template.js';
 
 let magicStageModPromise = null;
 function loadMagicStageModule() {
@@ -369,13 +370,20 @@ export function mountHypnoGoddessHomeIfActive() {
   const qs = new URLSearchParams(window.location.search || '');
   const expParam = (qs.get('experience') || qs.get('mode') || '').toLowerCase();
   const isHome = cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html';
+  const wantsEpk =
+    expParam === 'epk' ||
+    expParam === 'press' ||
+    expParam === 'press-kit' ||
+    expParam === 'media-kit';
   const wantsEntertainment =
-    expParam === 'hypnogoddess' ||
-    expParam === 'entertainment' ||
-    expParam === 'stage' ||
-    (window.location.hash || '') === '#sleep-gun-arcade';
-  const isClinicalHome = isHome && !wantsEntertainment;
+    !wantsEpk &&
+    (expParam === 'hypnogoddess' ||
+      expParam === 'entertainment' ||
+      expParam === 'stage' ||
+      (window.location.hash || '') === '#sleep-gun-arcade');
+  const isClinicalHome = isHome && !wantsEntertainment && !wantsEpk;
   const isEntertainmentHome = isHome && wantsEntertainment;
+  const isEpkPage = isHome && wantsEpk;
 
   document.documentElement.classList.toggle('hg-route-home', isHome);
   document.documentElement.classList.toggle('hg-clinical-mode', isClinicalHome);
@@ -426,6 +434,84 @@ export function mountHypnoGoddessHomeIfActive() {
         }
       });
     }
+    return;
+  }
+
+  if (isEpkPage) {
+    app.innerHTML = renderEpkHTML();
+    document.title = 'Electronic Press Kit (EPK) — Dr. Pam / HypnoGoddess®';
+
+    let activeBioKey = 'intro';
+    const bioLabel = document.getElementById('epk-bio-label');
+    const bioWords = document.getElementById('epk-bio-words');
+    const bioBody = document.getElementById('epk-bio-body');
+    const bioTabs = app.querySelectorAll('.epk-bio-tab');
+
+    const renderBioParagraphs = (rawText) =>
+      String(rawText || '')
+        .split(/\n\n+/)
+        .map((p) => `<p>${esc(p)}</p>`)
+        .join('');
+
+    bioTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-bio') || 'intro';
+        const data = EPK_BIOS[key] || EPK_BIOS.intro;
+        activeBioKey = key;
+        bioTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        if (bioLabel) bioLabel.textContent = data.label;
+        if (bioWords) bioWords.textContent = data.words;
+        if (bioBody) bioBody.innerHTML = renderBioParagraphs(data.text);
+      });
+    });
+
+    const copyText = async (text, btn, origLabel) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ Copied to Clipboard!';
+        setTimeout(() => {
+          btn.textContent = origLabel;
+        }, 2000);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (__) {}
+        ta.remove();
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => {
+          btn.textContent = origLabel;
+        }, 2000);
+      }
+    };
+
+    const copyBioBtn = document.getElementById('epk-copy-active-bio');
+    copyBioBtn?.addEventListener('click', () => {
+      const data = EPK_BIOS[activeBioKey] || EPK_BIOS.intro;
+      copyText(data.text, copyBioBtn, '📋 Copy This Bio');
+    });
+
+    const copyQuickBtn = document.getElementById('epk-btn-copy-quick');
+    copyQuickBtn?.addEventListener('click', () => {
+      copyText(EPK_BIOS.short.text, copyQuickBtn, '📋 Copy Short Bio');
+    });
+
+    document.getElementById('epk-btn-print')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    app.querySelectorAll('.hg-play-video-modal').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openVideoPlayerModal({
+          embed: btn.getAttribute('data-embed'),
+          title: btn.getAttribute('data-title'),
+          ext: btn.getAttribute('data-ext'),
+          tall: btn.getAttribute('data-tall') === '1'
+        });
+      });
+    });
     return;
   }
 

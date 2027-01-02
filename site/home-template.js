@@ -141,11 +141,11 @@ export function renderHypnoGoddessHomeHTML() {
                 <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-violet">
                   ✦ Book a Session ↗
                 </a>
+                <a href="/?experience=epk" data-link class="hg-btn-ghost">
+                  📰 Electronic Press Kit
+                </a>
                 <a href="/?experience=hypnogoddess#sleep-gun-arcade" class="hg-btn-ghost">
                   🎮 Play Sleep Gun Game
-                </a>
-                <a href="/shop" data-link class="hg-btn-ghost">
-                  Shop Merch
                 </a>
               </div>
 

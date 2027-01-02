@@ -338,6 +338,7 @@ export function renderDrPamClinicalHomeHTML() {
               <div class="dp-cta-row">
                 <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="dp-btn-primary dp-btn-sm">Book With Dr. Pam &#8599;</a>
                 <a href="/about" data-link class="dp-btn-secondary dp-btn-sm">Full Credentials &amp; Bio</a>
+                <a href="/?experience=epk" data-link class="dp-btn-quiet dp-btn-sm">Media &amp; Speaking EPK</a>
               </div>
             </div>
           </div>

@@ -10,7 +10,7 @@
   try {
     if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
 
-    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v10';
+    const SEED_KEY = 'hypnogoddess_overlay_hydrated_v11';
     const HANDOFF_GUARD_KEY = 'foundation_handoff_clean_mode';
 
     const params = new URLSearchParams(window.location.search || '');
@@ -76,6 +76,7 @@
         { label: 'Clinical Practice', url: '/', target: '_self', requiredRole: 'public' },
         { label: 'Sessions & Store', url: '/shop', target: '_self', requiredRole: 'public' },
         { label: 'Dr. Pam', url: '/about', target: '_self', requiredRole: 'public' },
+        { label: 'Press Kit', url: '/?experience=epk', target: '_self', requiredRole: 'public' },
         { label: 'Videos', url: '/videos', target: '_self', requiredRole: 'public' },
         { label: '2027 Tour', url: '/events', target: '_self', requiredRole: 'public' },
         { label: 'Book / Contact', url: '/contact', target: '_self', requiredRole: 'public' },
@@ -208,9 +209,10 @@
             ]
           },
           {
-            title: 'Booking & Spirit-Fi',
+            title: 'Booking & Press',
             links: [
               { label: 'Book a Private Session', url: BOOKING_URL, external: true },
+              { label: 'Electronic Press Kit (EPK)', url: '/?experience=epk', external: false },
               { label: 'Dibịa The Oracle (D.F.E.C.T. Muse)', url: 'https://dibiatheoracle.online/', external: true },
               { label: 'Innertainment Media (Spirit-Fi)', url: 'https://innertainment.media/', external: true }
             ]
@@ -236,12 +238,15 @@
     const cleanPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
     const expParam = (params.get('experience') || params.get('mode') || '').toLowerCase();
     const isHomeRoute = cleanPath === '/' || cleanPath === '/home' || cleanPath === '/index.html';
+    const wantsEpk =
+      expParam === 'epk' || expParam === 'press' || expParam === 'press-kit' || expParam === 'media-kit';
     const wantsEntertainment =
-      expParam === 'hypnogoddess' ||
-      expParam === 'entertainment' ||
-      expParam === 'stage' ||
-      (window.location.hash || '') === '#sleep-gun-arcade';
-    const isClinicalLanding = isHomeRoute && !wantsEntertainment;
+      !wantsEpk &&
+      (expParam === 'hypnogoddess' ||
+        expParam === 'entertainment' ||
+        expParam === 'stage' ||
+        (window.location.hash || '') === '#sleep-gun-arcade');
+    const isClinicalLanding = isHomeRoute && !wantsEntertainment && !wantsEpk;
     if (isHomeRoute) {
       document.documentElement.classList.add('hg-route-home');
     }
