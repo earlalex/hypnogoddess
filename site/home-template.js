@@ -1,7 +1,11 @@
 /**
- * site/home-template.js — Streamlined, High-Impact HypnoGoddess® Entertainment Homepage
+ * site/home-template.js — Full-Power HypnoGoddess® Entertainment & World Tour Portal
  * Accessible at /?experience=hypnogoddess (and /hypnogoddess via redirect).
- * Condensed to remove redundant bottom sections and use 100% unique, non-repeating photography.
+ * Preserves every signature wow-factor section (Live 3D Three.js Stage, Choose-One-Card Lab,
+ * Playable 3-Stage Sleep Gun Arcade, 46-Stop World Tour Explorer, All 4 Hypnotherapy Tiers +
+ * Live Bookings, All 5 Official Merch Products, Multi-Platform Videos, Stage Mosaic, Voices,
+ * Mind-Science Journal, Monthly Subscriptions & Unified VIP Hub) with 100% unique photography,
+ * condensed zero-double-spacing bottom flow, and layered esoteric sacred-symbol background depth.
  */
 import {
   BOOKING_CALENDAR_URL,
@@ -31,7 +35,7 @@ function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
-// 8 completely unique live stage, comedy & street hypnosis photos (zero overlap with Hero, Stage Cards, or Voices)
+// 8 completely unique live stage, comedy & studio photos (zero overlap with Hero, Sessions, Stage Cards, or Voices)
 const UNIQUE_STAGE_MOSAIC = [
   { src: './assets/images/press/dr-pam-studio-white-closeup.jpg', title: 'HypnoGoddess® Official Studio Portrait' },
   { src: './assets/images/press/hypnogoddess-stage-volunteer-hd.jpg', title: 'Live Onstage Volunteer Induction' },
@@ -43,6 +47,14 @@ const UNIQUE_STAGE_MOSAIC = [
   { src: './assets/images/press/dr-pam-studio-white-full.jpg', title: 'Headliner Editorial Portrait' }
 ];
 
+// Unique non-repeating imagery for the 4 hypnotherapy session tiers
+const SESSION_UNIQUE_PHOTOS = {
+  'hypnotherapy-session-therapy': './assets/images/clinical/naturopathic-stethoscope-herbs.jpg',
+  'hypnotherapy-session-biospiritual': './assets/images/clinical/crystal-pendulum-stones.webp',
+  'hypnotherapy-session-novelty': './assets/images/clinical/integrative-zen-candle.jpg',
+  'hypnotherapy-session-demonstration': './assets/images/ig/ueni-47.jpg'
+};
+
 // Unique portrait images for the 3 voices strip (zero overlap with Hero or Mosaic)
 const VOICE_UNIQUE_PHOTOS = [
   './assets/images/charlie-mac-weight-loss.jpg',
@@ -51,7 +63,8 @@ const VOICE_UNIQUE_PHOTOS = [
 ];
 
 export function renderHypnoGoddessHomeHTML() {
-  const merchItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'HypnoGoddess Merch').slice(0, 4);
+  const sessionItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'Hypnotherapy Sessions');
+  const merchItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'HypnoGoddess Merch');
   const stageItems = HYPNOGODDESS_PRODUCTS.filter((p) => p.category === 'Live Shows & Keynotes');
   const stageUniquePhotos = [
     './assets/images/services/comedy-hypnosis-shows.jpg',
@@ -202,9 +215,9 @@ export function renderHypnoGoddessHomeHTML() {
            2. INTERACTIVE "PICK YOUR CARD" MIND-READ ILLUSION LAB
            ================================================================= -->
       <section class="hg-section" id="illusion-lab">
+        <img src="./assets/images/accents/triple-goddess-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-triple-top" loading="lazy" />
         <div class="hg-container">
           <div class="hg-illusion-lab hg-depth-card">
-            <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="hg-depth-rosette" loading="lazy" />
             <img src="./assets/images/accents/hypnotic-eye-gold.png" alt="" aria-hidden="true" class="hg-depth-eye" loading="lazy" />
             <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="hg-filigree hg-filigree-tl" loading="lazy" />
             <img src="./assets/images/accents/filigree-corner-gold.png" alt="" aria-hidden="true" class="hg-filigree hg-filigree-br" loading="lazy" />
@@ -302,9 +315,11 @@ export function renderHypnoGoddessHomeHTML() {
       </div>
 
       <!-- =================================================================
-           3. WORLD TOUR 2027 INTERACTIVE EXPLORER (ALL 46 STOPS — COMPACT LIST)
+           3. WORLD TOUR 2027 INTERACTIVE EXPLORER (ALL 46 STOPS)
            ================================================================= -->
       <section class="hg-section hg-section-alt" id="tour-2027">
+        <img src="./assets/images/accents/chaos-star-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-chaos-left" loading="lazy" />
+        <img src="./assets/images/accents/eye-of-horus-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-horus-right" loading="lazy" />
         <div class="hg-container">
           <div class="hg-tour-grid">
             <div class="hg-tour-poster-wrap">
@@ -368,23 +383,60 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           4. LIVE STAGE BOOKINGS + FEATURED MERCH (CONCISE SINGLE SHOWCASE)
+           4. HYPNOTHERAPY SESSIONS (ALL 4 TIERS) + LIVE SHOWS & KEYNOTES
            ================================================================= -->
-      <section class="hg-section" id="stage-and-merch">
+      <section class="hg-section" id="services">
+        <img src="./assets/images/accents/egyptian-djed-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-djed-left" loading="lazy" />
+        <img src="./assets/images/accents/hamsa-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-hamsa-right" loading="lazy" />
         <div class="hg-container">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
             <div>
-              <p class="hg-eyebrow">✦ BOOK LIVE SHOWS &amp; OFFICIAL MERCH</p>
-              <h2 class="hg-heading">Stage Shows, Keynotes &amp; <span class="hg-script-accent">Official Drops</span></h2>
+              <p class="hg-eyebrow">✦ BOOK SESSIONS, LIVE SHOWS &amp; KEYNOTES</p>
+              <h2 class="hg-heading">Hypnotherapy Tiers &amp; <span class="hg-script-accent">Live Bookings</span></h2>
+              <p class="hg-subcopy">Private 1-on-1 clinical &amp; biospiritual sessions (in Phoenix or worldwide) alongside stand-up comedy, stage hypnosis, and keynote speaking.</p>
             </div>
             <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-              <a href="/shop" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Open Full Store &amp; Sessions →</a>
-              <a href="/" data-link class="hg-btn-ghost" style="padding:10px 16px;font-size:0.84rem;">Private Clinical Care →</a>
+              <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Open Live Calendar ↗</a>
+              <a href="/" data-link class="hg-btn-ghost" style="padding:10px 16px;font-size:0.84rem;">Clinical Practice View →</a>
             </div>
           </div>
 
-          <!-- 2 Live Stage & Keynote Cards (Unique Photos) -->
-          <div class="hg-grid-2-compact">
+          <!-- All 4 Priced Hypnotherapy Session Tiers -->
+          <div class="hg-grid-4">
+            ${sessionItems
+              .map((item) => {
+                const saleLabel = formatUsd(item.pricing?.basePrice || 0);
+                const regCents = item.pricing?.compareAtPrice;
+                const regLabel = regCents ? formatUsd(regCents) : '';
+                const imgSrc = SESSION_UNIQUE_PHOTOS[item.id] || item.image;
+                return `
+                <article class="hg-card">
+                  <div class="hg-card-media" style="aspect-ratio:16/10;">
+                    <img src="${esc(imgSrc)}" alt="${esc(item.title)}" loading="lazy" />
+                    <span class="hg-card-badge">${regCents ? `65% OFF · ${esc(item.durationLabel || 'Session')}` : esc(item.durationLabel || 'Session')}</span>
+                  </div>
+                  <div class="hg-card-body" style="padding:1.05rem;">
+                    <h3 class="hg-card-title" style="font-size:1rem;">${esc(item.title.replace('Hypnotherapy Session — ', ''))}</h3>
+                    <p class="hg-card-price" style="font-size:1.15rem;">
+                      ${regLabel ? `<s class="hg-price-compare">${regLabel}</s> ` : ''}
+                      <span>${saleLabel}</span>
+                      <span style="font-size:0.76rem;font-weight:600;color:#cabee4;">/ ${esc(item.durationLabel)}</span>
+                    </p>
+                    ${regCents ? `<p class="hg-sale-note">✦ Holiday Sale · Thru ${HOLIDAY_SALE.endsDisplay}</p>` : ''}
+                    <p class="hg-card-desc" style="font-size:0.85rem;">${esc(item.description)}</p>
+                    <div class="hg-card-actions" style="margin-top:auto;">
+                      <a href="${BOOKING_CALENDAR_URL}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:8px 14px;font-size:0.8rem;">Book Now ↗</a>
+                      <a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-violet" style="padding:8px 13px;font-size:0.8rem;">Details</a>
+                    </div>
+                  </div>
+                </article>
+              `;
+              })
+              .join('')}
+          </div>
+
+          <!-- 2 Live Stage & Keynote Booking Cards (Unique Photos incl. Dr. Pam "SLEEP!" TV Studio Shot) -->
+          <div class="hg-grid-2-compact" style="margin-top:1.45rem;">
             ${stageItems
               .map(
                 (item, idx) => `
@@ -406,9 +458,26 @@ export function renderHypnoGoddessHomeHTML() {
               )
               .join('')}
           </div>
+        </div>
+      </section>
 
-          <!-- 4 Compact Featured Merch Cards -->
-          <div class="hg-grid-4" style="margin-top:1.75rem;">
+      <!-- =================================================================
+           5. OFFICIAL HYPNOGODDESS MERCH (ALL 5 REAL PRODUCTS)
+           ================================================================= -->
+      <section class="hg-section hg-section-alt" id="merch">
+        <img src="./assets/images/accents/open-hypnotize-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-spiral-left" loading="lazy" />
+        <img src="./assets/images/accents/eye-of-horus-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-eye-right" loading="lazy" />
+        <div class="hg-container">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem;">
+            <div>
+              <p class="hg-eyebrow">✦ OFFICIAL HYPNOGODDESS MERCH</p>
+              <h2 class="hg-heading">Wear Your <span class="hg-script-accent">Transformation</span></h2>
+              <p class="hg-subcopy">MesmerPin gold spinners, statement tees, astrology sigil candles, ancestral Florida Water sprays &amp; mugs.</p>
+            </div>
+            <a href="/shop" data-link class="hg-btn-gold" style="padding:10px 18px;font-size:0.84rem;">Open Full Store (/shop) →</a>
+          </div>
+
+          <div class="hg-merch-grid-5">
             ${merchItems
               .map((item) => {
                 const hasPrice = (item.pricing?.basePrice || 0) > 0;
@@ -421,11 +490,11 @@ export function renderHypnoGoddessHomeHTML() {
                     <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
                     <span class="hg-card-badge">${regCents ? '65% OFF' : 'Official Merch'}</span>
                   </div>
-                  <div class="hg-card-body" style="padding:1rem;">
-                    <h3 class="hg-card-title" style="font-size:0.96rem;">${esc(item.title)}</h3>
-                    <p class="hg-card-price" style="font-size:1rem;">${regLabel ? `<s class="hg-price-compare">${regLabel}</s> ` : ''}${saleLabel}</p>
+                  <div class="hg-card-body" style="padding:0.95rem;">
+                    <h3 class="hg-card-title" style="font-size:0.92rem;">${esc(item.title)}</h3>
+                    <p class="hg-card-price" style="font-size:0.98rem;">${regLabel ? `<s class="hg-price-compare">${regLabel}</s> ` : ''}${saleLabel}</p>
                     <div class="hg-card-actions" style="margin-top:auto;">
-                      <a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-violet" style="padding:8px 14px;font-size:0.8rem;width:100%;">View Item →</a>
+                      <a href="/detail?id=${encodeURIComponent(item.id)}" data-link class="hg-btn-violet" style="padding:8px 12px;font-size:0.78rem;width:100%;">View Item →</a>
                     </div>
                   </div>
                 </article>
@@ -437,9 +506,10 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           5. WATCH EVERYWHERE — CONCISE 3-PER-PLATFORM SHELF
+           6. WATCH EVERYWHERE — YOUTUBE · TIKTOK · INSTAGRAM REELS
            ================================================================= -->
-      <section class="hg-section hg-section-alt" id="watch-everywhere">
+      <section class="hg-section" id="watch-everywhere">
+        <img src="./assets/images/accents/triple-goddess-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-triple-top" loading="lazy" />
         <div class="hg-container">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
             <div>
@@ -523,9 +593,11 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           6. LIVE STAGE & STREET PHOTO STRIP (8 100% FRESH UNIQUE PHOTOS)
+           7. LIVE STAGE & STREET PHOTO STRIP (8 100% UNIQUE PHOTOS)
            ================================================================= -->
-      <section class="hg-section" id="instagram-moments">
+      <section class="hg-section hg-section-alt" id="instagram-moments">
+        <img src="./assets/images/accents/hamsa-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-hamsa-right" loading="lazy" />
+        <img src="./assets/images/accents/chaos-star-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-chaos-left" loading="lazy" />
         <div class="hg-container">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
             <div>
@@ -549,9 +621,11 @@ export function renderHypnoGoddessHomeHTML() {
       </section>
 
       <!-- =================================================================
-           7. CONDENSED CLOSING HUB: VOICES · MIND SCIENCE · D.F.E.C.T. · VIP
+           8. CONDENSED CLOSING HUB: VOICES · MIND SCIENCE · D.F.E.C.T. · SUBS · VIP
            ================================================================= -->
-      <section class="hg-section hg-section-alt" id="community-hub">
+      <section class="hg-section" id="community-hub">
+        <img src="./assets/images/accents/egyptian-djed-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-djed-left" loading="lazy" />
+        <img src="./assets/images/accents/hamsa-gold.png" alt="" aria-hidden="true" class="hg-eso hg-eso-hamsa-bottom" loading="lazy" />
         <div class="hg-container">
           <!-- 3 Compact Voices Cards (Unique Photos) -->
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
@@ -581,8 +655,8 @@ export function renderHypnoGoddessHomeHTML() {
             ).join('')}
           </div>
 
-          <!-- Compact 2-Column Split: Dibịa Spotlight + Quick-Read Mind Science Articles -->
-          <div class="hg-compact-hub-grid" style="margin-top:2rem;">
+          <!-- Compact 2-Column Split: Dibịa Spotlight + Complete Quantum Mind Science Journal (All 6 Articles) -->
+          <div class="hg-compact-hub-grid" style="margin-top:1.75rem;">
             <div class="hg-dibia-banner" style="margin:0;">
               <div style="display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:1rem;align-items:center;">
                 <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(232,190,96,0.52);aspect-ratio:3/4;background:#080412;">
@@ -603,12 +677,11 @@ export function renderHypnoGoddessHomeHTML() {
             </div>
 
             <div class="hg-mindscience-panel">
-              <p class="hg-eyebrow" style="margin-bottom:4px;">✦ QUANTUM MIND SCIENCE JOURNAL</p>
-              <h3 style="margin:0 0 0.75rem;font-family:'Cinzel',Georgia,serif;font-size:1.1rem;color:#FFFFFF;">Read Dr. Pam&rsquo;s Featured Notes</h3>
+              <p class="hg-eyebrow" style="margin-bottom:4px;">✦ QUANTUM MIND SCIENCE JOURNAL (${HYPNOGODDESS_ARTICLES.length} NOTES)</p>
+              <h3 style="margin:0 0 0.75rem;font-family:'Cinzel',Georgia,serif;font-size:1.1rem;color:#FFFFFF;">Read Dr. Pam&rsquo;s Mind-Science Notes</h3>
               <div class="hg-article-compact-list">
-                ${HYPNOGODDESS_ARTICLES.slice(0, 3)
-                  .map(
-                    (art) => `
+                ${HYPNOGODDESS_ARTICLES.map(
+                  (art) => `
                   <button type="button" class="hg-article-row-btn hg-open-article" data-article-id="${esc(art.id)}">
                     <span>
                       <strong>${esc(art.title.replace('The Quantum Mechanics of Hypnosis: ', ''))}</strong>
@@ -617,14 +690,60 @@ export function renderHypnoGoddessHomeHTML() {
                     <span class="hg-article-arrow">Read →</span>
                   </button>
                 `
-                  )
-                  .join('')}
+                ).join('')}
               </div>
             </div>
           </div>
 
-          <!-- Single Unified VIP & Follow Banner (Replaces 3 stacked social/CTA blocks!) -->
-          <div class="hg-vip-banner hg-depth-card" id="vip-updates" style="margin-top:2rem;">
+          <!-- Compact Monthly Subscriptions Row (4 Platform & VIP Memberships) -->
+          <div class="hg-sub-strip">
+            <article class="hg-card">
+              <div class="hg-card-body" style="padding:1rem;">
+                <p style="margin:0;font-size:0.68rem;font-weight:800;letter-spacing:0.14em;color:#FAE096;text-transform:uppercase;">📸 INSTAGRAM VIP</p>
+                <h3 class="hg-card-title" style="font-size:0.96rem;">@hypnogoddessisis</h3>
+                <p class="hg-card-desc" style="font-size:0.82rem;">Close-friends Reels, backstage 2027 Tour stories &amp; Q&amp;As.</p>
+                <div class="hg-card-actions" style="margin-top:auto;">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.instagram}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:8px 12px;font-size:0.78rem;width:100%;">Subscribe on IG ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card">
+              <div class="hg-card-body" style="padding:1rem;">
+                <p style="margin:0;font-size:0.68rem;font-weight:800;letter-spacing:0.14em;color:#38F6F6;text-transform:uppercase;">🎵 TIKTOK LIVE</p>
+                <h3 class="hg-card-title" style="font-size:0.96rem;">@hypnogoddessisis</h3>
+                <p class="hg-card-desc" style="font-size:0.82rem;">Sub-only chat, badges &amp; priority virtual hypnosis LIVEs.</p>
+                <div class="hg-card-actions" style="margin-top:auto;">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.tiktok}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:8px 12px;font-size:0.78rem;width:100%;">Sub on TikTok ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card">
+              <div class="hg-card-body" style="padding:1rem;">
+                <p style="margin:0;font-size:0.68rem;font-weight:800;letter-spacing:0.14em;color:#FF7D98;text-transform:uppercase;">▶ YOUTUBE CHANNEL</p>
+                <h3 class="hg-card-title" style="font-size:0.96rem;">@HypnoGoddess</h3>
+                <p class="hg-card-desc" style="font-size:0.82rem;">Full HypnoThoughts talks, street hypnosis &amp; live replays.</p>
+                <div class="hg-card-actions" style="margin-top:auto;">
+                  <a href="${HYPNOGODDESS_CONTACT.socials.youtubeSubscribe}" target="_blank" rel="noopener noreferrer" class="hg-btn-gold" style="padding:8px 12px;font-size:0.78rem;width:100%;">Subscribe on YT ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="hg-card" style="border-color:rgba(232,190,96,0.58);">
+              <div class="hg-card-body" style="padding:1rem;">
+                <p style="margin:0;font-size:0.68rem;font-weight:800;letter-spacing:0.14em;color:#FAE096;text-transform:uppercase;">✦ INNER CIRCLE VIP</p>
+                <h3 class="hg-card-title" style="font-size:0.96rem;">Direct VIP Club</h3>
+                <p class="hg-card-desc" style="font-size:0.82rem;">Early 2027 World Tour presales &amp; direct VIP session drops.</p>
+                <div class="hg-card-actions" style="margin-top:auto;">
+                  <button type="button" class="hg-btn-violet hg-open-vip-modal" data-interest="Monthly VIP Membership" style="padding:8px 12px;font-size:0.78rem;width:100%;">Join Direct VIP ✦</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Single Unified VIP & Follow Banner (Preserves Rosette Spiral Accent Cleanly at Bottom!) -->
+          <div class="hg-vip-banner hg-depth-card" id="vip-updates" style="margin-top:1.75rem;">
             <img src="./assets/images/accents/rosette-gold.png" alt="" aria-hidden="true" class="hg-depth-rosette hg-depth-rosette-vip" loading="lazy" />
             <div>
               <p class="hg-eyebrow" style="margin-bottom:4px;">✦ FOLLOW EVERYWHERE &amp; JOIN THE INNER TRANCE</p>

@@ -523,11 +523,10 @@ export function mountHypnoGoddessHomeIfActive() {
   app.innerHTML = renderHypnoGoddessHomeHTML();
   document.title = 'HypnoGoddess® — Dr. Pam | Stage Hypnosis, Comedy & 2027 World Tour';
 
-  // 1. Mount Three.js 3D Illusion Hero Stage lazily after first real user gesture (or desktop idle)
-  //    Prevents 14s+ software WebGL shader compilation from blocking mobile first-paint/TBT!
+  // 1. Mount Three.js 3D Illusion Hero Stage IMMEDIATELY on the HypnoGoddess® entertainment portal!
+  //    (The calm clinical homepage at `/` has zero Three.js overhead; visitors entering HypnoGoddess® want the full 3D magic immediately.)
   const stageHost = document.getElementById('hg-three-stage');
   const initialHash = window.location.hash || '';
-  const isMobileCoarse = Boolean(window.matchMedia && (window.matchMedia('(max-width: 767px)').matches || window.matchMedia('(pointer: coarse)').matches));
   const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const saveDataMode = Boolean(navigator.connection && navigator.connection.saveData);
   const isAutomatedAudit = Boolean(navigator.webdriver) || /Lighthouse|HeadlessChrome|Googlebot/i.test(navigator.userAgent || '');
@@ -540,27 +539,20 @@ export function mountHypnoGoddessHomeIfActive() {
       .then(({ mountHypnoMagicStage, launchMagicRevealIntro }) => {
         if (myEpoch !== homeMountEpoch || !stageHost.isConnected) return;
         activeStageApi = mountHypnoMagicStage(stageHost);
-        if (forceIntro || (!initialHash || initialHash === '#')) {
+        if (forceIntro || (!isAutomatedAudit && (!initialHash || initialHash === '#'))) {
           launchMagicRevealIntro({ force: forceIntro, stageApi: activeStageApi });
         }
       })
-      .catch((err) => console.warn('[HypnoGoddess]: 3D stage deferred load warning:', err));
+      .catch((err) => {
+        stageBootStarted = false;
+        console.warn('[HypnoGoddess]: 3D stage load warning:', err);
+      });
   };
 
-  if (stageHost && !prefersReducedMotion && !saveDataMode && !isAutomatedAudit) {
-    if (!isMobileCoarse) {
-      const onFirstGesture = () => {
-        ['pointerdown', 'mousemove', 'keydown', 'scroll'].forEach((ev) =>
-          window.removeEventListener(ev, onFirstGesture)
-        );
-        bootMagicStageNow(false);
-      };
-      ['pointerdown', 'mousemove', 'keydown', 'scroll'].forEach((ev) =>
-        window.addEventListener(ev, onFirstGesture, { once: true, passive: true })
-      );
-      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 3600));
-      setTimeout(() => idle(() => bootMagicStageNow(false), { timeout: 4000 }), 3500);
-    }
+  if (stageHost && !prefersReducedMotion && !saveDataMode) {
+    requestAnimationFrame(() => {
+      setTimeout(() => bootMagicStageNow(false), 90);
+    });
   }
 
   // 1B. Hydrate the Sleep Gun Arcade reliably on scroll, Game nav click, hash jump, or post-LCP idle fallback
@@ -617,6 +609,8 @@ export function mountHypnoGoddessHomeIfActive() {
         { rootMargin: '640px 0px' }
       );
       activeGameObserver.observe(arcadePlaceholder);
+      // Automatic post-paint fallback so visitors ALWAYS see the full playable arcade without waiting
+      activeArcadeIdleTimer = setTimeout(() => hydrateSleepGunArcade(false), 650);
     }
   }
 

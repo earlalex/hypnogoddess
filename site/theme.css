@@ -437,6 +437,7 @@ html[data-foundation-theme='hypnogoddess'] textarea {
 .hg-section {
   padding: clamp(3.5rem, 6vw, 5.5rem) 0;
   position: relative;
+  overflow: hidden;
 }
 
 .hg-section-alt {
@@ -2924,14 +2925,116 @@ html[data-foundation-theme='hypnogoddess'].hg-clinical-mode #hg-fx-toggle {
 
 .hg-depth-eye {
   position: absolute;
-  right: -32px;
-  bottom: -24px;
-  width: 240px;
+  right: -28px;
+  bottom: -22px;
+  width: 230px;
   height: auto;
-  opacity: 0.09;
+  opacity: 0.085;
   pointer-events: none;
   user-select: none;
   z-index: 1;
+}
+
+/* Esoteric Sacred-Symbol Background Watermarks (HypnoGoddess® Entertainment Portal Only) */
+.hg-eso {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.075;
+  filter: drop-shadow(0 0 24px rgba(232, 190, 96, 0.22));
+}
+
+.hg-eso-triple-top {
+  top: 18px;
+  right: max(2%, 18px);
+  width: min(340px, 34vw);
+  opacity: 0.07;
+}
+
+.hg-eso-chaos-left {
+  top: 42px;
+  left: -95px;
+  width: min(340px, 32vw);
+  opacity: 0.08;
+  transform: rotate(14deg);
+}
+
+.hg-eso-horus-right {
+  bottom: 24px;
+  right: -45px;
+  width: min(330px, 32vw);
+  opacity: 0.08;
+}
+
+.hg-eso-djed-left {
+  top: 50%;
+  left: -58px;
+  transform: translateY(-50%);
+  width: min(260px, 24vw);
+  opacity: 0.075;
+}
+
+.hg-eso-hamsa-right {
+  top: 36px;
+  right: -64px;
+  width: min(340px, 32vw);
+  opacity: 0.08;
+}
+
+.hg-eso-spiral-left {
+  bottom: -75px;
+  left: -85px;
+  width: min(340px, 32vw);
+  opacity: 0.07;
+}
+
+.hg-eso-eye-right {
+  top: 28px;
+  right: -42px;
+  width: min(290px, 28vw);
+  opacity: 0.075;
+}
+
+.hg-eso-hamsa-bottom {
+  bottom: -60px;
+  left: -72px;
+  width: min(310px, 30vw);
+  opacity: 0.065;
+}
+
+/* Balanced 5-item Merch Grid + Compact Monthly Subscriptions Row */
+.hg-merch-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.hg-sub-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 1180px) {
+  .hg-merch-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .hg-merch-grid-5,
+  .hg-sub-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .hg-merch-grid-5,
+  .hg-sub-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 .epk-hero {
